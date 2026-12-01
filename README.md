@@ -136,6 +136,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A session is ending, or only some of the work is free to start | [One-writer handoff](skills/one-writer-handoff/SKILL.md) |
 | A tool, library, or model choice is about to follow a feature list | [Criteria before choice](skills/criteria-before-choice/SKILL.md) |
 | A request is slow or expensive, or a speedup is about to be claimed | [Measure the path](skills/measure-the-path/SKILL.md) |
+| A run already happened and someone asks where its time went or what the agent did, and a rerun would not show that run | [Archived trace tables](skills/archived-trace-tables/SKILL.md) |
 | The tool list keeps growing | [Lean tool context](skills/lean-tool-context/SKILL.md) |
 | The prompt is accumulating more than a small working set | [Working set](skills/working-set/SKILL.md) |
 | A runtime failure is mixed up with an agent or reasoning failure | [Route failures](skills/route-failures/SKILL.md) |
@@ -198,7 +199,7 @@ The short version of [the decision log](docs/decisions.md):
 - `scripts/install_skills.sh` is an optional, dry-run-by-default installer that links or copies skill folders into host skill folders. See [Set up on your machine](#set-up-on-your-machine).
 - The root [LICENSE](LICENSE) is MIT for original content. Third-party projects keep their own licenses.
 
-Thirty-eight workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
+Forty workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
 
 ## Try one skill
 
@@ -221,10 +222,11 @@ These skills do not grant permission to publish, spend, modify production, or se
 
 ## What is implemented here
 
-- Thirty-eight written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
+- Forty written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
 - An offline proof-packet checker that verifies declared check status, revision match, and local evidence hashes. It does not independently judge the evidence.
 - An offline coverage scorer for nine pull-request prompts. It checks that a claimed report matches supported/applicable. It does not certify quality.
 - An interval calculator that separates summed work from wall-clock coverage.
+- A recorded-trace partitioner and table renderer. It cuts a time window at every span boundary, lists the spans active in each interval, reports the archive coverage it was given, and prints a missing value as Unknown. It reads a file you already have. It cannot tell whether the archive is complete or what caused a delay.
 - An eval scorecard that counts four verdicts apart and reports latency percentiles, tasks per hour, and dollars per task from a per-case CSV, labeling missing numbers as missing. It does not run an eval or check that the verdicts are right.
 - A chart-data builder that turns per-case results into a validated contract, flags estimates, and rejects untraceable numbers. It does not render a Page or run an eval.
 - A trace-record checker and a report checker. They reject a few dishonest shapes. They do not run an architecture or certify a result.
