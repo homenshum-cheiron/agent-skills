@@ -162,6 +162,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | Updates arrive from many places and each person needs only their part, ranked, today or overnight | [Owner-routed brief](skills/owner-routed-brief/SKILL.md) |
 | An eval result is one pooled score, or a speedup comes from a sum of durations | [Eval scorecard](skills/eval-scorecard/SKILL.md) |
 | An eval or benchmark is about to be presented as a Page, or charts would be rebuilt by hand | [Benchmark charts](skills/benchmark-charts/SKILL.md) |
+| A long task must decide whether a model swap, prompt, tool, or cost cut is worth adopting, and evidence costs money | [Self-driven long-run optimization](skills/self-driven-long-run-optimization/SKILL.md) |
 | Meeting or conference notes are only readable by the person who wrote them | [BLUF notes](skills/bluf-notes/SKILL.md) |
 | A pipeline needs a layer table a newcomer can follow, with a test and a key per layer | [Pipeline layer breakdown](skills/pipeline-layer-breakdown/SKILL.md) |
 | A pull request body, team-channel post, or coding-agent report needs background, cause, status and docs a newcomer can follow | [BLUF notes](skills/bluf-notes/SKILL.md) |
