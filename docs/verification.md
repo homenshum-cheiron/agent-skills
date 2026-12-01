@@ -11,6 +11,8 @@ python3 skills/proof-before-review/scripts/check_packet.py skills/proof-before-r
 python3 skills/proof-before-review/scripts/score_coverage.py skills/proof-before-review/examples/coverage.json
 python3 skills/measure-the-path/scripts/summarize_intervals.py skills/measure-the-path/examples/spans.json
 python3 skills/walk-the-document/scripts/docwalk.py outline skills/walk-the-document/examples/sample-guideline.md --depth 2
+python3 skills/page-overhaul/scripts/check_page.py skills/page-overhaul/examples/page.md
+python3 skills/narrated-story-clip/scripts/check_story.py heard skills/narrated-story-clip/examples/story.json skills/narrated-story-clip/examples/transcript.txt
 python3 skills/measure-the-path/scripts/check_trace_record.py skills/measure-the-path/examples/trace-hypothetical.json
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothetical.json
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothesis-only.json
@@ -30,6 +32,8 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Coverage marks: unknown or duplicate prompts, N/A without a rationale, a claimed report that does not match supported/applicable, and the fixture's 6/7 result.
 - Interval overlap, nesting, gaps, invalid numbers, and a specified observation window.
 - Document reader: section nesting, exact offsets for find and read, budget cuts with a continuing cursor, page and line ranges, files without headings, non-ASCII text, and refused requests.
+- Page-shape gate: a missing or renamed first screen, a step not named there, a step line without its stage or the step it builds on, steps or stages out of order, a missing or reordered part, a Before and After table without both columns, a number with no measured, derived or estimated mark, a missing source or picture line, a proposed change with no prototype line, a checkpoint that is missing, placed before its stage ends, or without measure, table, dated run log or stop rule, and a plain paragraph over 70 words outside a collapsed block. Synthetic page only.
+- Story-clip checker: a step with no text or more than 40 words, a key phrase in no step, a cloned voice without consent, a recording named in the story file, a page that did not finish, a caption that differs from the story, start times that do not rise, a spoken line longer than its slot, a transcript with a cut-off ending or lines in the wrong order, two missing key phrases, and entries of the wrong type reported as a finding or exit 2 with no traceback. It reads text and numbers; no audio or video is included or checked, and nothing checks that a line is spoken over the right step.
 - Trace records: missing time or tokens stored as a number, overlapping spans reported as wall time, a hypothesis labeled measured, a verdict treated as permission, and a prompt body exported under the minimal policy.
 - Report records: prose that disagrees with a figure, a chart series that disagrees with its table, a numeric chart on a hypothesis-only report, and a recommendation treated as permission.
 - Instruction scan: effort above a configurable cap (negated and quoted mentions ignored), non-instruction files skipped, past-dated pending lines, missing home paths, banned-versus-allowed pairs, duplicated copies, loader-size warnings, dated reports that never overwrite, and the `--fail-on-findings` exit code. Synthetic files only.

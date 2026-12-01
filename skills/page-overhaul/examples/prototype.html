@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype, not built: draft notices (synthetic)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; color: #222; background: #fff; }
+  .label { background: #fff3cd; border: 1px solid #b58900; padding: 6px 10px; display: inline-block; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
+  section { border: 1px solid #888; padding: 12px; }
+  .card { border: 1px dashed #555; padding: 8px; margin: 8px 0; }
+  nav a { margin-right: 12px; }
+  .state { display: none; }
+  .state:target, #start:not(:has(~ .state:target)) { display: block; }
+</style>
+</head>
+<body>
+<p class="label">Prototype, not built. Every name and number is invented.</p>
+<nav><a href="#start">Start</a><a href="#edited">One draft edited</a><a href="#sent">Sent</a></nav>
+<div class="pair">
+  <section>
+    <h2>Today</h2>
+    <p>Ana writes eleven messages by hand, one per late loan.</p>
+    <div class="card">To member 1: "Garden Birds" is late.</div>
+    <div class="card">To member 1: "Bread at Home" is late.</div>
+    <p>Nine more follow.</p>
+  </section>
+  <section>
+    <h2>Proposed</h2>
+    <div class="state" id="start">
+      <p>Nine drafts, one per member. Nothing is sent yet.</p>
+      <div class="card">To member 1: two books are late: "Garden Birds", "Bread at Home".</div>
+    </div>
+    <div class="state" id="edited">
+      <p>Ana changed the greeting on one draft.</p>
+      <div class="card">Hello again. Two books are late: "Garden Birds", "Bread at Home".</div>
+    </div>
+    <div class="state" id="sent">
+      <p>Ana pressed send. Nine messages went out. The page sent none by itself.</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
