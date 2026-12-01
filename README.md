@@ -151,6 +151,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | The user wants a repeating work or life process automated, or has dumped how they usually do it | [Goal-first automation](skills/goal-first-automation/SKILL.md) |
 | Search found the document but not the deciding passage | [Walk the document](skills/walk-the-document/SKILL.md) |
 | A big feature or new service needs one proposal a reviewer can take without asking | [System design proposal](skills/system-design-proposal/SKILL.md) |
+| A specification is missing from context, would be written from memory, or work has stopped to ask the user for next steps | [Spec writing and milestones](skills/spec-writing-and-milestones/SKILL.md) |
 | A failure is about to be met with a new model, catalog, or heavier pipeline | [Match methods](skills/match-methods/SKILL.md) |
 | A pipeline failure is about to be blamed on the last component that touched it, or a fix is proposed without naming the failure it moves | [Component SLA register](skills/component-sla-register/SKILL.md) |
 | A paper, a card, or a design doc is about to be built or evaluated before it is decoded | [Validate a proposal before building](skills/validate-proposal-before-build/SKILL.md) |
