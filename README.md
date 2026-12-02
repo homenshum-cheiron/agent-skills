@@ -150,6 +150,8 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A reader scans many status reports on a small screen and needs an acknowledgement, then short nested bullets | [Outcome-first updates](skills/outcome-first-updates/SKILL.md) |
 | Someone asks for background on a person or plan, or how likely something is, and the answer would be an uncounted percentage | [Brief and forecast](skills/brief-and-forecast/SKILL.md) |
 | A long answer needs to be scannable | [Scan long answers](skills/scan-long-answers/SKILL.md) |
+| A long page explains several changes that build on each other, and a newcomer cannot tell the order, the problem each one solves, or whether it helped | [Page overhaul](skills/page-overhaul/SKILL.md) |
+| A short narrated clip must show a flow step by step, and the voice, the captions and the screen must agree | [Narrated story clip](skills/narrated-story-clip/SKILL.md) |
 | A written procedure and the actual goal disagree, including when people and feelings are the subject | [First principles](skills/first-principles/SKILL.md) |
 | The user wants a repeating work or life process automated, or has dumped how they usually do it | [Goal-first automation](skills/goal-first-automation/SKILL.md) |
 | Search found the document but not the deciding passage | [Walk the document](skills/walk-the-document/SKILL.md) |
@@ -203,7 +205,7 @@ The short version of [the decision log](docs/decisions.md):
 - `scripts/install_skills.sh` is an optional, dry-run-by-default installer that links or copies skill folders into host skill folders. See [Set up on your machine](#set-up-on-your-machine).
 - The root [LICENSE](LICENSE) is MIT for original content. Third-party projects keep their own licenses.
 
-Forty workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
+Forty-five workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
 
 ## Try one skill
 
@@ -226,7 +228,7 @@ These skills do not grant permission to publish, spend, modify production, or se
 
 ## What is implemented here
 
-- Forty written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
+- Forty-five written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
 - An offline proof-packet checker that verifies declared check status, revision match, and local evidence hashes. It does not independently judge the evidence.
 - An offline coverage scorer for nine pull-request prompts. It checks that a claimed report matches supported/applicable. It does not certify quality.
 - An interval calculator that separates summed work from wall-clock coverage.
@@ -235,6 +237,7 @@ These skills do not grant permission to publish, spend, modify production, or se
 - A chart-data builder that turns per-case results into a validated contract, flags estimates, and rejects untraceable numbers. It does not render a Page or run an eval.
 - A trace-record checker and a report checker. They reject a few dishonest shapes. They do not run an architecture or certify a result.
 - An offline document reader that outlines one local text file, finds exact strings, and reads sections, pages, lines, or character ranges with exact offsets. It does not rank, embed, call a model, or convert PDF or HTML.
+- A page-shape gate and a story-clip checker. The gate reads a Markdown page for numbered step cards, seven parts in a fixed order, a Before and After table, a checkpoint after each stage, and a prototype line beside each proposed change. The checker compares a story file with what the page showed, the length of each spoken line, and a transcript of the finished clip. Neither records, speaks, transcribes or looks at a picture, and neither can tell whether a number or a source is true.
 - An offline instruction scanner for the weekly hygiene review: size against loader limits, effort above a configured cap, past-dated pending lines, missing home paths, banned-versus-allowed pairs, and duplicated copies. It reports candidates; it does not edit or judge them.
 - An optional skill installer that never overwrites and removes only its own links.
 - A four-line work-reply checker and a four-part worker-brief checker. They reject a few missing-label and missing-reason shapes. They do not judge the quality of the work.

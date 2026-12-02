@@ -1,0 +1,11 @@
+{
+  "title": "Booking the shared repair stand (synthetic)",
+  "page": "booking-demo.html",
+  "voice": {"kind": "stock", "name": "any stock synthetic voice"},
+  "key_phrases": ["repair stand", "ten o'clock", "turns grey"],
+  "steps": [
+    {"id": "s1", "say": "A neighbour opens the booking page and sees that the repair stand is free on Saturday."},
+    {"id": "s2", "say": "They pick the ten o'clock slot and type their first name."},
+    {"id": "s3", "say": "The page shows the booking, and the slot turns grey for everyone else."}
+  ]
+}
