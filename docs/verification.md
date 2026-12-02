@@ -17,6 +17,7 @@ python3 skills/match-methods/scripts/check_report.py skills/match-methods/exampl
 python3 scripts/check_autonomy_map.py docs/autonomy-map.json
 python3 skills/eval-scorecard/scripts/scorecard.py skills/eval-scorecard/examples/cases.csv --cost-scope "model only"
 python3 skills/worker-brief/scripts/lint_brief.py skills/worker-brief/examples/worked.md
+python3 skills/brief-and-forecast/scripts/forecast_packet.py check skills/brief-and-forecast/examples/packet.json
 ```
 
 The packet command checks a deliberately synthetic local example. The coverage command checks mark arithmetic for another synthetic example. Neither is evidence for a real pull request. Exit 0 from the coverage scorer means the nine marks are well formed. It does not mean every prompt was supported.
@@ -35,6 +36,8 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Instruction scan: effort above a configurable cap (negated and quoted mentions ignored), non-instruction files skipped, past-dated pending lines, missing home paths, banned-versus-allowed pairs, duplicated copies, loader-size warnings, dated reports that never overwrite, and the `--fail-on-findings` exit code. Synthetic files only.
 - Skill installer: dry run changes nothing, only existing host folders are used by default, existing folders are never overwritten, `--remove` deletes only its own links, and folder overrides and `--copy` work. Uses a temporary `HOME`.
 - Work-reply and worker-brief checkers: missing or reordered labels, a Done? line that does not start with Yes / No / Partly, a buried decision block, a problem or guardrail line with no reason, a Job section that is mostly numbered steps, and a long reply with no write-up path. Synthetic examples only.
+- Forecast packets: a probability that is not the counted prior plus its adjustments, a vague or missing base rate, a no-cases prior without two checked records and a reason, a confirmed claim without source, quote or date, an inferred claim with no known parent, an empty not-checked list, an unzoned or past deadline, a group that does not sum to 100%, a missing pre-mortem or action cost, and entries of the wrong type reported as findings or exit 2 with no traceback. `render` runs the check first. Ledger: no default location, nothing logged from a failed packet, an unknown key or a silent second resolution refused, a correction appended, a forecast logged after its outcome or after its deadline refused, a second log of one key refused, and the first logged row scored even when a later row is appended by hand. Synthetic packet only.
+- Nested-report checker: the stored example reply passes as printed, more than two acknowledgement sentences, a bullet over seven words, a one-level list, prose after the list, a link outside a last Files branch, and skipped code blocks. It counts words; it does not judge the report.
 
 ## What remains human or runtime work
 
