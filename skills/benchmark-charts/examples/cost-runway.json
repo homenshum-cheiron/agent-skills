@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "title": "Cumulative spend for sample reviews",
+  "scope": "Synthetic example. Each point shows model charges through that minute in one replay window.",
+  "time_unit": "minutes",
+  "points": [
+    {"time": 0, "observed": 0, "modeled": {"cache": 0, "checklist": 0}},
+    {"time": 6, "observed": 9, "modeled": {"cache": 9, "checklist": 9}},
+    {"time": 12, "observed": 18, "modeled": {"cache": 15, "checklist": 15}},
+    {"time": 18, "observed": 30, "modeled": {"cache": 21, "checklist": 20}},
+    {"time": 24, "observed": 43, "modeled": {"cache": 28, "checklist": 24}}
+  ],
+  "scenarios": [
+    {"id": "cache", "label": "Reuse stable context", "start": 6, "catalyst": "First reusable prompt", "assumption": "Eligible calls read unchanged tokens at the lower cache rate."},
+    {"id": "checklist", "parent": "cache", "label": "Add a review checklist", "start": 12, "catalyst": "First repeat review", "assumption": "The checklist catches the selected repeat work after context reuse."}
+  ],
+  "bars": {
+    "scenario": "checklist",
+    "categories": [
+      {"label": "Prompt input", "before": 22, "after": 7},
+      {"label": "Repeat review", "before": 8, "after": 4},
+      {"label": "Other charges", "before": 13, "after": 13}
+    ]
+  },
+  "notes": [
+    {"text": "Spend rises at each checkpoint", "children": [{"text": "Steeper segments mean faster spend"}]},
+    {"text": "Dashed lines show modeled spend", "children": [{"text": "The checklist follows context reuse"}, {"text": "Each exact value appears below"}]}
+  ],
+  "sources": [{"label": "Synthetic values in this file", "url": "./cost-runway.json"}]
+}
