@@ -19,6 +19,9 @@ python3 skills/match-methods/scripts/check_report.py skills/match-methods/exampl
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothesis-only.json
 python3 scripts/check_autonomy_map.py docs/autonomy-map.json
 python3 skills/eval-scorecard/scripts/scorecard.py skills/eval-scorecard/examples/cases.csv --cost-scope "model only"
+python3 skills/focus-routines/scripts/focus_check.py --selftest
+python3 skills/focus-routines/scripts/design_gate.py --selftest
+python3 skills/focus-routines/scripts/tier_route.py --selftest
 python3 skills/worker-brief/scripts/lint_brief.py skills/worker-brief/examples/worked.md
 python3 skills/brief-and-forecast/scripts/forecast_packet.py check skills/brief-and-forecast/examples/packet.json
 ```
@@ -41,6 +44,8 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Report records: prose that disagrees with a figure, a chart series that disagrees with its table, a numeric chart on a hypothesis-only report, and a recommendation treated as permission.
 - Instruction scan: effort above a configurable cap (negated and quoted mentions ignored), non-instruction files skipped, past-dated pending lines, missing home paths, banned-versus-allowed pairs, duplicated copies, loader-size warnings, dated reports that never overwrite, and the `--fail-on-findings` exit code. Synthetic files only.
 - Skill installer: dry run changes nothing, only existing host folders are used by default, existing folders are never overwritten, `--remove` deletes only its own links, and folder overrides and `--copy` work. Uses a temporary `HOME`.
+- Focus principles: each of the eleven `principle-*` folders has frontmatter that parses, a name that matches its folder, an "Apply when" description, `disable-model-invocation: true`, a short body that names its check, and a synthetic worked example; `focus-routines` indexes every one, and the README lists every one.
+- Focus routines: each of the seven state checks can fail, missing data is unverified and a broken file is inconclusive; design-first order by commit position (including same-second commits), thin or deleted design files, the exemption limit and its reason, and the ledger; the tier decision in and out of a block, on a weekend, at block edges and with a stale or broken state file; and the example hook on real pushes to a throwaway bare repository (block, pass, scope, grandfathering, chaining, broken setup, delete). Synthetic state only.
 - Work-reply and worker-brief checkers: missing or reordered labels, a Done? line that does not start with Yes / No / Partly, a buried decision block, a problem or guardrail line with no reason, a Job section that is mostly numbered steps, and a long reply with no write-up path. Synthetic examples only.
 - Forecast packets: a probability that is not the counted prior plus its adjustments, a vague or missing base rate, a no-cases prior without two checked records and a reason, a confirmed claim without source, quote or date, an inferred claim with no known parent, an empty not-checked list, an unzoned or past deadline, a group that does not sum to 100%, a missing pre-mortem or action cost, and entries of the wrong type reported as findings or exit 2 with no traceback. `render` runs the check first. Ledger: no default location, nothing logged from a failed packet, an unknown key or a silent second resolution refused, a correction appended, a forecast logged after its outcome or after its deadline refused, a second log of one key refused, and the first logged row scored even when a later row is appended by hand. Synthetic packet only.
 - Nested-report checker: the stored example reply passes as printed, more than two acknowledgement sentences, a bullet over seven words, a one-level list, prose after the list, a link outside a last Files branch, and skipped code blocks. It counts words; it does not judge the report.
@@ -53,6 +58,7 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Whether reading a document by place improves answers or cost on real long documents; no benchmark result is included.
 - Whether a method match improves a real task. `match-methods` ships no runner and no score. Publishing it is not a product improvement.
 - Whether the collection is autonomous or self-improving. `scripts/check_autonomy_map.py` only checks that the qualitative map does not claim a number or a demonstrated path. A passing map is not that proof.
+- Whether the focus routines shorten real work, whether a done-picture is a good one, and whether a design is sound. The checks see shape, timing and commit order only. The example hook was not installed anywhere by these checks.
 - Actual host installation/discovery, model behavior, live provider compatibility, authorization, and spending controls.
 - Confidentiality and legal review. The publication scan flags common patterns but is not a complete secret or privacy audit.
 
