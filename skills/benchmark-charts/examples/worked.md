@@ -22,3 +22,7 @@ Headline the Page may use, each traced to `examples/raw_results.json`:
 Per-case nested results stay in the drilldown. SEARCH-02 flips from fail to pass. MIGRATE-03 still misses `perms`. REPORT-04 still misses `schedule`. A compact-context arm is shown as a hatched cost bar and as `not measured` on quality and time.
 
 The Page also shows a score-versus-cost scatter, paired latency bars, a cost waterfall, a token-flow Sankey, a test-by-arm heatmap, dumbbell and slope charts, and a four-step reveal. Styles and sources are in [the catalogue](../references/STYLES.md).
+
+## Cost runway example
+
+The [synthetic cost input](cost-runway.json) shows observed cumulative spend and two modeled interventions. The review checklist branches from the earlier context-reuse scenario. The bars reconcile the observed and combined endpoints. Read the [offline input contract](../references/COST-RUNWAY.md) for the render command.
