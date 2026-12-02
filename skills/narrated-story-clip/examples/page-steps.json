@@ -1,0 +1,9 @@
+{
+  "done": true,
+  "end_ms": 15600,
+  "steps": [
+    {"id": "s1", "start_ms": 0, "caption": "A neighbour opens the booking page and sees that the repair stand is free on Saturday."},
+    {"id": "s2", "start_ms": 6200, "caption": "They pick the ten o'clock slot and type their first name."},
+    {"id": "s3", "start_ms": 10400, "caption": "The page shows the booking, and the slot turns grey for everyone else."}
+  ]
+}

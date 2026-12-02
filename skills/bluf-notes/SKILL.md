@@ -1,6 +1,6 @@
 ---
 name: bluf-notes
-description: "Use when condensing notes, conference takeaways, research or status into something readable at a glance, and when writing pull request bodies, team-channel posts, findings reports with gaps and fix plans, a visual artifact with system design diagrams, or a coding agent's report back to its owner: bottom line first, owner named, every sentence proof-checked with a verdict and a shareable source link."
+description: "Use when condensing notes, research, or status into a glanceable write-up, pull request body, findings report, visual artifact, or owner report: bottom line first, owner on every card, claims proof-checked with a source link, and the background a newcomer needs."
 ---
 
 # BLUF notes
@@ -49,6 +49,10 @@ Pull request bodies include how it was tested and the risk if wrong. Agent repor
 ## Evidence standard: proof-check every sentence before it ships
 
 A note is not ready until every factual sentence has been checked against its source. Split the draft into claims, search every system the user actually works in, and give each claim a verdict: verified, wrong, unverified, or inference (label "our read"). Each verified claim carries a shareable link. Never upgrade a guess to a fact. See the [reference](references/findings-artifacts-evidence.md).
+
+## Chat replies that report on work
+
+Start every work reply with **Needs you**, **Done?**, **How**, and **Problems**, in that order. Details and the checker: [chat replies](references/chat-replies.md).
 
 ## Plain-English rules
 

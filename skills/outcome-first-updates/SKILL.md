@@ -25,4 +25,6 @@ Tell the reader what changed and what they need to do, not how many agents were 
 
 For a saved report, page or long write-up, pick one document shape and validate existing reports against it; see [report shape and validation](references/report-shape.md).
 
+For a reader who scans many reports on a small screen, a short confirmation followed by an outline of seven-word bullets can replace the usual reply; see [acknowledge, then a nested report](references/ack-then-nested-report.md) and its checker. It is one optional shape, and a reply shape that the destination project names still governs.
+
 Use [the worked example](examples/worked.md). Match the recipient and channel rather than filling a template. This skill does not require a particular typography. A long answer that only needs scanning is a formatting pass, not a status.
