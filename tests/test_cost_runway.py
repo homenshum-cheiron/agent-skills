@@ -27,6 +27,10 @@ class CostRunway(unittest.TestCase):
     def example(self):
         return json.loads(EXAMPLE.read_text(encoding="utf-8"))
 
+    def test_documented_example_source_resolves_from_skill_root(self):
+        for source in self.example()["sources"]:
+            self.assertTrue((SKILL / source["url"]).is_file(), source["url"])
+
     def test_reuses_parent_at_child_catalyst(self):
         result, chart = self.render(self.example())
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -188,6 +188,17 @@ def elapsed(value):
     return label.rstrip("0").rstrip(".") if "." in label else label
 
 
+def catalyst_clock(value, unit):
+    if unit == "hours" and 0 < value < 1:
+        value, unit = value * 60, "minutes"
+    if unit == "minutes" and 0 < value < 1:
+        value, unit = value * 60, "seconds"
+    shown = round(value, max(1, -value.adjusted()))
+    precision = "about " if shown != value else ""
+    label = unit[:-1] if shown == 1 else unit
+    return f"{precision}{elapsed(shown)} {label}"
+
+
 def axis_large(value):
     for scale, suffix in ((10**12, "T"), (10**9, "B"), (10**6, "M"), (10**3, "k")):
         if value >= scale:
@@ -267,12 +278,11 @@ def render_legend(data):
              f'<div><strong>Observed spend</strong> {money_label(last["observed"])}</div></li>']
     for index, (key, scenario) in enumerate(data["scenarios"].items()):
         label, catalyst = map(escape, (scenario["label"], scenario["catalyst"]))
-        start = elapsed(scenario["start"])
-        unit = data["time_unit"][:-1] if scenario["start"] == 1 else data["time_unit"]
+        start = catalyst_clock(scenario["start"], data["time_unit"])
         value = money_label(last["modeled"][key])
         items.append(f'<li><i class="runway-swatch modeled" aria-hidden="true" style="--series:{PALETTE[index]}"></i>'
                      f'<div><strong>{"AB"[index]}. {label} · Modeled</strong> {value}'
-                     f'<small>{catalyst} at {start} {unit}</small></div></li>')
+                     f'<small>{catalyst} at {start}</small></div></li>')
     return '<ul class="runway-legend" aria-label="Line legend">' + "".join(items) + "</ul>"
 
 

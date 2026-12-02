@@ -26,5 +26,5 @@
     {"text": "Spend rises at each checkpoint", "children": [{"text": "Steeper segments mean faster spend"}]},
     {"text": "Dashed lines show modeled spend", "children": [{"text": "The checklist follows context reuse"}, {"text": "Each exact value appears below"}]}
   ],
-  "sources": [{"label": "Synthetic values in this file", "url": "./cost-runway.json"}]
+  "sources": [{"label": "Synthetic values in this file", "url": "./examples/cost-runway.json"}]
 }
