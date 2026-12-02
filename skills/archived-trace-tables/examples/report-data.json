@@ -1,0 +1,21 @@
+{
+  "title": "Why the handbook answer took a second (synthetic)",
+  "intro": "One recorded run, read from a two-page export. Five of six reported rows were fetched, so every table is a partial sample.",
+  "sections": [
+    {
+      "title": "Calls and outcomes",
+      "text": "Each row is one recorded call. A missing value was not in the export.",
+      "columns": ["Call", "Input", "Outcome", "Observed or inferred"],
+      "rows": [
+        ["plan", "The user's question", "A search query", "Observed"],
+        ["search", "The query", "Two chapters", "Observed"],
+        ["read-a | read-b", "One chapter each", "Notes", "Observed; they ran at the same time"],
+        ["write", "Notes", null, "End not recorded"]
+      ],
+      "sources": [
+        {"title": "Export page 1", "url": "export/page-1.json"},
+        {"title": "Export page 2", "url": "export/page-2.json"}
+      ]
+    }
+  ]
+}

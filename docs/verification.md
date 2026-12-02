@@ -10,6 +10,7 @@ python3 -m unittest discover -s tests -v
 python3 skills/proof-before-review/scripts/check_packet.py skills/proof-before-review/examples/packet.json
 python3 skills/proof-before-review/scripts/score_coverage.py skills/proof-before-review/examples/coverage.json
 python3 skills/measure-the-path/scripts/summarize_intervals.py skills/measure-the-path/examples/spans.json
+python3 skills/archived-trace-tables/scripts/trace_tables.py report skills/archived-trace-tables/examples/report-data.json -
 python3 skills/walk-the-document/scripts/docwalk.py outline skills/walk-the-document/examples/sample-guideline.md --depth 2
 python3 skills/measure-the-path/scripts/check_trace_record.py skills/measure-the-path/examples/trace-hypothetical.json
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothetical.json
@@ -30,6 +31,7 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Proof packet malformed inputs, revision drift, missing/changed evidence, failed/not-run/blocked checks, and pass bookkeeping.
 - Coverage marks: unknown or duplicate prompts, N/A without a rationale, a claimed report that does not match supported/applicable, and the fixture's 6/7 result.
 - Interval overlap, nesting, gaps, invalid numbers, and a specified observation window.
+- Recorded-trace tables: concurrent spans not added into wall time, contiguous intervals that cover the window, a span with no recorded end kept unknown, the time after such a span starts marked unknown and not unattributed, a zero-length span not filed as outside the window, a parent missing from the archive, partial coverage unless the row counts agree and nothing was cut, spans clipped to or outside the window, a repeated id and an end before its start refused, a partition whose stored intervals, totals or coverage status differ from a fresh computation refused before rendering, table cells that cannot break a table, a null cell printed as Unknown, a relative source pointer printed as text and an http(s) source as a link, an absolute path or another scheme refused, and an unwritable output reported with exit 2 and no traceback. Synthetic trace only.
 - Document reader: section nesting, exact offsets for find and read, budget cuts with a continuing cursor, page and line ranges, files without headings, non-ASCII text, and refused requests.
 - Trace records: missing time or tokens stored as a number, overlapping spans reported as wall time, a hypothesis labeled measured, a verdict treated as permission, and a prompt body exported under the minimal policy.
 - Report records: prose that disagrees with a figure, a chart series that disagrees with its table, a numeric chart on a hypothesis-only report, and a recommendation treated as permission.
