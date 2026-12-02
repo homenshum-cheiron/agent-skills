@@ -7,7 +7,7 @@ description: "Use when a long task will not finish in one lap, spends money or s
 
 This skill makes long work finish, and makes it checkable. It fixes the goal in a contract, keeps one living plan file as the only source of state, and refuses to call anything done without evidence.
 
-Read [the rules](references/RULES.md) first. Copy [the skeleton](references/TEMPLATES.md). Source tags point at [SOURCES.md](references/SOURCES.md). See [host notes](references/HOST-NOTES.md) and the hypothetical [worked example](examples/worked.md). A general specification-and-milestones skill, if present, still applies.
+Read [the rules](references/RULES.md) first. Copy [the skeleton](references/TEMPLATES.md). Source tags point at [SOURCES.md](references/SOURCES.md). See [host notes](references/HOST-NOTES.md) and the hypothetical [worked example](examples/worked.md). A general specification-and-milestones skill, if present, still applies. Variants for Claude Code, Codex, and the Grok Build CLI are in [references/hosts/README.md](references/hosts/README.md).
 
 ## When to use it
 
