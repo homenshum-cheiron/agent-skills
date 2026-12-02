@@ -1,0 +1,3 @@
+<!-- Paste after `/goal ` in the Codex CLI, or use as the prompt for `codex exec`. The goal text becomes the first prompt and the completion criteria. [CX-lrw] -->
+
+<desired end state> verified by <specific evidence: test, report, artifact, command output> while preserving <constraints>. Use <allowed inputs, tools, folders>. The plan is <task-folder>/PLAN.md; keep it current and read it first after any restart. Between iterations, pick the riskiest unproven requirement. Mark the goal complete only after the audit table in the plan shows every requirement PROVEN. If blocked or no valid path remains, report the attempted paths, the evidence, the blocker, and the exact input that would unlock progress.

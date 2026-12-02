@@ -1,0 +1,12 @@
+{
+  "anchor": {"event": "The service logged that it received the question", "source": "export/page-1.json#obs-request", "utc": "2026-02-10T09:00:00Z"},
+  "window_ms": [0, 1000],
+  "coverage": {"pages_fetched": 2, "rows_reported": 6, "rows_fetched": 5, "truncated": false},
+  "spans": [
+    {"id": "plan", "label": "Model call: plan the search", "start_ms": 0, "end_ms": 120, "source": "export/page-1.json#obs-plan", "parent": null},
+    {"id": "search", "label": "Tool call: search the handbook", "start_ms": 150, "end_ms": 400, "source": "export/page-1.json#obs-search", "parent": "plan"},
+    {"id": "read-a", "label": "Worker: read chapter 3", "start_ms": 400, "end_ms": 700, "source": "export/page-2.json#obs-read-a", "parent": "search"},
+    {"id": "read-b", "label": "Worker: read chapter 7", "start_ms": 420, "end_ms": 900, "source": "export/page-2.json#obs-read-b", "parent": "search"},
+    {"id": "write", "label": "Model call: write the answer", "start_ms": 930, "end_ms": null, "source": "export/page-2.json#obs-write", "parent": "obs-merge"}
+  ]
+}

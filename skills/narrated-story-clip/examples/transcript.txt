@@ -1,0 +1,3 @@
+[0.00 -> 5.48] A neighbor opens the booking page and sees that the repair stand is free on Saturday.
+[6.20 -> 10.02] They pick the ten o'clock slot and type their first name.
+[10.40 -> 15.03] The page shows the booking and the slot turns gray for everyone else.

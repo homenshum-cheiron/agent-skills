@@ -1,0 +1,42 @@
+{
+  "slug": "choir-programmes-example",
+  "asked": "The print shop says our concert programmes will be ready on Thursday. Will they be, and what should I do today?",
+  "as_of": "2026-05-11T09:00:00+01:00",
+  "scenario": "The choir secretary must choose by Wednesday noon whether to place a rush order at a second shop; the programmes are needed at Saturday's concert.",
+  "claims": [
+    {"id": "c1", "fact": "The print shop wrote that the order can be collected on Thursday.", "status": "CONFIRMED",
+     "source": "https://example.org/orders/thread-12#msg-4", "quote": "Your 300 programmes will be ready to collect on Thursday.", "date": "2026-05-11"},
+    {"id": "c2", "fact": "The choir approved the final proof, so no change is waiting.", "status": "CONFIRMED",
+     "source": "https://example.org/orders/thread-12#msg-3", "quote": "Proof approved, please print as shown.", "date": "2026-05-11"},
+    {"id": "c3", "fact": "The shop has one of its two presses out for repair this week.", "status": "CONFIRMED",
+     "source": "https://example.org/orders/thread-12#msg-4", "quote": "One press is out for repair this week, so we are running a single machine.", "date": "2026-05-11"},
+    {"id": "c4", "fact": "The order waits behind the shop's other jobs on a single press.", "status": "INFERRED", "from": ["c1", "c3"]}
+  ],
+  "not_checked": ["The shop's job queue for this week", "Phone conversations between the secretary and the shop owner"],
+  "forecasts": [
+    {"id": "f1", "question": "Are the programmes ready to collect by 5 PM on Thursday 14 May?",
+     "resolves_by": "2026-05-14T17:00:00+01:00",
+     "resolution": "YES if order thread 12 holds a collection notice or a receipt from the shop, timed before 5 PM on Thursday.",
+     "base_rate": {"reference_class": "Collection days this shop promised for the choir's earlier print orders", "hits": 6, "n": 9,
+                   "source": "https://example.org/orders/search?q=%22ready+to+collect%22", "window": "Jan 2024 to Apr 2026"},
+     "adjustments": [
+       {"evidence": "The proof is approved, so printing can start without another round", "claims": ["c2"], "pp": 8},
+       {"evidence": "Half of the shop's presses are out of service this week", "claims": ["c3", "c4"], "pp": -15}
+     ],
+     "probability": 0.57,
+     "wrong_if": "All nine earlier orders were printed with both presses running, so the count may flatter this week.",
+     "update": [{"if": "the shop sends a photo of printed sheets by Wednesday noon", "then": 0.85},
+                {"if": "the shop does not answer a status request by Wednesday evening", "then": 0.35}]},
+    {"id": "f2", "question": "Does a second shop accept a rush order placed on Wednesday for delivery on Friday?",
+     "resolves_by": "2026-05-13T17:00:00+01:00",
+     "resolution": "YES if the second shop confirms in writing a Friday delivery for an order placed on Wednesday.",
+     "base_rate": {"none_found": true, "checked": ["The choir's order history, which holds no order with any second shop", "The second shop's public price list, which names a rush service and no lead time"],
+                   "prior": 0.5, "why": "Estimate: the shop advertises a rush service, and nothing shows whether it has room this week."},
+     "adjustments": [],
+     "probability": 0.5,
+     "wrong_if": "Concert season fills every local shop in the same week.",
+     "update": [{"if": "the second shop gives a written rush quote on Tuesday", "then": 0.9}]}
+  ],
+  "action": {"do": "Ask the second shop today for a written rush quote, and place that order only if the first shop has shown no printed sheets by Wednesday noon.",
+             "cost": "15 minutes today; no money unless the rush order is placed", "wrong_if": "The second shop wants a deposit to hold the slot."}
+}

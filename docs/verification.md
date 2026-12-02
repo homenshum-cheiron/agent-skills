@@ -10,13 +10,17 @@ python3 -m unittest discover -s tests -v
 python3 skills/proof-before-review/scripts/check_packet.py skills/proof-before-review/examples/packet.json
 python3 skills/proof-before-review/scripts/score_coverage.py skills/proof-before-review/examples/coverage.json
 python3 skills/measure-the-path/scripts/summarize_intervals.py skills/measure-the-path/examples/spans.json
+python3 skills/archived-trace-tables/scripts/trace_tables.py report skills/archived-trace-tables/examples/report-data.json -
 python3 skills/walk-the-document/scripts/docwalk.py outline skills/walk-the-document/examples/sample-guideline.md --depth 2
+python3 skills/page-overhaul/scripts/check_page.py skills/page-overhaul/examples/page.md
+python3 skills/narrated-story-clip/scripts/check_story.py heard skills/narrated-story-clip/examples/story.json skills/narrated-story-clip/examples/transcript.txt
 python3 skills/measure-the-path/scripts/check_trace_record.py skills/measure-the-path/examples/trace-hypothetical.json
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothetical.json
 python3 skills/match-methods/scripts/check_report.py skills/match-methods/examples/report-hypothesis-only.json
 python3 scripts/check_autonomy_map.py docs/autonomy-map.json
 python3 skills/eval-scorecard/scripts/scorecard.py skills/eval-scorecard/examples/cases.csv --cost-scope "model only"
 python3 skills/worker-brief/scripts/lint_brief.py skills/worker-brief/examples/worked.md
+python3 skills/brief-and-forecast/scripts/forecast_packet.py check skills/brief-and-forecast/examples/packet.json
 ```
 
 The packet command checks a deliberately synthetic local example. The coverage command checks mark arithmetic for another synthetic example. Neither is evidence for a real pull request. Exit 0 from the coverage scorer means the nine marks are well formed. It does not mean every prompt was supported.
@@ -29,12 +33,17 @@ The packet command checks a deliberately synthetic local example. The coverage c
 - Proof packet malformed inputs, revision drift, missing/changed evidence, failed/not-run/blocked checks, and pass bookkeeping.
 - Coverage marks: unknown or duplicate prompts, N/A without a rationale, a claimed report that does not match supported/applicable, and the fixture's 6/7 result.
 - Interval overlap, nesting, gaps, invalid numbers, and a specified observation window.
+- Recorded-trace tables: concurrent spans not added into wall time, contiguous intervals that cover the window, a span with no recorded end kept unknown, the time after such a span starts marked unknown and not unattributed, a zero-length span not filed as outside the window, a parent missing from the archive, partial coverage unless the row counts agree and nothing was cut, spans clipped to or outside the window, a repeated id and an end before its start refused, a partition whose stored intervals, totals or coverage status differ from a fresh computation refused before rendering, table cells that cannot break a table, a null cell printed as Unknown, a relative source pointer printed as text and an http(s) source as a link, an absolute path or another scheme refused, and an unwritable output reported with exit 2 and no traceback. Synthetic trace only.
 - Document reader: section nesting, exact offsets for find and read, budget cuts with a continuing cursor, page and line ranges, files without headings, non-ASCII text, and refused requests.
+- Page-shape gate: a missing or renamed first screen, a step not named there, a step line without its stage or the step it builds on, steps or stages out of order, a missing or reordered part, a Before and After table without both columns, a number with no measured, derived or estimated mark, a missing source or picture line, a proposed change with no prototype line, a checkpoint that is missing, placed before its stage ends, or without measure, table, dated run log or stop rule, and a plain paragraph over 70 words outside a collapsed block. Synthetic page only.
+- Story-clip checker: a step with no text or more than 40 words, a key phrase in no step, a cloned voice without consent, a recording named in the story file, a page that did not finish, a caption that differs from the story, start times that do not rise, a spoken line longer than its slot, a transcript with a cut-off ending or lines in the wrong order, two missing key phrases, and entries of the wrong type reported as a finding or exit 2 with no traceback. It reads text and numbers; no audio or video is included or checked, and nothing checks that a line is spoken over the right step.
 - Trace records: missing time or tokens stored as a number, overlapping spans reported as wall time, a hypothesis labeled measured, a verdict treated as permission, and a prompt body exported under the minimal policy.
 - Report records: prose that disagrees with a figure, a chart series that disagrees with its table, a numeric chart on a hypothesis-only report, and a recommendation treated as permission.
 - Instruction scan: effort above a configurable cap (negated and quoted mentions ignored), non-instruction files skipped, past-dated pending lines, missing home paths, banned-versus-allowed pairs, duplicated copies, loader-size warnings, dated reports that never overwrite, and the `--fail-on-findings` exit code. Synthetic files only.
 - Skill installer: dry run changes nothing, only existing host folders are used by default, existing folders are never overwritten, `--remove` deletes only its own links, and folder overrides and `--copy` work. Uses a temporary `HOME`.
 - Work-reply and worker-brief checkers: missing or reordered labels, a Done? line that does not start with Yes / No / Partly, a buried decision block, a problem or guardrail line with no reason, a Job section that is mostly numbered steps, and a long reply with no write-up path. Synthetic examples only.
+- Forecast packets: a probability that is not the counted prior plus its adjustments, a vague or missing base rate, a no-cases prior without two checked records and a reason, a confirmed claim without source, quote or date, an inferred claim with no known parent, an empty not-checked list, an unzoned or past deadline, a group that does not sum to 100%, a missing pre-mortem or action cost, and entries of the wrong type reported as findings or exit 2 with no traceback. `render` runs the check first. Ledger: no default location, nothing logged from a failed packet, an unknown key or a silent second resolution refused, a correction appended, a forecast logged after its outcome or after its deadline refused, a second log of one key refused, and the first logged row scored even when a later row is appended by hand. Synthetic packet only.
+- Nested-report checker: the stored example reply passes as printed, more than two acknowledgement sentences, a bullet over seven words, a one-level list, prose after the list, a link outside a last Files branch, and skipped code blocks. It counts words; it does not judge the report.
 
 ## What remains human or runtime work
 

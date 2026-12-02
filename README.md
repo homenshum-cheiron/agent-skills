@@ -121,6 +121,7 @@ These are usage shapes that should apply in any workshop with more than one acco
 | Report the outcome, the evidence limit, and the next decision | [Outcome-first updates](skills/outcome-first-updates/SKILL.md) |
 | Turn the day's signals into one ranked brief where each owner sees only their cards, with a daily and a nightly handoff mode | [Owner-routed brief](skills/owner-routed-brief/SKILL.md) |
 | Report an eval batch with four separate verdicts, p50 and p95, tasks per hour, and dollars per task | [Eval scorecard](skills/eval-scorecard/SKILL.md) |
+| Present an eval or A/B comparison as a shareable Page of per-case charts | [Benchmark charts](skills/benchmark-charts/SKILL.md) |
 
 The catalog below is the rest of the collection: scenario, direction, proof, measurement, and the other stuck-point recipes. A later public skill could cover the preflight across accounts and live sessions, mid-task host or account switching, and isolated fresh-context calls as one package. Those methods are described here; they are not yet a standalone folder in this repository.
 
@@ -136,6 +137,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A session is ending, or only some of the work is free to start | [One-writer handoff](skills/one-writer-handoff/SKILL.md) |
 | A tool, library, or model choice is about to follow a feature list | [Criteria before choice](skills/criteria-before-choice/SKILL.md) |
 | A request is slow or expensive, or a speedup is about to be claimed | [Measure the path](skills/measure-the-path/SKILL.md) |
+| A run already happened and someone asks where its time went or what the agent did, and a rerun would not show that run | [Archived trace tables](skills/archived-trace-tables/SKILL.md) |
 | The tool list keeps growing | [Lean tool context](skills/lean-tool-context/SKILL.md) |
 | The prompt is accumulating more than a small working set | [Working set](skills/working-set/SKILL.md) |
 | A runtime failure is mixed up with an agent or reasoning failure | [Route failures](skills/route-failures/SKILL.md) |
@@ -146,10 +148,16 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A search hits an older rule that may have been replaced | [Encode corrections](skills/encode-corrections/SKILL.md) |
 | A handoff, a restart, or a contradicting fact may have dropped a decision | [Context check](skills/context-check/SKILL.md) |
 | An update lists activity, or a message is about to be sent | [Outcome-first updates](skills/outcome-first-updates/SKILL.md) |
+| A reader scans many status reports on a small screen and needs an acknowledgement, then short nested bullets | [Outcome-first updates](skills/outcome-first-updates/SKILL.md) |
+| Someone asks for background on a person or plan, or how likely something is, and the answer would be an uncounted percentage | [Brief and forecast](skills/brief-and-forecast/SKILL.md) |
 | A long answer needs to be scannable | [Scan long answers](skills/scan-long-answers/SKILL.md) |
+| A long page explains several changes that build on each other, and a newcomer cannot tell the order, the problem each one solves, or whether it helped | [Page overhaul](skills/page-overhaul/SKILL.md) |
+| A short narrated clip must show a flow step by step, and the voice, the captions and the screen must agree | [Narrated story clip](skills/narrated-story-clip/SKILL.md) |
 | A written procedure and the actual goal disagree, including when people and feelings are the subject | [First principles](skills/first-principles/SKILL.md) |
+| The user wants a repeating work or life process automated, or has dumped how they usually do it | [Goal-first automation](skills/goal-first-automation/SKILL.md) |
 | Search found the document but not the deciding passage | [Walk the document](skills/walk-the-document/SKILL.md) |
 | A big feature or new service needs one proposal a reviewer can take without asking | [System design proposal](skills/system-design-proposal/SKILL.md) |
+| A specification is missing from context, would be written from memory, or work has stopped to ask the user for next steps | [Spec writing and milestones](skills/spec-writing-and-milestones/SKILL.md) |
 | A failure is about to be met with a new model, catalog, or heavier pipeline | [Match methods](skills/match-methods/SKILL.md) |
 | A pipeline failure is about to be blamed on the last component that touched it, or a fix is proposed without naming the failure it moves | [Component SLA register](skills/component-sla-register/SKILL.md) |
 | A paper, a card, or a design doc is about to be built or evaluated before it is decoded | [Validate a proposal before building](skills/validate-proposal-before-build/SKILL.md) |
@@ -160,6 +168,9 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | Standing instructions contradict each other, outgrow a loader limit, or promise methods that never fire | [Instruction hygiene review](skills/instruction-hygiene-review/SKILL.md) |
 | Updates arrive from many places and each person needs only their part, ranked, today or overnight | [Owner-routed brief](skills/owner-routed-brief/SKILL.md) |
 | An eval result is one pooled score, or a speedup comes from a sum of durations | [Eval scorecard](skills/eval-scorecard/SKILL.md) |
+| An eval or benchmark is about to be presented as a Page, or charts would be rebuilt by hand | [Benchmark charts](skills/benchmark-charts/SKILL.md) |
+| A long task will not finish in one lap, needs more than one verified artifact, or the owner asks where the work stands | [Exhaustive ExecPlan for long-running work](skills/exhaustive-execplan-long-run/SKILL.md) |
+| A long task must decide whether a model swap, prompt, tool, or cost cut is worth adopting, and evidence costs money | [Self-driven long-run optimization](skills/self-driven-long-run-optimization/SKILL.md) |
 | Meeting or conference notes are only readable by the person who wrote them | [BLUF notes](skills/bluf-notes/SKILL.md) |
 | A pipeline needs a layer table a newcomer can follow, with a test and a key per layer | [Pipeline layer breakdown](skills/pipeline-layer-breakdown/SKILL.md) |
 | A pull request body, team-channel post, or coding-agent report needs background, cause, status and docs a newcomer can follow | [BLUF notes](skills/bluf-notes/SKILL.md) |
@@ -195,7 +206,7 @@ The short version of [the decision log](docs/decisions.md):
 - `scripts/install_skills.sh` is an optional, dry-run-by-default installer that links or copies skill folders into host skill folders. See [Set up on your machine](#set-up-on-your-machine).
 - The root [LICENSE](LICENSE) is MIT for original content. Third-party projects keep their own licenses.
 
-Thirty-seven workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
+Forty-six workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
 
 ## Try one skill
 
@@ -218,17 +229,21 @@ These skills do not grant permission to publish, spend, modify production, or se
 
 ## What is implemented here
 
-- Thirty-seven written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
+- Forty-six written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
 - An offline proof-packet checker that verifies declared check status, revision match, and local evidence hashes. It does not independently judge the evidence.
 - An offline self-review gate checker that sorts an action into a tier, checks that the recorded tests and an independent review ran on the same tip with every finding disposed, appends a decision-log row, and says act, blocked, needs the owner, or revert. It does not run checks or grant permission.
 - An offline coverage scorer for nine pull-request prompts. It checks that a claimed report matches supported/applicable. It does not certify quality.
 - An interval calculator that separates summed work from wall-clock coverage.
+- A recorded-trace partitioner and table renderer. It cuts a time window at every span boundary, lists the spans active in each interval, reports the archive coverage it was given, and prints a missing value as Unknown. It reads a file you already have. It cannot tell whether the archive is complete or what caused a delay.
 - An eval scorecard that counts four verdicts apart and reports latency percentiles, tasks per hour, and dollars per task from a per-case CSV, labeling missing numbers as missing. It does not run an eval or check that the verdicts are right.
+- A chart-data builder that turns per-case results into a validated contract, flags estimates, and rejects untraceable numbers. It does not render a Page or run an eval.
 - A trace-record checker and a report checker. They reject a few dishonest shapes. They do not run an architecture or certify a result.
 - An offline document reader that outlines one local text file, finds exact strings, and reads sections, pages, lines, or character ranges with exact offsets. It does not rank, embed, call a model, or convert PDF or HTML.
+- A page-shape gate and a story-clip checker. The gate reads a Markdown page for numbered step cards, seven parts in a fixed order, a Before and After table, a checkpoint after each stage, and a prototype line beside each proposed change. The checker compares a story file with what the page showed, the length of each spoken line, and a transcript of the finished clip. Neither records, speaks, transcribes or looks at a picture, and neither can tell whether a number or a source is true.
 - An offline instruction scanner for the weekly hygiene review: size against loader limits, effort above a configured cap, past-dated pending lines, missing home paths, banned-versus-allowed pairs, and duplicated copies. It reports candidates; it does not edit or judge them.
 - An optional skill installer that never overwrites and removes only its own links.
 - A four-line work-reply checker and a four-part worker-brief checker. They reject a few missing-label and missing-reason shapes. They do not judge the quality of the work.
+- A forecast-packet checker with an append-only local ledger and a Brier scorer, and a nested-report checker. The first recomputes each probability from a counted base rate plus stated adjustments. The second counts sentences, words and nesting. Neither can tell whether a count, a source or a status is true.
 - Repository checks for package structure, the README catalog, and local links, plus unit tests.
 
 **Not implemented:** a live orchestration service, a model router, spend enforcement, distributed locking or fencing, a production monitor, an auto-fix agent, or a recursive self-improvement loop. `pipeline-inefficiency-loop` is a written procedure for a person or an agent to follow lap by lap. It does not run a loop, and it does not demonstrate repeated improvement. An example handoff, ledger line, coverage score, or HTML mock does not create those systems.
