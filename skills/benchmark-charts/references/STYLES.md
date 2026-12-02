@@ -18,6 +18,7 @@ Every style below still obeys the data contract: per-case results come first, po
 | Before-and-after change for a handful of cases, crossings included | Slope chart | Yes |
 | Rank over three or more versions or dates | Bump chart | Catalogue only |
 | How a total cost or token bill walks from A to B | Waterfall | Yes |
+| How cumulative cost changes after interventions | [Cost runway](COST-RUNWAY.md) | Offline HTML |
 | Where tokens or dollars flow between stages | Sankey | Yes |
 | A case × test (or market) pass/fail matrix | Heatmap | Yes |
 | A few dates, runs or milestones with notes | Annotated timeline | Catalogue only |

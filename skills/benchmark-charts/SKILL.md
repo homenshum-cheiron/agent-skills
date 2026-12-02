@@ -1,13 +1,25 @@
 ---
 name: benchmark-charts
-description: "Use when presenting an eval, benchmark or A/B comparison as a shareable Page: build contract JSON, then Cognition-style charts (headline strip, small multiples, score-versus-cost, latency bars, stage breakdown, per-case drilldown) with estimates hatched and missing values shown as not measured."
+description: "Use when presenting evals, benchmarks or A/B comparisons on a shareable Page, or explaining cumulative spending and modeled interventions with a before-and-after cost breakdown in offline HTML."
 ---
 
 # Benchmark charts
 
-Turn per-case results into a presentation-grade Page instead of rebuilding charts by hand. The default look follows [Introducing SWE-2.1](https://cognition.com/blog/swe-2-1). Other forms live in [the styles catalogue](references/STYLES.md).
+Turn per-case results into a presentation Page or build an offline cost runway. The Canvas look follows [Introducing SWE-2.1](https://cognition.com/blog/swe-2-1). Other forms live in [the styles catalogue](references/STYLES.md).
 
-Pair this with the eval-scorecard skill when you still need four verdicts, percentiles and dollars per task in a table. This skill is the Page.
+Pair this with the eval-scorecard skill when you still need four verdicts, percentiles and dollars per task in a table.
+
+## Cost runway
+
+For a cost reduction story, start with the cumulative spend chart. Use archived or measured charges on one time axis. Draw the observed line solid and each modeled intervention dashed from its named catalyst. Show observed and modeled amounts by cost category beneath the line. Use exact values, a legend, and nested notes of seven words or fewer.
+
+Use the [offline input contract](references/COST-RUNWAY.md) and [synthetic input](examples/cost-runway.json). From the skill directory, run:
+
+```sh
+python3 scripts/render_cost_runway.py examples/cost-runway.json cost-runway.html
+```
+
+Add `--fragment` to embed the charts into an existing HTML report. The tool validates the time series, scenario start and bar totals. Source evidence supports the claims. The renderer requires no network or model calls.
 
 ## Steps
 
@@ -25,7 +37,7 @@ The script exits 2 on an untraceable number, an estimate with no `ESTIMATE` labe
 
 ## Premium interactive standard
 
-Every chart and node graph must meet [the premium interactive standard](references/PREMIUM-INTERACTIVE.md), checklist P0–P14. In short:
+Every chart and node graph on a Canvas Page must meet [the premium interactive standard](references/PREMIUM-INTERACTIVE.md), checklist P0–P14. In short:
 
 - Paste the shared primitives from `references/premium-primitives.tsx` unchanged.
 - Wrap each chart in `ChartFrame`, and spread `mark(c, tip)` on every data mark.
