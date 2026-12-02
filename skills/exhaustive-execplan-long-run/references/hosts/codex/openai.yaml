@@ -1,0 +1,3 @@
+# Optional: skill folder agents/openai.yaml. [CX-skills]
+policy:
+  allow_implicit_invocation: true   # default true; false means only explicit $exhaustive-execplan-long-run
