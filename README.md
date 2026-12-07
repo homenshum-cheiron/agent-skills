@@ -173,6 +173,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A reader scans many status reports on a small screen and needs an acknowledgement, then short nested bullets | [Outcome-first updates](skills/outcome-first-updates/SKILL.md) |
 | Someone asks for background on a person or plan, or how likely something is, and the answer would be an uncounted percentage | [Brief and forecast](skills/brief-and-forecast/SKILL.md) |
 | A long answer needs to be scannable | [Scan long answers](skills/scan-long-answers/SKILL.md) |
+| An answer is a process: ordered steps, a split into parallel branches, and a merge into one result | [Flow cards](skills/flow-cards/SKILL.md) |
 | A long page explains several changes that build on each other, and a newcomer cannot tell the order, the problem each one solves, or whether it helped | [Page overhaul](skills/page-overhaul/SKILL.md) |
 | A short narrated clip must show a flow step by step, and the voice, the captions and the screen must agree | [Narrated story clip](skills/narrated-story-clip/SKILL.md) |
 | A written procedure and the actual goal disagree, including when people and feelings are the subject | [First principles](skills/first-principles/SKILL.md) |
