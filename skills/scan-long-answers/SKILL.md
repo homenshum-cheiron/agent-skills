@@ -18,4 +18,6 @@ Check the result: the first screen shows hierarchy; meaning, links, SHAs, paths,
 
 This skill does not decide what to build, does not prove a claim, and does not authorize a send. It does not add structure in order to hide uncertainty.
 
+If the content is a process with ordered steps, a split, and a merge, use the `flow-cards` skill instead.
+
 Use [the worked example](examples/worked.md).

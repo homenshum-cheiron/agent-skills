@@ -34,3 +34,7 @@ When findings span several owners or a system design, put the detail in one self
 <unchanged original notes>
 </details>
 ```
+
+## When the content is a process
+
+If the cards describe ordered steps, a split into parallel branches, and a merge, show them as flow cards (the `flow-cards` skill in this collection). Keep the same bottom line on top and the same owner and proof on each box.

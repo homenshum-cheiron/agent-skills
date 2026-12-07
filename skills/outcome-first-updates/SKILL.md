@@ -27,4 +27,6 @@ For a saved report, page or long write-up, pick one document shape and validate 
 
 For a reader who scans many reports on a small screen, a short confirmation followed by an outline of seven-word bullets can replace the usual reply; see [acknowledge, then a nested report](references/ack-then-nested-report.md) and its checker. It is one optional shape, and a reply shape that the destination project names still governs.
 
+When the update is a process with ordered steps, a split, and a merge, the `flow-cards` skill gives the shape; the facts and the outcome-first order do not change.
+
 Use [the worked example](examples/worked.md). Match the recipient and channel rather than filling a template. This skill does not require a particular typography. A long answer that only needs scanning is a formatting pass, not a status.
