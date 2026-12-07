@@ -63,7 +63,7 @@ def main():
     args = parser.parse_args()
     try:
         result = summarize(json.loads(args.input.read_text()))
-    except (OSError, UnicodeError, json.JSONDecodeError, ValueError) as exc:
+    except (OSError, UnicodeError, json.JSONDecodeError, ValueError, RecursionError) as exc:
         print(json.dumps({"error": str(exc)}))
         return 1
     print(json.dumps(result, indent=2))
