@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explain a code change: retry with backoff (synthetic example)</title>
+<style>
+  :root {
+    --human: #b45309; --code: #1d4ed8; --model: #7c3aed;
+    --human-bg: #fef3c7; --code-bg: #dbeafe; --model-bg: #ede9fe;
+    --ink: #1f2937; --mute: #6b7280; --line: #cbd5e1; --bg: #f8fafc; --card: #ffffff;
+    --bad: #b91c1c; --bad-bg: #fee2e2; --good: #15803d; --good-bg: #dcfce7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e5e7eb; --mute: #9ca3af; --line: #374151; --bg: #0f172a; --card: #111827;
+      --human-bg: #3b2a0a; --code-bg: #14264d; --model-bg: #2a1b4d; --bad-bg: #4a1414; --good-bg: #0f3320; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 980px; margin: 0 auto; padding: 0 16px 48px; }
+  h1 { font-size: 24px; margin: 20px 0 4px; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  p { margin: 6px 0; }
+  .lead { color: var(--mute); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); background: var(--card); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; font-size: 13px; }
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+  .sw.human { background: var(--human); } .sw.code { background: var(--code); } .sw.model { background: var(--model); }
+  .sw.dash { background: transparent; border: 2px dashed var(--mute); }
+
+  /* control bar: one clock drives everything */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 12px 0; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .bar .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bar button { font: inherit; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .bar button:hover { border-color: var(--code); }
+  .bar button[hidden] { display: none; }
+  .bar input[type=range] { flex: 1 1 200px; min-width: 140px; }
+  .bar .time { font-variant-numeric: tabular-nums; min-width: 70px; }
+  .narr { margin-top: 6px; font-weight: 600; }
+
+  section.layer { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+  section.layer > header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--code); color: #fff; font-weight: 700; font-size: 14px; }
+  .q { color: var(--mute); font-size: 13px; }
+  .cap { color: var(--mute); font-size: 13px; margin-top: 4px; }
+
+  /* layer 1 */
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  .card { border: 2px solid var(--line); border-radius: 10px; padding: 6px; opacity: .55; transition: opacity .2s; cursor: pointer; background: var(--bg); }
+  .card.done { opacity: .8; } .card.on { opacity: 1; border-color: var(--code); box-shadow: 0 0 0 3px rgba(29,78,216,.18); }
+  .card svg { width: 100%; height: auto; display: block; }
+  .card b { display: block; font-size: 13px; }
+  .card span { font-size: 12px; color: var(--mute); }
+
+  svg text { font-family: system-ui, sans-serif; fill: var(--ink); }
+  .stick { stroke: var(--ink); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+  .bub { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+
+  /* system view nodes */
+  .node rect, .node polygon { stroke-width: 2; }
+  .node.human rect { fill: var(--human-bg); stroke: var(--human); } .node.code rect, .node.code polygon { fill: var(--code-bg); stroke: var(--code); }
+  .node.model rect { fill: var(--model-bg); stroke: var(--model); }
+  .node .tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; }
+  .node.human .tag { fill: var(--human); } .node.code .tag { fill: var(--code); } .node.model .tag { fill: var(--model); }
+  .node.proposed rect, .node.skipped rect { stroke-dasharray: 6 4; fill: transparent; }
+  .node.skipped text { fill: var(--mute); }
+  .node { opacity: .5; transition: opacity .2s; } .node.on { opacity: 1; } .node.on rect, .node.on polygon { stroke-width: 4; }
+  .node.skipped, .node.proposed { opacity: .85; }
+  .edge { stroke: var(--mute); stroke-width: 2; fill: none; } .edge.skip { stroke-dasharray: 6 4; }
+  .edge.on { stroke: var(--code); stroke-width: 3; }
+  .lane { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
+  .lanehead { font-size: 12px; font-weight: 700; }
+
+  .explorer { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+  .explorer button { font: inherit; font-size: 13px; padding: 2px 10px; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .explorer button[aria-pressed=true] { border-color: var(--code); background: var(--code-bg); }
+  pre.src { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: auto; font-size: 12px; }
+
+  /* layer 4 */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--bg); }
+  .tile .big { font-size: 26px; font-weight: 700; line-height: 1.1; }
+  .tile .of { color: var(--mute); font-size: 13px; }
+  .num[data-kind=measured] { border-bottom: 2px solid var(--good); }
+  .num[data-kind=calculated] { border-bottom: 2px dotted var(--code); }
+  .num[data-kind=estimated] { border-bottom: 2px dashed var(--human); }
+  .kind { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 0 6px; border-radius: 4px; margin-left: 4px; vertical-align: 2px; }
+  .kind.measured { background: var(--good-bg); color: var(--good); } .kind.calculated { background: var(--code-bg); color: var(--code); } .kind.estimated { background: var(--human-bg); color: var(--human); }
+  .src { display: block; color: var(--mute); font-size: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--bg); }
+  tr.changed td { background: var(--good-bg); }
+  .grid td, .grid th { text-align: center; }
+  .grid td.yes { background: var(--code-bg); font-weight: 700; } .grid td.prop { border: 2px dashed var(--mute); color: var(--mute); }
+  .notmeasured { margin-top: 10px; padding: 8px 10px; border: 1px dashed var(--human); border-radius: 8px; background: var(--human-bg); }
+  .wf rect.bar1 { fill: var(--code); } .wf rect.tot { fill: var(--ink); opacity: .75; } .wf text { font-size: 12px; }
+
+  /* layer 5 */
+  .hunk { border: 2px solid var(--line); border-radius: 10px; margin: 8px 0; opacity: .6; transition: opacity .2s; background: var(--bg); }
+  .hunk.on { opacity: 1; border-color: var(--code); }
+  .hunk.proposedh { border-style: dashed; }
+  .hunk header { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 4px 10px; font-size: 12px; color: var(--mute); border-bottom: 1px solid var(--line); }
+  .hunk pre { margin: 0; padding: 6px 0; overflow: auto; font-size: 12.5px; line-height: 1.45; }
+  .hunk pre span { display: block; padding: 0 10px; white-space: pre; }
+  .hunk .del { background: var(--bad-bg); } .hunk .add { background: var(--good-bg); }
+  .hunk.none { padding: 6px 10px; font-size: 13px; }
+  .st-built { color: var(--good); } .st-proposed { color: var(--human); }
+  .hunk header b { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Retry with backoff: what changes when a service says "busy"</h1>
+<p class="lead">Synthetic example. The app, the files, the commit and the people are invented. Press <b>Play</b>, drag the bar, or press <b>Next</b>. Click a step card to jump to it.</p>
+<div class="legend" aria-label="Legend">
+  <span><i class="sw human"></i>human</span><span><i class="sw code"></i>code</span><span><i class="sw model"></i>model</span>
+  <span><i class="sw dash"></i>dashed = skipped or proposed, not built</span>
+  <span><span class="kind measured">measured</span> a program ran it</span>
+  <span><span class="kind calculated">calculated</span> a formula gives it</span>
+  <span><span class="kind estimated">estimated</span> a guess with a stated basis</span>
+</div>
+
+<div class="bar" aria-label="Clock controls">
+  <div class="row">
+    <button data-ctl="restart" type="button">Restart</button>
+    <button data-ctl="back" type="button">&#9664; Back</button>
+    <button data-ctl="play" type="button">Play</button>
+    <button data-ctl="next" type="button">Next &#9654;</button>
+    <input data-ctl="scrub" type="range" min="0" max="12" step="0.05" value="0" aria-label="Clock position">
+    <span class="time" id="timeLabel">t = 0.0 s</span>
+  </div>
+  <div class="narr" id="narr" aria-live="polite"></div>
+</div>
+
+<!-- LAYER 1 -->
+<section class="layer" data-layer="1" data-name="story" aria-labelledby="h1">
+  <header><span class="n">1</span><h2 id="h1">The story</h2><span class="q">Who does what, to what?</span></header>
+  <div class="cards" id="cards">
+    <div class="card" data-step="1" tabindex="0"><svg viewBox="0 0 150 100" role="img" aria-label="A person presses Refresh"><g class="stick"><circle cx="40" cy="30" r="10"/><path d="M40 40V68M40 50L24 60M40 50L58 42M40 68L28 90M40 68L52 90"/></g><rect class="bub" x="62" y="10" width="80" height="28" rx="8"/><text x="70" y="29" font-size="13">Refresh!</text></svg><b>1 Press</b><span>A person presses Refresh.</span></div>
+    <div class="card" data-step="2" tabindex="0"><svg viewBox="0 0 150 100" role="img" aria-label="The code asks the service"><rect x="8" y="30" width="48" height="40" rx="6" fill="var(--code-bg)" stroke="var(--code)" stroke-width="2"/><text x="14" y="55" font-size="12">code</text><rect x="94" y="30" width="48" height="40" rx="6" fill="var(--model-bg)" stroke="var(--model)" stroke-width="2"/><text x="100" y="55" font-size="12">model</text><path d="M58 50H92" stroke="var(--ink)" stroke-width="2"/><path d="M86 44L93 50L86 56" stroke="var(--ink)" stroke-width="2" fill="none"/></svg><b>2 Ask</b><span>The code asks the model service.</span></div>
+    <div class="card" data-step="3" tabindex="0"><svg viewBox="0 0 150 100" role="img" aria-label="The service says busy and the code checks"><rect x="94" y="40" width="48" height="40" rx="6" fill="var(--model-bg)" stroke="var(--model)" stroke-width="2"/><text x="100" y="65" font-size="12">model</text><rect class="bub" x="70" y="4" width="76" height="28" rx="8"/><text x="78" y="23" font-size="13" style="fill:var(--bad)">503 busy</text><rect x="8" y="40" width="48" height="40" rx="6" fill="var(--code-bg)" stroke="var(--code)" stroke-width="2"/><text x="14" y="58" font-size="11">retry?</text><text x="14" y="72" font-size="11">yes</text></svg><b>3 Check</b><span>The service is busy. The code checks if it may retry.</span></div>
+    <div class="card" data-step="4" tabindex="0"><svg viewBox="0 0 150 100" role="img" aria-label="The code waits longer each time"><g class="stick"><circle cx="75" cy="50" r="30"/><path d="M75 50V30M75 50L90 58"/></g><text x="20" y="96" font-size="12">200, 400, 800 ms</text></svg><b>4 Wait</b><span>The code waits, then asks again.</span></div>
+    <div class="card" data-step="5" tabindex="0"><svg viewBox="0 0 150 100" role="img" aria-label="The person sees the summary"><g class="stick"><circle cx="40" cy="30" r="10"/><path d="M40 40V68M40 50L24 42M40 50L58 42M40 68L28 90M40 68L52 90M36 28Q40 34 44 28"/></g><rect class="bub" x="62" y="10" width="82" height="28" rx="8"/><text x="68" y="29" font-size="13" style="fill:var(--good)">Summary</text></svg><b>5 Answer</b><span>The service answers. The person sees a summary.</span></div>
+  </div>
+  <p class="cap">Before this change, step 3 ended the story: the person saw an error. After it, steps 3 and 4 repeat until the service answers or the tries run out.</p>
+</section>
+
+<!-- LAYER 2 -->
+<section class="layer" data-layer="2" data-name="closer-look" aria-labelledby="h2">
+  <header><span class="n">2</span><h2 id="h2">A closer look</h2><span class="q">How does it happen, step by step?</span></header>
+  <svg id="look" viewBox="0 0 900 300" width="100%" role="img" aria-label="Four calls from the code to the service. The first three get 503. The code waits 200, 400 and 800 milliseconds between calls. The fourth call gets 200. The answer then goes to the person.">
+    <text class="lanehead" x="60" y="16" text-anchor="middle" style="fill:var(--human)">Person</text>
+    <text class="lanehead" x="170" y="16" text-anchor="middle" style="fill:var(--code)">Code</text>
+    <text class="lanehead" x="760" y="16" text-anchor="middle" style="fill:var(--model)">Model service</text>
+    <path class="lane" d="M60 24V290M170 24V290M760 24V290" />
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1L10,5L0,9z" fill="context-stroke"/></marker></defs>
+    <g id="trips"></g>
+    <g id="waits"></g>
+    <circle id="dot" r="8" cx="170" cy="50" fill="var(--code)" stroke="#fff" stroke-width="2"/>
+    <g id="decision" opacity="0"><rect x="330" y="74" width="300" height="24" rx="12" fill="var(--code-bg)" stroke="var(--code)" stroke-width="2"/><text x="480" y="90" text-anchor="middle" font-size="12">retry? 503 is on the list and tries are left</text></g>
+  </svg>
+  <p class="cap" id="lookCap">Illustration: the dot moves with the clock, not with real network time. The widths of the wait bars are in proportion (200 : 400 : 800).</p>
+</section>
+
+<!-- LAYER 3 -->
+<section class="layer" data-layer="3" data-name="system-view" aria-labelledby="h3">
+  <header><span class="n">3</span><h2 id="h3">The system view</h2><span class="q">Where in the system does it happen?</span></header>
+  <svg id="sys" viewBox="0 0 880 450" width="100%" role="img" aria-label="Swimlane flow. A person presses Refresh. The code calls the model service. The service answers 503. The code checks that it may retry, waits, and calls again. The final answer goes to the person. A dashed arrow marks the skipped step that would show an error. A dashed box marks a proposed jitter step that is not built.">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1L10,5L0,9z" fill="context-stroke"/></marker></defs>
+    <text class="lanehead" x="110" y="14" text-anchor="middle" style="fill:var(--human)">PERSON</text>
+    <text class="lanehead" x="420" y="14" text-anchor="middle" style="fill:var(--code)">CODE (fetchJson)</text>
+    <text class="lanehead" x="730" y="14" text-anchor="middle" style="fill:var(--model)">MODEL SERVICE</text>
+    <path class="lane" d="M225 20V440M545 20V440"/>
+    <!-- edges -->
+    <path class="edge" data-from="1" marker-end="url(#ar)" d="M200 48H420V100"/>
+    <path class="edge" data-from="2" marker-end="url(#ar)" d="M510 128H640"/>
+    <path class="edge" data-from="3" marker-end="url(#ar)" d="M700 156V218H510"/>
+    <path class="edge" data-from="4" marker-end="url(#ar)" d="M420 246V308"/>
+    <path class="edge" data-from="4" marker-end="url(#ar)" d="M510 336H780V156"/>
+    <path class="edge" data-from="5" marker-end="url(#ar)" d="M330 336H110V370"/>
+    <path class="edge skip" marker-end="url(#ar)" d="M330 218H200"/>
+    <path class="edge skip" marker-end="url(#ar)" d="M420 364V398"/>
+    <text x="205" y="236" font-size="11" style="fill:var(--mute)">skipped while</text><text x="205" y="249" font-size="11" style="fill:var(--mute)">tries are left</text>
+    <text x="560" y="120" font-size="11" style="fill:var(--mute)">request</text>
+    <text x="705" y="205" font-size="11" style="fill:var(--mute)">503</text>
+    <text x="785" y="260" font-size="11" style="fill:var(--mute)">ask again</text>
+    <text x="150" y="330" font-size="11" style="fill:var(--mute)">200 answer</text>
+    <!-- nodes -->
+    <g class="node human" data-steps="1"><rect x="20" y="20" width="180" height="56" rx="10"/><text class="tag" x="30" y="36">HUMAN</text><text x="30" y="58" font-size="13">1 Presses Refresh</text></g>
+    <g class="node code" data-steps="2"><rect x="330" y="100" width="180" height="56" rx="10"/><text class="tag" x="340" y="116">CODE</text><text x="340" y="138" font-size="13">2 Calls the service</text></g>
+    <g class="node model" data-steps="2 3 4"><rect x="640" y="100" width="180" height="56" rx="10"/><text class="tag" x="650" y="116">MODEL</text><text x="650" y="138" font-size="13">Answers 503, then 200</text></g>
+    <g class="node code" data-steps="3"><rect x="330" y="190" width="180" height="56" rx="10"/><text class="tag" x="340" y="206">CODE</text><text x="340" y="226" font-size="13">3 Checks status, tries</text></g>
+    <g class="node code" data-steps="4"><rect x="330" y="308" width="180" height="56" rx="10"/><text class="tag" x="340" y="324">CODE</text><text x="340" y="346" font-size="13">4 Waits, asks again</text></g>
+    <g class="node human" data-steps="5"><rect x="20" y="370" width="180" height="56" rx="10"/><text class="tag" x="30" y="386">HUMAN</text><text x="30" y="408" font-size="13">5 Sees the summary</text></g>
+    <g class="node human skipped" data-steps="" data-status="skipped"><rect x="20" y="190" width="180" height="56" rx="10"/><text class="tag" x="30" y="206">HUMAN</text><text x="30" y="226" font-size="13">Sees an error</text></g>
+    <g class="node code proposed" data-steps="" data-status="proposed"><rect x="330" y="398" width="240" height="40" rx="10"/><text class="tag" x="340" y="412">CODE &#183; PROPOSED, NOT BUILT</text><text x="340" y="430" font-size="12">Add jitter to each wait</text></g>
+  </svg>
+  <p class="cap">Dashed box and dashed arrows are not part of the running path. "Sees an error" is skipped while tries are left. "Add jitter" is proposed and not built.</p>
+
+  <div class="explorer" id="explorer">
+    <b>Explorer</b>
+    <button type="button" data-view="steps" aria-pressed="true">Steps</button>
+    <button type="button" data-view="diagram" aria-pressed="false">Diagram</button>
+    <div id="explSteps"></div>
+    <div id="explDiagram" hidden>
+      <div id="explDiagramOut"></div>
+    </div>
+    <pre class="src" id="mermaidSrc">flowchart LR
+  A[1 Person presses Refresh] --> B[2 Code calls the service]
+  B --> C[Service answers 503]
+  C --> D{3 Retry?}
+  D -- yes --> E[4 Wait, then ask again]
+  E --> C
+  D -- no --> F[Error shown]
+  C -- 200 --> G[5 Person sees the summary]</pre>
+  </div>
+</section>
+
+<!-- LAYER 4 -->
+<section class="layer" data-layer="4" data-name="evidence" aria-labelledby="h4">
+  <header><span class="n">4</span><h2 id="h4">The evidence</h2><span class="q">How big is the effect, and how sure are we?</span></header>
+  <div class="tiles">
+    <div class="tile"><div class="big"><span class="num" data-kind="measured" data-source="examples/stub-run.js, new code, statuses 503 503 503 200">4</span></div><div class="of">calls in the retry case, <span class="num" data-kind="measured" data-source="examples/stub-run.js, old code, statuses 503 503 503 200">1</span> before<span class="kind measured">measured</span></div><span class="src">source: stub run, no network</span></div>
+    <div class="tile"><div class="big"><span class="num" data-kind="calculated" data-source="200 + 400 + 800 ms, jitter and request time left out">1,400 ms</span></div><div class="of">worst-case waiting<span class="kind calculated">calculated</span></div><span class="src">source: 200 + 400 + 800</span></div>
+    <div class="tile"><div class="big"><span class="num" data-kind="measured" data-source="examples/stub-run.js, 4 statuses cases on the new code">4 of 4</span></div><div class="of">stub cases end as expected<span class="kind measured">measured</span></div><span class="src">source: stub run, not a live service</span></div>
+    <div class="tile"><div class="big"><span class="num" data-kind="estimated" data-source="invented for this example: 5 percent busy rate times 1,000 refreshes, all retries succeed">&asymp; 50</span></div><div class="of">fewer error screens per 1,000 refreshes<span class="kind estimated">estimated</span></div><span class="src">source: invented 5% busy rate</span></div>
+  </div>
+
+  <h3>Before and after, one case at a time</h3>
+  <table aria-label="Before and after table">
+    <tr><th>Service answers</th><th>Today (old code)</th><th>After (new code)</th></tr>
+    <tr class="changed"><td>503, 503, 503, then 200</td><td>1 call, error shown <span class="kind measured">measured</span></td><td>4 calls, waits 200, 400, 800 ms, summary shown <span class="kind measured">measured</span></td></tr>
+    <tr><td>404</td><td>1 call, error shown <span class="kind measured">measured</span></td><td>1 call, error shown <span class="kind measured">measured</span></td></tr>
+    <tr><td>200</td><td>1 call, summary shown <span class="kind measured">measured</span></td><td>1 call, summary shown <span class="kind measured">measured</span></td></tr>
+  </table>
+  <p class="cap">Only the changed row is tinted. A 404 is not on the retry list, so the new code still stops at once.</p>
+
+  <h3>Waterfall: where the 1,400 ms goes</h3>
+  <svg class="wf" viewBox="0 0 720 150" width="100%" role="img" aria-label="Waterfall chart. Wait 1 is 200 milliseconds, wait 2 is 400, wait 3 is 800. The total is 1,400 milliseconds.">
+    <g transform="translate(0,10)">
+      <text x="0" y="16">Wait 1</text><rect class="bar1" x="90" y="4" width="28.6" height="18"/><text x="124" y="18">200 ms</text>
+      <text x="0" y="46">Wait 2</text><rect class="bar1" x="118.6" y="34" width="57.2" height="18"/><text x="182" y="48">+400 ms</text>
+      <text x="0" y="76">Wait 3</text><rect class="bar1" x="175.8" y="64" width="114.2" height="18"/><text x="296" y="78">+800 ms</text>
+      <text x="0" y="106">Total</text><rect class="tot" x="90" y="94" width="200" height="18"/><text x="296" y="108">1,400 ms <tspan style="fill:var(--code)">(calculated)</tspan></text>
+    </g>
+  </svg>
+  <p class="cap">Scale: 1 px = 7 ms. The parts add up to the total. Request time and jitter are not in the bars.</p>
+
+  <h3>Dependency grid</h3>
+  <table class="grid" aria-label="Dependency grid">
+    <tr><th>Caller</th><th>fetchJson</th><th>fetch</th><th>sleep (new)</th><th>jitter (proposed)</th></tr>
+    <tr><th>loadSummary</th><td class="yes">calls</td><td></td><td></td><td></td></tr>
+    <tr><th>loadProfile</th><td class="yes">calls</td><td></td><td></td><td></td></tr>
+    <tr><th>fetchJson</th><td></td><td class="yes">calls</td><td class="yes">calls</td><td class="prop" data-status="proposed">would call</td></tr>
+  </table>
+  <p class="cap">Both callers get retries with no edit, because they already call fetchJson. A dashed cell is proposed and not built.</p>
+
+  <div class="notmeasured"><b>Not measured:</b> real latency, the real rate of 503 answers, and whether a wait of 200 ms is the right start. The stub run counts calls and the waits that were asked for. It does not wait.</div>
+</section>
+
+<!-- LAYER 5 -->
+<section class="layer" data-layer="5" data-name="code-change" aria-labelledby="h5">
+  <header><span class="n">5</span><h2 id="h5">The code change</h2><span class="q">Which lines change?</span></header>
+  <p class="cap">One snippet for each step. The snippet for the current step lights up. File, lines and commit are shown on every snippet. The commit is invented.</p>
+
+  <div class="hunk none" data-step="1" data-diff="none"><b>Step 1.</b> No change. The Refresh button handler is not touched. <span class="badge">no diff</span></div>
+
+  <div class="hunk" data-step="2">
+    <header><b>Step 2: call inside a loop</b><span>file: fetch-json.js</span><span>lines 4-6</span><span>commit: a1b2c3d (invented)</span><span class="st-built">built</span></header>
+<pre data-step="2" data-file="fetch-json.js" data-lines="4-6" data-commit="a1b2c3d" data-status="built"><span class="del">-async function fetchJson(url) {</span><span class="del">-  const res = await fetch(url);</span><span class="add">+async function fetchJson(url, { retries = 3, baseMs = 200 } = {}) {</span><span class="add">+  for (let attempt = 0; ; attempt++) {</span><span class="add">+    const res = await fetch(url);</span></pre>
+  </div>
+
+  <div class="hunk" data-step="3">
+    <header><b>Step 3: check the status and the tries</b><span>file: fetch-json.js</span><span>lines 1, 8-10</span><span>commit: a1b2c3d (invented)</span><span class="st-built">built</span></header>
+<pre data-step="3" data-file="fetch-json.js" data-lines="1,8-10" data-commit="a1b2c3d" data-status="built"><span class="add">+const RETRY_STATUS = new Set([429, 500, 502, 503, 504]);</span><span class="del">-  if (!res.ok) throw new Error("HTTP " + res.status);</span><span class="add">+    if (!RETRY_STATUS.has(res.status) || attempt >= retries) {</span><span class="add">+      throw new Error("HTTP " + res.status);</span><span class="add">+    }</span></pre>
+  </div>
+
+  <div class="hunk" data-step="4">
+    <header><b>Step 4: wait, doubling each time</b><span>file: fetch-json.js</span><span>lines 2, 11</span><span>commit: a1b2c3d (invented)</span><span class="st-built">built</span></header>
+<pre data-step="4" data-file="fetch-json.js" data-lines="2,11" data-commit="a1b2c3d" data-status="built"><span class="add">+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));</span><span class="add">+    await sleep(baseMs * 2 ** attempt);</span></pre>
+  </div>
+  <div class="hunk proposedh" data-step="4" data-extra="proposed">
+    <header><b>Step 4, proposed: add jitter</b><span>file: fetch-json.js</span><span>line 11</span><span>not committed</span><span class="st-proposed">proposed</span></header>
+<pre data-step="4" data-file="fetch-json.js" data-lines="11" data-commit="none" data-status="proposed"><span class="del">-    await sleep(baseMs * 2 ** attempt);</span><span class="add">+    await sleep(baseMs * 2 ** attempt + Math.random() * 100);</span></pre>
+  </div>
+
+  <div class="hunk" data-step="5">
+    <header><b>Step 5: return the answer</b><span>file: fetch-json.js</span><span>line 7</span><span>commit: a1b2c3d (invented)</span><span class="st-built">built</span></header>
+<pre data-step="5" data-file="fetch-json.js" data-lines="7" data-commit="a1b2c3d" data-status="built"><span class="del">-  return res.json();</span><span class="add">+    if (res.ok) return res.json();</span></pre>
+  </div>
+  <p class="cap">The whole file after the change is in <code>examples/stub-run.js</code> as the string <code>src_new</code>. That program produced the measured numbers in layer 4.</p>
+</section>
+</main>
+
+<script>
+"use strict";
+// One clock. draw(t) sets every element from t. No other state.
+const END = 12;
+const STEP_AT = [0, 2, 4, 7, 10];
+const NARR = [
+  "1. A person presses Refresh.",
+  "2. The code calls the model service. The service answers 503, busy.",
+  "3. The code checks the status and the tries left. It decides to retry.",
+  "4. The code waits 200, then 400, then 800 ms. It asks again each time.",
+  "5. The service answers 200. The person sees the summary, not an error."
+];
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let t = 8.6, playing = false, last = 0, raf = 0;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+
+// Build layer 2 once.
+const TRIPS = [
+  { y: 50,  a: 2.0, b: 4.0, color: "var(--bad)",  label: "call 1 -> 503" },
+  { y: 105, a: 7.3, b: 7.6, color: "var(--bad)",  label: "call 2 -> 503" },
+  { y: 160, a: 8.2, b: 8.5, color: "var(--bad)",  label: "call 3 -> 503" },
+  { y: 215, a: 9.7, b: 10.0, color: "var(--good)", label: "call 4 -> 200" }
+];
+const WAITS = [
+  { y: 74,  a: 7.0, b: 7.3, w: 200 }, { y: 129, a: 7.6, b: 8.2, w: 400 }, { y: 184, a: 8.5, b: 9.7, w: 800 }
+];
+const tripsG = $("#trips"), waitsG = $("#waits");
+TRIPS.forEach(tr => {
+  tr.path = mk("path", { d: `M170 ${tr.y}H760V${tr.y + 18}H170`, fill: "none", stroke: tr.color, "stroke-width": 3 }, tripsG);
+  tr.len = tr.path.getTotalLength();
+  tr.text = mk("text", { x: 470, y: tr.y - 6, "text-anchor": "middle", "font-size": 12 }, tripsG); tr.text.textContent = tr.label;
+});
+const lastTrip = { path: mk("path", { d: "M170 268H60", fill: "none", stroke: "var(--good)", "stroke-width": 3 }, tripsG), a: 10, b: 12 };
+lastTrip.len = lastTrip.path.getTotalLength();
+WAITS.forEach(w => {
+  const px = w.w / 7;
+  w.bg = mk("rect", { x: 180, y: w.y, width: px, height: 14, fill: "none", stroke: "var(--code)", "stroke-dasharray": "3 3" }, waitsG);
+  w.fill = mk("rect", { x: 180, y: w.y, width: 0, height: 14, fill: "var(--code)" }, waitsG);
+  w.px = px;
+  w.lab = mk("text", { x: 186 + px, y: w.y + 11, "font-size": 11 }, waitsG); w.lab.textContent = "wait " + w.w + " ms";
+});
+const dot = $("#dot");
+const prog = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+
+// Build the explorer (the step list works without any library).
+const STEP_NAMES = ["Person presses Refresh", "Code calls the service", "Code checks: retry?", "Code waits, asks again", "Person sees the summary"];
+const explSteps = $("#explSteps");
+STEP_NAMES.forEach((n, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.textContent = (i + 1) + " " + n; b.dataset.goto = i + 1;
+  b.addEventListener("click", () => { pause(); seek(STEP_AT[i] + 0.01); }); explSteps.appendChild(b);
+});
+$$("#explorer [data-view]").forEach(b => b.addEventListener("click", () => {
+  $$("#explorer [data-view]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const diagram = b.dataset.view === "diagram";
+  $("#explSteps").hidden = diagram; $("#explDiagram").hidden = !diagram;
+  if (diagram) {
+    const out = $("#explDiagramOut");
+    if (window.mermaid) { try { window.mermaid.render("mm1", $("#mermaidSrc").textContent).then(r => { out.innerHTML = r.svg; }); } catch (e) { out.textContent = "The diagram could not be drawn. Use the Steps view."; } }
+    else out.textContent = "Mermaid is not loaded in this file. The Steps view and the source below are the fallback.";
+  }
+}));
+
+function stepIndex(t) { let i = 0; STEP_AT.forEach((s, k) => { if (t >= s - 0.001) i = k; }); return i; }
+
+function draw(t) {
+  const s = stepIndex(t);
+  $("#timeLabel").textContent = "t = " + t.toFixed(1) + " s";
+  $("[data-ctl=scrub]").value = t;
+  $("#narr").textContent = NARR[s];
+  $("[data-ctl=play]").textContent = playing ? "Pause" : "Play";
+  // layer 1
+  $$(".card").forEach(c => { const n = +c.dataset.step - 1; c.classList.toggle("on", n === s); c.classList.toggle("done", n < s); });
+  // layer 2
+  TRIPS.forEach(tr => {
+    const p = prog(t, tr.a, tr.b);
+    tr.path.setAttribute("stroke-dasharray", (tr.len * p) + " " + tr.len);
+    if (p >= 1) tr.path.setAttribute("marker-end", "url(#ah)"); else tr.path.removeAttribute("marker-end");
+    tr.text.setAttribute("opacity", p > 0.5 ? 1 : 0);
+  });
+  const lp = prog(t, lastTrip.a, lastTrip.b);
+  lastTrip.path.setAttribute("stroke-dasharray", (lastTrip.len * lp) + " " + lastTrip.len);
+  if (lp >= 1) lastTrip.path.setAttribute("marker-end", "url(#ah)"); else lastTrip.path.removeAttribute("marker-end");
+  WAITS.forEach(w => { const p = prog(t, w.a, w.b); w.fill.setAttribute("width", w.px * p); w.bg.setAttribute("opacity", t >= w.a - 0.001 ? 1 : 0.25); w.lab.setAttribute("opacity", t >= w.a - 0.001 ? 1 : 0.25); });
+  let pos = null, color = "var(--code)";
+  [...TRIPS, lastTrip].forEach(tr => { if (t >= tr.a && t <= tr.b + 1e-9) { pos = tr.path.getPointAtLength(tr.len * prog(t, tr.a, tr.b)); color = tr === lastTrip || tr.color === "var(--good)" ? "var(--good)" : "var(--bad)"; } });
+  if (!pos) { const done = [...TRIPS, lastTrip].filter(tr => t > tr.b); const prev = done.length ? done[done.length - 1] : null;
+    pos = prev ? prev.path.getPointAtLength(prev.len) : { x: 60, y: 50 }; color = prev && prev.color === "var(--good)" ? "var(--good)" : "var(--code)"; }
+  dot.setAttribute("cx", pos.x); dot.setAttribute("cy", pos.y); dot.setAttribute("fill", color);
+  $("#decision").setAttribute("opacity", t >= 4 && t < 7 ? 1 : 0);
+  // layer 3
+  $$("#sys .node").forEach(n => { const st = (n.dataset.steps || "").split(" ").filter(Boolean).map(Number); n.classList.toggle("on", st.includes(s + 1)); });
+  $$("#sys .edge[data-from]").forEach(e => e.classList.toggle("on", +e.dataset.from === s + 1));
+  // layer 5
+  $$(".hunk").forEach(h => h.classList.toggle("on", +h.dataset.step === s + 1));
+}
+
+function loop(now) {
+  raf = 0;
+  if (playing) { t = Math.min(END, t + (now - last) / 1000); if (t >= END) playing = false; }
+  last = now; draw(t);
+  if (playing) schedule();
+}
+function schedule() { if (!raf) raf = requestAnimationFrame(loop); }
+function seek(v) { t = Math.max(0, Math.min(END, +v)); draw(t); }
+function play() { if (STILL) return; if (t >= END) t = 0; playing = true; last = performance.now(); schedule(); }
+function pause() { playing = false; draw(t); }
+function step(d) { pause(); const i = stepIndex(t); seek(STEP_AT[Math.max(0, Math.min(STEP_AT.length - 1, i + d))] + 0.01); }
+
+$("[data-ctl=play]").addEventListener("click", () => playing ? pause() : play());
+$("[data-ctl=restart]").addEventListener("click", () => { seek(0); });
+$("[data-ctl=back]").addEventListener("click", () => step(-1));
+$("[data-ctl=next]").addEventListener("click", () => step(1));
+$("[data-ctl=scrub]").addEventListener("input", e => { const v = e.target.value; playing = false; seek(v); });
+$$(".card").forEach(c => { const go = () => { pause(); seek(STEP_AT[+c.dataset.step - 1] + 0.01); }; c.addEventListener("click", go); c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+if (STILL) $("[data-ctl=play]").hidden = true;
+window.clock = { seek, play, pause, step };
+draw(t);
+</script>
+</body>
+</html>
