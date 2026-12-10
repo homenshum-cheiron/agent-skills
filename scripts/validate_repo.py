@@ -22,7 +22,7 @@ def validate(root=ROOT):
     if not skills:
         errors.append("No skills found.")
     for path in root.rglob("*"):
-        if any(part in {".git", "__pycache__", ".venv"} for part in path.relative_to(root).parts):
+        if any(part in {".git", "__pycache__", ".venv", "node_modules"} for part in path.relative_to(root).parts):
             continue
         if path.is_symlink():
             errors.append(f"Symlink not allowed: {path.relative_to(root)}")
