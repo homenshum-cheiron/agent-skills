@@ -10,11 +10,11 @@ Legend: 📌 always-on rule line · 🪝 prompt hook · 🚧 tool-time gate · �
 
 ```mermaid
 flowchart TD
-  a["1. Who decided, who may write"] --> b["2. Where the truth lives"]
-  b --> c["3. Frame, then 4. run setup"]
-  c --> d["5. Do the work"]
-  d --> e["6. Verify"]
-  e --> f["7. Shape the output"]
+  a["Rank 1: who decided, who may write"] --> b["Rank 2: where the truth lives"]
+  b --> c["Ranks 3 and 4: frame, then run setup"]
+  c --> d["Rank 5: do the work"]
+  d --> e["Rank 6: verify"]
+  e --> f["Rank 7: shape the output"]
 ```
 
 </td>
@@ -343,7 +343,7 @@ Each folder is self-contained. Read its `SKILL.md`, then only the examples or re
 - **Skills that must run first**
   - 📌 Add the eight-line block from [the ingestion design](docs/ingestion-design.md#3-the-skills-that-must-run-first) to the destination project's `AGENTS.md`.
   - 🪝 On Claude Code, Codex and Gemini CLI, a prompt hook can add a reminder with the prompt. A draft is in [examples/hooks](examples/hooks/README.md). ⚠️ It was tested offline only, on no host.
-  - On Grok Build, Antigravity and Grok Bot, the rule line or the skill name is the only layer. 🌐
+  - On Grok Build, Antigravity and Grok Bot, the rule line or the skill name is the only layer drafted here. 🌐
 - **What a hook proves**
   - The reminder is in context. It does not show that the model ran the skill.
 

@@ -21,7 +21,7 @@ python3 examples/hooks/route_prompt.py --eval examples/hooks/routing_cases.json
 python3 -m unittest tests.test_example_hooks
 ```
 
-`routing_cases.json` holds 136 synthetic prompts: one should-trigger and one should-not-trigger prompt for each of the 64 skills, plus 8 more for the hook routes. Eighteen carry an exact hook expectation.
+`routing_cases.json` holds 142 synthetic prompts: one should-trigger and one should-not-trigger prompt for each of the 64 skills, plus 14 more for the hook routes. Twenty-four carry an exact hook expectation.
 
 ## What the reminder does and does not guarantee
 
@@ -36,8 +36,8 @@ python3 -m unittest tests.test_example_hooks
 | Claude Code | `UserPromptSubmit` | `hookSpecificOutput.additionalContext` | 🌐 documented, ⚠️ not run here |
 | Codex | `UserPromptSubmit` | `hookSpecificOutput.additionalContext` | 🌐 documented, ⚠️ not run here |
 | Gemini CLI | `BeforeAgent` | `hookSpecificOutput.additionalContext` | 🌐 documented, ⚠️ not run here |
-| Grok Build | `UserPromptSubmit` / `beforeSubmitPrompt` | none: the event can only allow or block | 🌐 use a rule file instead |
-| Antigravity | none at prompt submit | `PreInvocation` uses another contract (`injectSteps`) | 🌐 use a rule file instead |
+| Grok Build | `UserPromptSubmit` / `beforeSubmitPrompt` | Terminal UI discards an allowing hook's output; no field found for the Agents Window | 🌐 use a rule file instead |
+| Antigravity | `PreInvocation`, before every model call | `injectSteps`, a different contract; the text persists | 🌐 not drafted; use a rule file |
 
 Sources and quotes are in [the ingestion design](../../docs/ingestion-design.md#sources). The script copies `hook_event_name` from its input into its output, which is what lets one file serve the first three rows. ⚠️ That reuse was not run on any host.
 

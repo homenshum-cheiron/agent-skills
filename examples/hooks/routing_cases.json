@@ -1,5 +1,18 @@
 {
  "note": "Synthetic prompts, written for this repository. 'skill' and 'expect' say whether the prompt should load that skill; 'instead' names the skill a skipped prompt belongs to. 'hook' is the exact list route_prompt.py must return, in order; cases without it were not given a hook expectation. No model was run on these prompts.",
+ "rule_line_skills": [
+  "bluf-notes",
+  "context-check",
+  "criteria-before-choice",
+  "encode-corrections",
+  "external-research-first",
+  "one-writer-handoff",
+  "outcome-first-updates",
+  "proof-before-review",
+  "self-review-gate",
+  "unattended-run-setup",
+  "worker-brief"
+ ],
  "cases": [
   {
    "prompt": "Actually, the cap is now 5 runs a day, not 10.",
@@ -791,6 +804,49 @@
    "hook": [
     "brief-and-forecast"
    ]
+  },
+  {
+   "prompt": "Can you explain how OAuth token refresh works?",
+   "skill": "external-research-first",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Can you fix the typo in the heading?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Could you tidy the imports?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Do a quick naming pass.",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Would you rename the helper?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Is it done?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
   }
  ]
 }

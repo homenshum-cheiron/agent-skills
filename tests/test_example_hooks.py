@@ -14,7 +14,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "examples/hooks/route_prompt.py"
-CASES = json.loads((ROOT / "examples/hooks/routing_cases.json").read_text())["cases"]
+DATA = json.loads((ROOT / "examples/hooks/routing_cases.json").read_text())
+CASES = DATA["cases"]
 SKILLS = sorted(path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md"))
 
 
@@ -38,7 +39,7 @@ class RoutePromptTests(unittest.TestCase):
         self.assertIn("not a block", text)
 
     def test_never_blocks_and_stays_silent(self):
-        for stdin in ("", "not json", "[]", '{"prompt": 5}', '{"no_prompt": true}', '{"prompt": "Run the tests and commit."}'):
+        for stdin in ("", "not json", "[]", '{"prompt": 5}', '{"no_prompt": true}', '{"prompt": "Run the tests and commit."}', '{"prompt": "Can you fix the typo in the heading?"}'):
             done = self.run_hook(stdin)
             self.assertEqual(done.returncode, 0, stdin)
             self.assertEqual(done.stdout, "", stdin)
@@ -57,6 +58,13 @@ class RoutePromptTests(unittest.TestCase):
         text = (ROOT / "docs/ingestion-design.md").read_text()
         for name in SKILLS:
             self.assertIn(f"skills/{name}/SKILL.md", text, name)
+
+    def test_always_on_block_names_every_rule_line_skill(self):
+        text = (ROOT / "docs/ingestion-design.md").read_text()
+        block = text.split("## Skill order", 1)[1].split("```", 1)[0]
+        self.assertGreaterEqual(len(DATA["rule_line_skills"]), 8)
+        for name in DATA["rule_line_skills"]:
+            self.assertIn(f"`{name}`", block, name)
 
 
 if __name__ == "__main__":

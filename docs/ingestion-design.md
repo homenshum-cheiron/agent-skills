@@ -9,10 +9,10 @@ Legend: 🌐 external source (link and quote under [Sources](#sources)) · 🏢 
 Status: **proposed**. Nothing here is installed, and no host was run. Last checked 10 Dec 2026.
 
 - **Order.** Nine ranks, 0 to 8: request and permissions, authority and state, evidence source, frame, run setup, method, verify, output shape, upkeep. An earlier rank feeds the next, and a later rank cannot repair an earlier mistake.
-- **Mechanism.** 36 skills stay plain on-demand skills. 5 get a prompt hook and a rule line, 4 a rule line, 2 a tool-time gate, 2 a session-start reminder, 4 an owner-set schedule, and 11 stay typed commands. 19 also ship a script check.
-- **The key problem.** `external-research-first` is rank 2. Three hosts document prompt-time context injection (Claude Code, Codex, Gemini CLI). On the others it has to be an always-on rule line. A hook puts the reminder in context. It does not show that the model ran the skill.
+- **Mechanism.** 36 skills stay plain on-demand skills. 4 get a prompt hook and a rule line, 1 a prompt hook alone, 4 a rule line alone, 2 a tool-time gate, 2 a session-start reminder, 4 an owner-set schedule, and 11 stay typed commands. 19 also ship a script check.
+- **The key problem.** `external-research-first` is rank 2. Three hosts document context injection with the prompt (Claude Code, Codex, Gemini CLI). Grok Build's Terminal UI documents that it discards it. Antigravity can inject before each model call through a different contract, which is not drafted here. Everywhere else the layer is an always-on rule line. A hook puts the reminder in context. It does not show that the model ran the skill.
 - **Detection.** Regex in a prompt hook for 5 skills with distinct cue words, tool events for 2, session events for 2, the model's own reading of the description for the rest. A classifier is not recommended yet.
-- **Evidence.** The example hook returns the expected route on 18 of 18 synthetic cases. On 118 prompts written for other skills it fired twice; one of those is a false positive. No model and no host was part of that test.
+- **Evidence.** The example hook returns the expected route on 24 of 24 synthetic cases. On 118 prompts written for other skills it fired 3 times; 2 of those are judged unnecessary. No model and no host was part of that test.
 
 ## Decided and proposed
 
@@ -24,10 +24,6 @@ Status: **proposed**. Nothing here is installed, and no host was run. Last check
   - four repository follow-ups listed under [Findings](#findings-in-this-repository).
 
 ## The flow
-
-<table>
-<tr>
-<td width="50%">
 
 ```mermaid
 flowchart TD
@@ -60,8 +56,7 @@ flowchart TD
   lint -->|"pass"| done(["Done: report with labels and limits"])
 ```
 
-</td>
-<td width="50%">
+**Figure 1.** Every prompt passes the same gates in rank order, and three of them can stop the work.
 
 ```mermaid
 flowchart TD
@@ -69,21 +64,15 @@ flowchart TD
   h -->|"yes"| inj["Hook matches 'in practice' and adds the reminder"]
   h -->|"no"| line["Always-on line names the trigger"]
   inj & line --> sk["Agent loads external-research-first"]
-  sk --> w["1. Web pass, several phrasings"]
-  w --> i["2. Internal pass on the same question"]
-  i --> m["3. Merge with labels"]
+  sk --> w["Web pass, several phrasings"]
+  w --> i["Then the internal pass on the same question"]
+  i --> m["Merge with labels"]
   m --> v{"Proposed after-check: labels and a link present?"}
   v -->|"no"| sk
   v -->|"yes"| d(["Answer"])
 ```
 
-</td>
-</tr>
-<tr>
-<td><b>Figure 1.</b> Every prompt passes the same gates in rank order, and three of them can stop the work.</td>
-<td><b>Figure 2.</b> For an outside question, the hook or the rule line gets the skill loaded; only the after-check would show that it ran.</td>
-</tr>
-</table>
+**Figure 2.** For an outside question, the hook or the rule line gets the skill loaded; only the after-check would show that it ran.
 
 Rank 8 (upkeep) runs on a clock or an event, outside this flow. The after-check in Figure 2 is proposed and not built.
 
@@ -130,10 +119,10 @@ None of these is enforcement by this repository. Each is a host feature that the
 | Always-on file | `CLAUDE.md`, which can import `AGENTS.md` 🌐 C12 C13 | `AGENTS.md`, 32 KiB combined 🌐 X1 | `AGENTS.md` on both; `.mdc` Always Apply / `.grok/rules/*.md` 🌐 G1 G2 | `AGENTS.md` or `GEMINI.md`, 20,000-token budget 🌐 A1 | No rule found 🌐 B3 |
 | On-demand skill | Listed by description; budget 1% of context 🌐 C8 C9 | Implicit by description; may be shortened 🌐 X2 | Agent decides from the list 🌐 G7 | Listed every turn; largest evicted first 🌐 A2 | Asked for by name 🌐 B1 |
 | Command only | `disable-model-invocation: true` 🌐 C10 | `allow_implicit_invocation: false` in `agents/openai.yaml` 🌐 X3 | `disable-model-invocation` 🌐 G6 | `/<skill-name>` exists; no off switch found ⚠️ A2 | By name is the default 🌐 B1 |
-| Prompt-time injection | `UserPromptSubmit` `additionalContext` 🌐 C1 C2 | `UserPromptSubmit` `additionalContext` 🌐 X5 | None: the event can only allow or block 🌐 G3 G5 | Antigravity: none at submit 🌐 A3. Gemini CLI: `BeforeAgent` 🌐 M1 | No rule found 🌐 B3 |
+| Prompt-time injection | `UserPromptSubmit` `additionalContext` 🌐 C1 C2 | `UserPromptSubmit` `additionalContext` 🌐 X5 | Terminal UI: an allowing hook's output is discarded 🌐 G8. Agents Window: no context field found ⚠️ G5 | Antigravity: `PreInvocation` `injectSteps` before every model call; the text persists; not drafted 🌐 A3. Gemini CLI: `BeforeAgent` 🌐 M1 | No rule found 🌐 B3 |
 | Tool-time gate | `PreToolUse` 🌐 C4 | `PreToolUse` 🌐 X5 | `PreToolUse`; fails open unless `failClosed` 🌐 G4 | `PreToolUse` `decision` 🌐 A3 | Approval rule written in the skill 🌐 B1 |
-| Session-start text | `SessionStart` `additionalContext` 🌐 C5 | `SessionStart`, 2,500-token default 🌐 X6 | Window: `additional_context`, fire-and-forget 🌐 G5. Terminal: stdout ignored 🌐 G3 | `SessionStart` `injectSteps` 🌐 A3 | No rule found 🌐 B3 |
-| End-of-turn check | `Stop` can continue the turn 🌐 C4 | `Stop` `decision: "block"` continues 🌐 X5 | Not read | `Stop` `decision: "continue"` 🌐 A3 | No rule found 🌐 B3 |
+| Session-start text | `SessionStart` `additionalContext` 🌐 C5 | `SessionStart`, 2,500-token default 🌐 X6 | Window: `additional_context`, fire-and-forget 🌐 G5. Terminal: stdout ignored 🌐 G8 | `SessionStart` `injectSteps` 🌐 A3 | No rule found 🌐 B3 |
+| End-of-turn check | `Stop` can continue the turn 🌐 C4 | `Stop` `decision: "block"` continues 🌐 X5 | Terminal UI: `Stop` can block the stop 🌐 G8 | `Stop` `decision: "continue"` 🌐 A3 | No rule found 🌐 B3 |
 | Subagent | `.claude/agents/`, `skills:` preloads full text 🌐 C14 | `.codex/agents/*.toml`; skills inherit 🌐 X7 | Not read | Not read | Another Bot ⚠️ |
 | Schedule | Not read | Not read | Not read | `/schedule` 🌐 A4 | Routine, 5 minutes apart at least 🌐 B1 B2 |
 
@@ -154,7 +143,7 @@ Why a plain skill does not prevent this:
 The proposed stack for `external-research-first`, strongest layer first:
 
 1. **Prompt hook** where the host injects context: Claude Code, Codex, Gemini CLI. The [example hook](../examples/hooks/route_prompt.py) fires on an outside cue, and on any open question with no internal anchor. The skill itself says unsure counts as yes. 🏢
-2. **One always-on line** on every host. It is the only layer on Grok Build, Antigravity and, in a skill body or routine instruction, Grok Bot.
+2. **One always-on line** on every host. It is the only drafted layer on Grok Build and Antigravity. On Grok Bot the equivalent is the skill body or a routine instruction.
 3. **The skill**, loaded by the model after the reminder or the line.
 4. **Proposed after-check**: a `Stop`-type hook or a script that looks for a 🌐 label with a link when the hook fired. Not built. It costs one more turn on failure and needs a loop guard.
 
@@ -175,10 +164,11 @@ What stays true after all four: the reminder being in context is certain on the 
 6. A job nobody will watch: `unattended-run-setup` before launch.
 7. Before asking for review: `proof-before-review` on the named revision.
    A delegated reversible action: `self-review-gate`.
-8. Anything a person will read: `outcome-first-updates`. A brief for a worker: `worker-brief`.
+8. Anything a person will read: `outcome-first-updates`. A pull-request body or an owner
+   report: `bluf-notes`. A brief for a worker: `worker-brief`.
 ```
 
-- It is a proposal. This repository's own `AGENTS.md` is unchanged, apart from the two lines it already had for `bluf-notes` and `worker-brief`. 🏢 [AGENTS.md](../AGENTS.md)
+- It is a proposal. This repository's own `AGENTS.md` is unchanged. It already names `bluf-notes` and `worker-brief`. 🏢 [AGENTS.md](../AGENTS.md)
 - Keep it short. Hosts cap or budget always-on text. 🌐 C12 X1 A1 G1
 - One file reaches most hosts: `AGENTS.md` is read by Codex, both Grok Build surfaces and Antigravity, and by Claude Code through an import. 🌐 X1 G1 G2 A1 C13
 
@@ -190,8 +180,8 @@ What stays true after all four: the reminder being in context is certain on the 
 - **Claude Code.** A hook that reaches its timeout is cancelled and its context is dropped; the prompt still goes through. 🌐 C3
 - **Claude Code.** One sentence says repeated identical hook text is skipped. It sits under background hooks. ⚠️ Whether it applies to a normal prompt hook was not tested. The example reminder quotes the matched cue, so its text differs between prompts.
 - **Codex.** `matcher` is not used for the prompt event, so the script must do the matching. 🌐 X5
-- **Grok Build.** The Terminal UI reads Claude Code hook files. ⚠️ A hook written for injection would then run there with no effect on context, because that surface only gates. 🌐 G3 G4
-- **Antigravity.** `PreInvocation` fires before every model call, reads `lastUserInput`, and injected steps stay in the conversation. The example hook is not ported to it. 🌐 A3
+- **Grok Build.** The Terminal UI reads Claude Code hook files, and it discards the output of a prompt hook that allows the prompt. A hook written for injection runs there with no effect on context. 🌐 G4 G8
+- **Antigravity.** `PreInvocation` can inject steps before every model call. It reads `lastUserInput`, and injected steps stay in the conversation, so a port needs its own inject-only-on-change logic. Not drafted. 🌐 A3
 - **Gemini CLI.** Stdout must be JSON only. The pages read are dated April to June 2026 and carry a banner that the free tier moved to Antigravity CLI. 🌐 M1 M2
 - **Grok Bot.** No hook and no instruction file was found. A routine's instruction can name the skill, which makes the order explicit for scheduled work. 🌐 B1 B3
 - **Subagents.** A Claude Code subagent can preload a skill's full text, except a skill with `disable-model-invocation`. That rules out preloading the eleven principles. 🌐 C14
@@ -202,7 +192,7 @@ What stays true after all four: the reminder being in context is certain on the 
 
 | Method | False positives | False negatives | Added latency | Cost | Recommended for |
 |---|---|---|---|---|---|
-| Regex in a prompt hook | A cue word without the scenario. Measured: 2 of 118 other-skill prompts, 1 judged wrong | Paraphrase, other languages. Not measured | One local process. One run took 21 ms on one laptop | A reminder of about 40 words per route, only when fired | 5 skills with distinct cues and a costly miss |
+| Regex in a prompt hook | A cue word without the scenario. Measured: 3 of 118 other-skill prompts, 2 judged unnecessary | Paraphrase, other languages. Not measured | One local process. One run took 21 ms on one laptop | A reminder of about 40 words per route, only when fired | 5 skills with distinct cues and a costly miss |
 | Tool event | A harmless command that matches | The same action through another tool | One process per tool call | None | 2 action skills |
 | Session event | Fires on every resume, needed or not | None for the events it covers | Once per session | A few lines | 2 state skills |
 | Agent reads the description | A skill with similar words loads | Description dropped or shortened; model does not load 🌐 C9 X2 A2 | None | The listing itself | 36 method and format skills |
@@ -212,12 +202,12 @@ What stays true after all four: the reminder being in context is certain on the 
 
 - **Why not a classifier now.** It adds a model call to every prompt, and a shipped script here may not call a provider. 🏢 [AGENTS.md](../AGENTS.md) Claude Code has a prompt-type hook that could do it on the host side. 🌐 C6 Revisit when real prompts show regex misses that matter.
 - **Why regex leans toward firing.** A wrong reminder costs a few lines that the agent can dismiss. A missed one costs an answer built on a partial source.
-- **Limits of the measurement.** The prompts are synthetic, in English, and written by the author of the patterns. Most other-skill prompts are commands, not questions, so the 2 of 118 figure understates over-firing on real chat. The 21 ms is one run, not a distribution.
+- **Limits of the measurement.** The prompts are synthetic, in English, and written by the author of the patterns. Most other-skill prompts are commands, not questions, so the 3 of 118 figure understates over-firing on real chat. A first version also fired on polite requests such as "Can you fix the typo in the heading?". The pattern now treats those as tasks, and six such prompts are in the cases. The 21 ms is one run, not a distribution.
 - **Negative triggers.** Each row below names where a should-not prompt belongs. Adding that as one sentence at the end of a description is the Antigravity documentation's advice for look-alike skills. 🌐 A2 No description was changed in this work.
 
 ## 5. Each skill: scenario, triggers, mechanism
 
-Each row gives the pain point as a scenario, one prompt that should load the skill, one that should not with where it belongs, and the recommended mechanism with its detection method. The trade-offs for each method are in section 4.
+The scenarios and prompts are synthetic. Each row gives the pain point as a scenario, one prompt that should load the skill, one that should not with where it belongs, and the recommended mechanism with its detection method. The trade-offs for each method are in section 4.
 
 <details>
 <summary><b>Rank 1. Authority and state</b>: 5 skills</summary>
@@ -304,7 +294,7 @@ Each row gives the pain point as a scenario, one prompt that should load the ski
 | [Meeting action drafts](../skills/meeting-action-drafts/SKILL.md) | A meeting ends and its action items stay in the notes. | “The planning meeting just ended; turn the action items into drafts.” | “Schedule the planning meeting.” (none) | ⏰ Owner-set schedule + skill. Clock or event the owner configures. |
 | [Goal-first automation](../skills/goal-first-automation/SKILL.md) | A weekly chore is automated step by step and the automation preserves the waste. | “Automate how I prepare the Monday report.” | “Prepare this Monday's report.” (none) | 📦 On-demand skill. The agent self-classifies from the description. |
 | [Owner-routed brief](../skills/owner-routed-brief/SKILL.md) | One long digest goes to everyone and each owner hunts for their own items. | “Build today's brief with each owner's cards.” | “List my calendar for today.” (none) | ⏰ Owner-set schedule + skill. Clock or event the owner configures. |
-| [Brief and forecast](../skills/brief-and-forecast/SKILL.md) | Asked how likely a vendor is to slip, the agent answers 'probably' with no base rate. | “How likely is the vendor to ship the fix by March?” | “When did the vendor ship the last fix?” (external-research-first) | 🪝 Prompt hook + rule line + skill ✅ `forecast_packet.py`. Regex in a prompt hook, then the agent confirms. |
+| [Brief and forecast](../skills/brief-and-forecast/SKILL.md) | Asked how likely a vendor is to slip, the agent answers 'probably' with no base rate. | “How likely is the vendor to ship the fix by March?” | “When did the vendor ship the last fix?” (external-research-first) | 🪝 Prompt hook + skill ✅ `forecast_packet.py`. Regex in a prompt hook, then the agent confirms. |
 
 </details>
 
@@ -398,11 +388,11 @@ Cell words follow the mechanism table in section 2. "+ gate" means the skill's o
 | `frozen-holdout-eval` | skill | skill | skill | skill | skill by name |
 | `modernize-tests-after-method-change` | skill | skill | skill | skill | skill by name |
 | `lean-tool-context` | skill | skill | skill | skill | skill by name |
-| `transcript-capture` | schedule + skill | schedule + skill | schedule + skill | schedule + skill | routine + skill |
-| `meeting-action-drafts` | schedule + skill | schedule + skill | schedule + skill | schedule + skill | routine + skill |
+| `transcript-capture` | skill (schedule not read) | skill (schedule not read) | skill (schedule not read) | schedule + skill | routine + skill |
+| `meeting-action-drafts` | skill (schedule not read) | skill (schedule not read) | skill (schedule not read) | schedule + skill | routine + skill |
 | `goal-first-automation` | skill | skill | skill | skill | skill by name |
-| `owner-routed-brief` | schedule + skill | schedule + skill | schedule + skill | schedule + skill | routine + skill |
-| `brief-and-forecast` | hook + rule + skill + gate | hook + rule + skill + gate | rule + skill + gate | rule + skill (Gemini CLI: hook) + gate | skill by name |
+| `owner-routed-brief` | skill (schedule not read) | skill (schedule not read) | skill (schedule not read) | schedule + skill | routine + skill |
+| `brief-and-forecast` | hook + skill + gate | hook + skill + gate | skill + gate | skill (Gemini CLI: hook) + gate | skill by name |
 | `proof-before-review` | rule + skill + gate | rule + skill + gate | rule + skill + gate | rule + skill + gate | skill by name |
 | `eval-scorecard` | skill + gate | skill + gate | skill + gate | skill + gate | skill by name |
 | `outcome-first-updates` | rule + skill + gate | rule + skill + gate | rule + skill + gate | rule + skill + gate | skill by name |
@@ -417,16 +407,16 @@ Cell words follow the mechanism table in section 2. "+ gate" means the skill's o
 | `stick-figure-direction-animation` | skill | skill | skill | skill | skill by name |
 | `bounded-publication` | skill | skill | skill | skill | skill by name |
 | `subscription-usage` | skill | skill | skill | skill | skill by name |
-| `instruction-hygiene-review` | schedule + skill + gate | schedule + skill + gate | schedule + skill + gate | schedule + skill + gate | routine + skill |
+| `instruction-hygiene-review` | skill (schedule not read) + gate | skill (schedule not read) + gate | skill (schedule not read) + gate | schedule + skill + gate | routine + skill |
 
 </details>
 
 ## 6. Eval set
 
-All 136 prompts are in 🏢 [routing_cases.json](../examples/hooks/routing_cases.json): a should-trigger and a should-not-trigger prompt for each skill, plus 8 more for the hook routes. They are illustrative and synthetic. The 18 below carry an exact expectation for the hook, checked by 🏢 [the test](../tests/test_example_hooks.py).
+All 142 prompts are in 🏢 [routing_cases.json](../examples/hooks/routing_cases.json): a should-trigger and a should-not-trigger prompt for each skill, plus 14 more for the hook routes. They are illustrative and synthetic. The 24 below carry an exact expectation for the hook, checked by 🏢 [the test](../tests/test_example_hooks.py).
 
 <details>
-<summary><b>Hook cases</b>: 18 prompts with the expected reminder</summary>
+<summary><b>Hook cases</b>: 24 prompts with the expected reminder</summary>
 
 | Prompt | Written for | Expected hook reminder, in order |
 |---|---|---|
@@ -448,16 +438,22 @@ All 136 prompts are in 🏢 [routing_cases.json](../examples/hooks/routing_cases
 | “Postgres vs SQLite for the job queue?” | `criteria-before-choice` (trigger) | `external-research-first`, `criteria-before-choice` |
 | “Keep going until the eval is green; nobody will be watching.” | `unattended-run-setup` (trigger) | `unattended-run-setup` |
 | “Give me background on the plan to move regions.” | `brief-and-forecast` (trigger) | `brief-and-forecast` |
+| “Can you explain how OAuth token refresh works?” | `external-research-first` (trigger) | `external-research-first` |
+| “Can you fix the typo in the heading?” | `external-research-first` (skip) | none |
+| “Could you tidy the imports?” | `external-research-first` (skip) | none |
+| “Do a quick naming pass.” | `external-research-first` (skip) | none |
+| “Would you rename the helper?” | `external-research-first` (skip) | none |
+| “Is it done?” | `external-research-first` (skip) | none |
 
 </details>
 
-Reproduce: `python3 examples/hooks/route_prompt.py --eval examples/hooks/routing_cases.json`. It prints `18 hook cases checked; 0 mismatches` and `2 of 118 prompts written for other skills also got a reminder`.
+Reproduce: `python3 examples/hooks/route_prompt.py --eval examples/hooks/routing_cases.json`. It prints `24 hook cases checked; 0 mismatches` and `3 of 118 prompts written for other skills also got a reminder`.
 
 The other 118 prompts say which skill a model should load. No model was run on them, so they are a prepared set, not a result.
 
 ## Findings in this repository
 
-- **Codex install path.** 🏢 `scripts/install_skills.sh` links into `${CODEX_HOME:-~/.codex}/skills`. The Codex skills page lists `.agents/skills` folders and `/etc/codex/skills`, and not that path. 🌐 X4 The `agents` target (`~/.agents/skills`) is on the list. Not changed.
+- **Codex install path.** 🏢 `scripts/install_skills.sh` links into `${CODEX_HOME:-~/.codex}/skills`. The excerpt of the Codex skills page read for this design lists `.agents/skills` folders and `/etc/codex/skills`, and that path is not in the excerpt. Grok Build's compatibility list does name `~/.codex/skills`. 🌐 X4 G7 The `agents` target (`~/.agents/skills`) is on the Codex list. Not changed.
 - **Command-only on Codex.** The eleven principles set `disable-model-invocation: true`. Codex reads `allow_implicit_invocation` from `agents/openai.yaml`, which no principle folder ships. ⚠️ Codex may load them implicitly. 🌐 X3
 - **Antigravity target.** The installer has no Antigravity target. Its documented folders are `<workspace>/.agents/skills/` and `~/.gemini/config/skills/`. 🌐 A2
 - **One shared folder.** `~/.agents/skills/` is read by Codex, both Grok Build surfaces and Gemini CLI. 🌐 X4 G7 M3 It is the smallest install that reaches the most hosts.
@@ -466,7 +462,7 @@ The other 118 prompts say which skill a model should load. No model was run on t
 
 - **Read in full:** every `SKILL.md`, the `references/` and `examples/` text, `docs/`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, the validator and the installer.
 - **Not read line by line:** the bodies of the skill scripts and most test files. Script names and exit codes come from the skills and their references.
-- **Not run:** any host, any hook inside a host, any model. Every host claim is from documentation fetched on 10 Dec 2026, in excerpts. Pages were not read end to end.
+- **Not run:** any host, any hook inside a host, any model. Every host claim is from documentation fetched on 10 Dec 2026, in excerpts. The fetch service returned cached copies for some pages, dated 30 Nov to 9 Dec 2026. Pages were not read end to end.
 - **Not render-checked:** the two diagrams and the side-by-side layout on GitHub.
 - **Reading and research were done by one agent**, with no independent reviewer of the rank order.
 
@@ -489,7 +485,7 @@ The other 118 prompts say which skill a model should load. No model was run on t
 
 ## Sources
 
-Fetched 10 Dec 2026. Quotes are exact unless marked as a paraphrase.
+Fetched 10 Dec 2026. Some pages came back as cached copies dated 30 Nov to 9 Dec 2026. Quotes are exact unless marked as a paraphrase.
 
 <details>
 <summary><b>Claude Code</b>: C1 to C14</summary>
@@ -526,7 +522,7 @@ Fetched 10 Dec 2026. Quotes are exact unless marked as a paraphrase.
 </details>
 
 <details>
-<summary><b>Grok Build</b>: G1 to G7</summary>
+<summary><b>Grok Build</b>: G1 to G8</summary>
 
 - **G1** <https://docs.grok.com/build/features/project-rules>: "Within each directory, Grok reads any of `AGENTS.md`, `Agents.md`, `AGENT.md`, `CLAUDE.md`, `Claude.md`, and `CLAUDE.local.md`, plus every `*.md` file in a `.grok/rules/` directory." and "Files are loaded in full, with no size cap; short, specific instructions are followed more reliably than long ones."
 - **G2** <https://docs.grok.com/build/agents-window/rules>: "Rules you want on both surfaces need a copy in `.grok/rules/` as `*.md`, or their content in an AGENTS.md, which both surfaces read." Rule types, from <https://cursor.com/docs/context/rules>: "`Always Apply` | Apply to every chat session"
@@ -534,7 +530,8 @@ Fetched 10 Dec 2026. Quotes are exact unless marked as a paraphrase.
 - **G4** same page: "Everything else—timeouts, crashes, malformed output—is fail-open", "To block on failure instead, set `\"failClosed\": true` on the hook", "Project hooks require trust before they run", and "Claude Code (`.claude/settings.json`) and Cursor (`.cursor/hooks.json`) hook files are read as well"
 - **G5** <https://cursor.com/docs/agent/hooks>, Agents Window: `beforeSubmitPrompt` returns only `continue` and `user_message` (paraphrase); `sessionStart` `additional_context` is "Additional context to add to the conversation's initial system context" and "This hook runs as fire-and-forget; the agent loop does not wait for or enforce a blocking response"
 - **G6** <https://docs.grok.com/build/features/skills-plugins-marketplaces>: "`disable-model-invocation` | Slash command only; no automatic invoke. Default `false`." and "Grok automatically reads Claude Code marketplaces, plugins, skills, MCPs, agents, hooks, and instruction files"
-- **G7** <https://docs.grok.com/build/agents-window/skills>: "The agent is presented with available skills and decides when they are relevant based on context." and "`~/.agents/skills/` is the only directory both surfaces read, so put a skill there when you want it in both."
+- **G7** <https://docs.grok.com/build/agents-window/skills>: "The agent is presented with available skills and decides when they are relevant based on context." and "`~/.agents/skills/` is the only directory both surfaces read, so put a skill there when you want it in both." And <https://docs.grok.com/build/agents-window/help/customization/skills>: "For compatibility, Grok Build also loads skills from Claude and Codex directories: `.claude/skills/`, `.codex/skills/`, `~/.claude/skills/`, and `~/.codex/skills/`."
+- **G8** <https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/10-hooks.md>, Terminal UI user guide: "One current limit: stdout of an allowing hook is discarded (no `additionalContext`)."; "For events like `SessionStart` or `Notification`, stdout is ignored."; for `Stop`, "**Block the stop**: `{\"decision\": \"block\", \"reason\": \"The test suite hasn't been run yet\"}`. The reason is fed back to the model as a user message and the agent runs another round in the same turn."
 - Three guessed addresses under `cursor.com/build/features/` returned a 404 page and are not cited.
 
 </details>

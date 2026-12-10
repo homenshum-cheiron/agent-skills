@@ -24,7 +24,7 @@ INTERNAL = re.compile(
     r"function|file|script|commit|build|ci|log|logs|trace|config|schema|page|doc|document|draft|"
     r"table|chart|report|summary|answer|plan|notes?|transcript|meeting|run|eval|pipeline|brief|message|spec)\b"
     r"|\b[\w/-]+\.(py|ts|tsx|js|go|rs|md|json|ya?ml|toml|sh|sql|html|css)\b"
-    r"|\b(traceback|stack trace|merge conflict|failing test|lint|type-?check)\b",
+    r"|\b(traceback|stack trace|merge conflict|failing test|lint|type-?check|it|this|that)\b",
     re.I,
 )
 EXTERNAL = re.compile(
@@ -34,7 +34,14 @@ EXTERNAL = re.compile(
     r"commonly|typically|usually|elsewhere|other (teams|companies|tools)|official docs?)\b",
     re.I,
 )
-QUESTION = re.compile(r"\?\s*$|^\s*(how|what|why|which|who|when|where|does|do|is|are|can|should|could|would)\b", re.I)
+# A polite request ("can you fix...") is a task, not an open question.
+POLITE = re.compile(r"^\s*((please|can you|could you|would you|will you),?\s+)+", re.I)
+ASKS = re.compile(r"^(how|what|why|which|who|when|where|does|is|are|should|(explain|describe|tell me) (how|what|why))\b", re.I)
+
+
+def is_question(prompt):
+    rest = POLITE.sub("", prompt)
+    return bool(ASKS.search(rest)) or (rest == prompt and prompt.rstrip().endswith("?"))
 
 ROUTES = [
     (
@@ -90,7 +97,7 @@ def route(prompt):
             # if the measured over-fire rate on real prompts is a problem.
             if external:
                 hits.append((skill, external.group(0), action))
-            elif QUESTION.search(prompt) and not INTERNAL.search(prompt):
+            elif is_question(prompt) and not INTERNAL.search(prompt):
                 hits.append((skill, "open question, no internal anchor", action))
         else:
             match = pattern.search(prompt)
