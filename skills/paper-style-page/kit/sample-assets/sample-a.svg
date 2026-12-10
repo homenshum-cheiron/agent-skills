@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#eef1f5"/>
+  <text x="80" y="40" font-family="sans-serif" font-size="20" fill="#555">sample page A (placeholder)</text>
+  <rect x="80" y="60" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="92" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="124" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="156" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="188" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="220" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="252" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="284" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="316" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="348" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="380" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="412" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="444" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="476" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="508" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="540" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="572" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="80" y="604" width="1040" height="14" fill="#cfd3d8"/>
+  <rect x="300" y="222" width="600" height="60" fill="none" stroke="#d00000" stroke-width="6"/>
+</svg>

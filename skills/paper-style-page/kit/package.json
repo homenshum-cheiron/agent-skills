@@ -1,0 +1,10 @@
+{
+  "name": "paper-style-page-kit",
+  "private": true,
+  "description": "Local headless layout checker for paper-style Pages. Install with: npm install",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}
