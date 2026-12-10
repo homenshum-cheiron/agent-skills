@@ -177,6 +177,9 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | A long page explains several changes that build on each other, and a newcomer cannot tell the order, the problem each one solves, or whether it helped | [Page overhaul](skills/page-overhaul/SKILL.md) |
 | A reviewer must understand a code change that has an order of events, a failure path, or a number, and the diff alone does not show it | [Explain a code change](skills/explain-a-code-change/SKILL.md) |
 | A Page report, research write-up or pipeline Page is long, dense and hard to focus on, and the same layout feedback keeps coming back | [Paper-style Page](skills/paper-style-page/SKILL.md) |
+| A question is about how people really do something, or the internal docs cover it only partly, and the answer must not rest on internal text alone | [External research first](skills/external-research-first/SKILL.md) |
+| A new agent pipeline that produces a page or dashboard is about to be built, changed or shipped without a shared requirements document | [Agent requirement document](skills/agent-requirement-doc/SKILL.md) |
+| An explainer animation of a process moves but does not show direction, focus or order | [Stick-figure direction animation](skills/stick-figure-direction-animation/SKILL.md) |
 | A short narrated clip must show a flow step by step, and the voice, the captions and the screen must agree | [Narrated story clip](skills/narrated-story-clip/SKILL.md) |
 | A written procedure and the actual goal disagree, including when people and feelings are the subject | [First principles](skills/first-principles/SKILL.md) |
 | The user wants a repeating work or life process automated, or has dumped how they usually do it | [Goal-first automation](skills/goal-first-automation/SKILL.md) |
@@ -234,7 +237,7 @@ The short version of [the decision log](docs/decisions.md):
 - `scripts/install_skills.sh` is an optional, dry-run-by-default installer that links or copies skill folders into host skill folders. See [Set up on your machine](#set-up-on-your-machine).
 - The root [LICENSE](LICENSE) is MIT for original content. Third-party projects keep their own licenses.
 
-Sixty-one workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
+Sixty-four workflow folders live under `skills/`. The table above is the catalog: some workflows have more than one row because the same skill answers more than one stuck point.
 
 ## Try one skill
 
@@ -257,7 +260,7 @@ These skills do not grant permission to publish, spend, modify production, or se
 
 ## What is implemented here
 
-- Sixty-one written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
+- Sixty-four written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
 - An offline proof-packet checker that verifies declared check status, revision match, and local evidence hashes. It does not independently judge the evidence.
 - An offline self-review gate checker that sorts an action into a tier, checks that the recorded tests and an independent review ran on the same tip with every finding disposed, appends a decision-log row, and says act, blocked, needs the owner, or revert. It does not run checks or grant permission.
 - An offline coverage scorer for nine pull-request prompts. It checks that a claimed report matches supported/applicable. It does not certify quality.
