@@ -1,0 +1,852 @@
+{
+ "note": "Synthetic prompts, written for this repository. 'skill' and 'expect' say whether the prompt should load that skill; 'instead' names the skill a skipped prompt belongs to. 'hook' is the exact list route_prompt.py must return, in order; cases without it were not given a hook expectation. No model was run on these prompts.",
+ "rule_line_skills": [
+  "bluf-notes",
+  "context-check",
+  "criteria-before-choice",
+  "encode-corrections",
+  "external-research-first",
+  "one-writer-handoff",
+  "outcome-first-updates",
+  "proof-before-review",
+  "self-review-gate",
+  "unattended-run-setup",
+  "worker-brief"
+ ],
+ "cases": [
+  {
+   "prompt": "Actually, the cap is now 5 runs a day, not 10.",
+   "skill": "encode-corrections",
+   "expect": "trigger",
+   "hook": [
+    "encode-corrections"
+   ]
+  },
+  {
+   "prompt": "Read the decision log and list the open items.",
+   "skill": "encode-corrections",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Take over the export fix on the branch the other session was using.",
+   "skill": "one-writer-handoff",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Create a new branch for this experiment.",
+   "skill": "one-writer-handoff",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "You may merge it yourself once the checks pass; it is my own repository.",
+   "skill": "self-review-gate",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Open a draft pull request and wait for my review.",
+   "skill": "self-review-gate",
+   "expect": "skip",
+   "instead": "proof-before-review"
+  },
+  {
+   "prompt": "Resume the migration from yesterday's handoff note.",
+   "skill": "context-check",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Fix the typo in this heading.",
+   "skill": "context-check",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "This investigation has forty open findings; keep track as we go.",
+   "skill": "working-set",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Rename this variable.",
+   "skill": "working-set",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "How do hospital pharmacies double-check high-risk infusions in practice?",
+   "skill": "external-research-first",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Why does test_export.py fail on this branch?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Plan the review of the new export feature.",
+   "skill": "scenario-first",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Bump the version number.",
+   "skill": "scenario-first",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Build the settings screen; I have not decided how it should behave.",
+   "skill": "direction-before-work",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Apply this exact diff.",
+   "skill": "direction-before-work",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "The checklist says rerun all 900 cases, but only one prompt changed.",
+   "skill": "first-principles",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Run the checklist as written.",
+   "skill": "first-principles",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Which vector database should we use for search?",
+   "skill": "criteria-before-choice",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first",
+    "criteria-before-choice"
+   ]
+  },
+  {
+   "prompt": "Use Postgres, as already decided; write the migration.",
+   "skill": "criteria-before-choice",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "The agent missed three citations; switch to a bigger model.",
+   "skill": "match-methods",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Update the model version string in the config as planned.",
+   "skill": "match-methods",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "This paper says a planner-critic loop doubles accuracy; add it.",
+   "skill": "validate-proposal-before-build",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Implement the approved design in the spec.",
+   "skill": "validate-proposal-before-build",
+   "expect": "skip",
+   "instead": "spec-writing-and-milestones"
+  },
+  {
+   "prompt": "We need a new ingestion service shared by three teams.",
+   "skill": "system-design-proposal",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Fix the null check in the parser.",
+   "skill": "system-design-proposal",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Write the spec for the importer and keep it current as milestones land.",
+   "skill": "spec-writing-and-milestones",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Summarize this spec in two lines.",
+   "skill": "spec-writing-and-milestones",
+   "expect": "skip",
+   "instead": "bluf-notes"
+  },
+  {
+   "prompt": "Build an agent that produces the weekly dashboard page.",
+   "skill": "agent-requirement-doc",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Fix the broken link on the dashboard page.",
+   "skill": "agent-requirement-doc",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Run all five prompt variants on the full 400-case eval.",
+   "skill": "lean-test-design",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Run the unit tests.",
+   "skill": "lean-test-design",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Half the rows failed; it must be the retriever. Propose a fix.",
+   "skill": "component-sla-register",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "The retriever timed out once; retry it.",
+   "skill": "component-sla-register",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Pick the model and effort for this refactor.",
+   "skill": "budget-aware-routing",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Use the model already set for this lane.",
+   "skill": "budget-aware-routing",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Run the migration overnight while I'm asleep.",
+   "skill": "unattended-run-setup",
+   "expect": "trigger",
+   "hook": [
+    "unattended-run-setup"
+   ]
+  },
+  {
+   "prompt": "Run the migration now; I'm watching.",
+   "skill": "unattended-run-setup",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "This will take several days and spends API budget; keep one plan file.",
+   "skill": "exhaustive-execplan-long-run",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Answer one question about the plan file.",
+   "skill": "exhaustive-execplan-long-run",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Over the next days, decide whether swapping the reranker is worth it.",
+   "skill": "self-driven-long-run-optimization",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Swap the reranker; the decision is made.",
+   "skill": "self-driven-long-run-optimization",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Hand the log cleanup to a subagent.",
+   "skill": "worker-brief",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Do the log cleanup yourself.",
+   "skill": "worker-brief",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Set up hooks so the agent stops when the same command fails twice.",
+   "skill": "host-loop-guards",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Explain what a hook is.",
+   "skill": "host-loop-guards",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "I have nine threads open and nothing finished; plan my week.",
+   "skill": "focus-routines",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Add one item to the task list.",
+   "skill": "focus-routines",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "/principle-best-model-on-the-hardest-part",
+   "skill": "principle-best-model-on-the-hardest-part",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "The strongest model is doing side chores during the deep block.",
+   "skill": "principle-best-model-on-the-hardest-part",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-busy-is-not-progress",
+   "skill": "principle-busy-is-not-progress",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "I touched twelve threads today. Good day.",
+   "skill": "principle-busy-is-not-progress",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-critic-apart-from-planner",
+   "skill": "principle-critic-apart-from-planner",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "The same agent planned the day and ranked the work.",
+   "skill": "principle-critic-apart-from-planner",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-deep-work-in-best-hours",
+   "skill": "principle-deep-work-in-best-hours",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Place this meeting somewhere in my day.",
+   "skill": "principle-deep-work-in-best-hours",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-design-before-code",
+   "skill": "principle-design-before-code",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Start coding the new branch right away.",
+   "skill": "principle-design-before-code",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-finish-one-phase-before-switching",
+   "skill": "principle-finish-one-phase-before-switching",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Open a second job while the first is unfinished.",
+   "skill": "principle-finish-one-phase-before-switching",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-fixed-times-for-messages",
+   "skill": "principle-fixed-times-for-messages",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Pings keep arriving during focused work.",
+   "skill": "principle-fixed-times-for-messages",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-plan-from-past-durations",
+   "skill": "principle-plan-from-past-durations",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Promise a date for the importer.",
+   "skill": "principle-plan-from-past-durations",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-say-no-or-say-when",
+   "skill": "principle-say-no-or-say-when",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "A new ask arrived that is not the active phase.",
+   "skill": "principle-say-no-or-say-when",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-start-with-an-if-then-step",
+   "skill": "principle-start-with-an-if-then-step",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Write the first step of tomorrow's plan.",
+   "skill": "principle-start-with-an-if-then-step",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "/principle-write-the-next-step-before-stopping",
+   "skill": "principle-write-the-next-step-before-stopping",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "I'm stopping for the day with three jobs open.",
+   "skill": "principle-write-the-next-step-before-stopping",
+   "expect": "skip",
+   "instead": "focus-routines"
+  },
+  {
+   "prompt": "Here are the spans for the slow request; explain where the time went.",
+   "skill": "measure-the-path",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Add a 40-second timeout.",
+   "skill": "measure-the-path",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Explain yesterday's failed run from its saved trace; do not rerun it.",
+   "skill": "archived-trace-tables",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Rerun the job with tracing on.",
+   "skill": "archived-trace-tables",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Find the retention clause in this 300-page export.",
+   "skill": "walk-the-document",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Search the repository for the word retention.",
+   "skill": "walk-the-document",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "The nightly sync dropped rows and the agent also cited the wrong source; split the ownership.",
+   "skill": "route-failures",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Fix this one failing unit test.",
+   "skill": "route-failures",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Find the waste in the answer pipeline and keep improving it lap by lap.",
+   "skill": "pipeline-inefficiency-loop",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Describe the stages of the answer pipeline.",
+   "skill": "pipeline-inefficiency-loop",
+   "expect": "skip",
+   "instead": "pipeline-layer-breakdown"
+  },
+  {
+   "prompt": "Break the answer pipeline into layers for a newcomer.",
+   "skill": "pipeline-layer-breakdown",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Find the waste in the answer pipeline.",
+   "skill": "pipeline-layer-breakdown",
+   "expect": "skip",
+   "instead": "pipeline-inefficiency-loop"
+  },
+  {
+   "prompt": "I am tuning the retriever prompt against the question set.",
+   "skill": "frozen-holdout-eval",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Run the eval once and report it.",
+   "skill": "frozen-holdout-eval",
+   "expect": "skip",
+   "instead": "eval-scorecard"
+  },
+  {
+   "prompt": "We replaced the keyword matcher with embeddings; update what the tests assert.",
+   "skill": "modernize-tests-after-method-change",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Add a test for the new endpoint.",
+   "skill": "modernize-tests-after-method-change",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "The agent needs a new tool for date lookup.",
+   "skill": "lean-tool-context",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Call the existing date tool.",
+   "skill": "lean-tool-context",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "The meeting notes only live in the chat app; keep a copy we control.",
+   "skill": "transcript-capture",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Summarize this transcript.",
+   "skill": "transcript-capture",
+   "expect": "skip",
+   "instead": "bluf-notes"
+  },
+  {
+   "prompt": "The planning meeting just ended; turn the action items into drafts.",
+   "skill": "meeting-action-drafts",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Schedule the planning meeting.",
+   "skill": "meeting-action-drafts",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Automate how I prepare the Monday report.",
+   "skill": "goal-first-automation",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Prepare this Monday's report.",
+   "skill": "goal-first-automation",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Build today's brief with each owner's cards.",
+   "skill": "owner-routed-brief",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "List my calendar for today.",
+   "skill": "owner-routed-brief",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "How likely is the vendor to ship the fix by March?",
+   "skill": "brief-and-forecast",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first",
+    "brief-and-forecast"
+   ]
+  },
+  {
+   "prompt": "When did the vendor ship the last fix?",
+   "skill": "brief-and-forecast",
+   "expect": "skip",
+   "instead": "external-research-first",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Tests pass; review my pull request.",
+   "skill": "proof-before-review",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Write the tests for this function.",
+   "skill": "proof-before-review",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Report the results of last night's eval batch.",
+   "skill": "eval-scorecard",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Design the eval.",
+   "skill": "eval-scorecard",
+   "expect": "skip",
+   "instead": "lean-test-design"
+  },
+  {
+   "prompt": "Write the status update for the team.",
+   "skill": "outcome-first-updates",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Write the function docstring.",
+   "skill": "outcome-first-updates",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Write the pull-request body for this change.",
+   "skill": "bluf-notes",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Reply yes to confirm.",
+   "skill": "bluf-notes",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Format this long handoff so a reader can scan it.",
+   "skill": "scan-long-answers",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Give me a one-line answer.",
+   "skill": "scan-long-answers",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Show the release process as steps.",
+   "skill": "flow-cards",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Compare two options in a table.",
+   "skill": "flow-cards",
+   "expect": "skip",
+   "instead": "criteria-before-choice"
+  },
+  {
+   "prompt": "Rebuild this long design page so a newcomer can follow it in order.",
+   "skill": "page-overhaul",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Fix a broken link on the page.",
+   "skill": "page-overhaul",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Build a Page that reports the research results.",
+   "skill": "paper-style-page",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Give the results as a short chat reply.",
+   "skill": "paper-style-page",
+   "expect": "skip",
+   "instead": "outcome-first-updates"
+  },
+  {
+   "prompt": "Explain this refactor to reviewers who have not read the diff.",
+   "skill": "explain-a-code-change",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Review this diff.",
+   "skill": "explain-a-code-change",
+   "expect": "skip",
+   "instead": "proof-before-review"
+  },
+  {
+   "prompt": "Chart the A/B eval results on a shareable Page.",
+   "skill": "benchmark-charts",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Print the eval numbers in the terminal.",
+   "skill": "benchmark-charts",
+   "expect": "skip",
+   "instead": "eval-scorecard"
+  },
+  {
+   "prompt": "Make a short narrated clip that walks through the new page.",
+   "skill": "narrated-story-clip",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Take one screenshot of the page.",
+   "skill": "narrated-story-clip",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Animate how a request moves through the pipeline.",
+   "skill": "stick-figure-direction-animation",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Draw a static box diagram.",
+   "skill": "stick-figure-direction-animation",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Refresh the board from the reviewed snapshot.",
+   "skill": "bounded-publication",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Draft a first summary for my eyes only.",
+   "skill": "bounded-publication",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "Did last night's run cost extra money?",
+   "skill": "subscription-usage",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Estimate the cost of adding a cache.",
+   "skill": "subscription-usage",
+   "expect": "skip",
+   "instead": "criteria-before-choice"
+  },
+  {
+   "prompt": "Agents keep following an outdated rule; scan the standing files.",
+   "skill": "instruction-hygiene-review",
+   "expect": "trigger"
+  },
+  {
+   "prompt": "Add one rule to the project instructions.",
+   "skill": "instruction-hygiene-review",
+   "expect": "skip",
+   "instead": "none"
+  },
+  {
+   "prompt": "From now on, call it the intake queue, not the inbox.",
+   "skill": "encode-corrections",
+   "expect": "trigger",
+   "hook": [
+    "encode-corrections"
+   ]
+  },
+  {
+   "prompt": "What makes a good on-call handoff?",
+   "skill": "external-research-first",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Does the retry policy in this repo match industry practice?",
+   "skill": "external-research-first",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Run the tests and commit.",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "What does this function return?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Postgres vs SQLite for the job queue?",
+   "skill": "criteria-before-choice",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first",
+    "criteria-before-choice"
+   ]
+  },
+  {
+   "prompt": "Keep going until the eval is green; nobody will be watching.",
+   "skill": "unattended-run-setup",
+   "expect": "trigger",
+   "hook": [
+    "unattended-run-setup"
+   ]
+  },
+  {
+   "prompt": "Give me background on the plan to move regions.",
+   "skill": "brief-and-forecast",
+   "expect": "trigger",
+   "hook": [
+    "brief-and-forecast"
+   ]
+  },
+  {
+   "prompt": "Can you explain how OAuth token refresh works?",
+   "skill": "external-research-first",
+   "expect": "trigger",
+   "hook": [
+    "external-research-first"
+   ]
+  },
+  {
+   "prompt": "Can you fix the typo in the heading?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Could you tidy the imports?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Do a quick naming pass.",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Would you rename the helper?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  },
+  {
+   "prompt": "Is it done?",
+   "skill": "external-research-first",
+   "expect": "skip",
+   "instead": "none",
+   "hook": []
+  }
+ ]
+}
