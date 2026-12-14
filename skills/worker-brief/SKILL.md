@@ -1,6 +1,6 @@
 ---
 name: worker-brief
-description: "Use when writing a brief for a worker or subagent: state the job, the why, guardrails with a reason each, and done-criteria as checks, then lint the brief before dispatch."
+description: "Use when writing a brief for a worker or subagent or optimizing an ambiguous prompt across host agents: state the job, the why, guardrails with a reason each, and done-criteria as checks, then lint the brief before dispatch."
 ---
 
 # Worker brief
@@ -27,3 +27,7 @@ python3 skills/worker-brief/scripts/lint_brief.py path/to/brief.md
 The checker exits 1 when a heading is missing, Why is empty, a guardrail has no `because`, Done means has no testable check, or the Job section is more than half numbered how-to steps.
 
 See the [worked example](examples/worked.md) and a [template](references/template.md).
+
+## Host-agent prompt optimization
+
+For an ambiguous prompt, a prompt that missed the user's outcome, or a rewrite for handoff between hosts, use [host prompt optimization](references/host-prompt-optimization.md). Keep the portable outcome separate from verified host-specific capabilities. The validation is a fixed success case and a plausible failure, not more wording or more agent turns.

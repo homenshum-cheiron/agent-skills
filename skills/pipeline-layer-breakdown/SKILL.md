@@ -1,6 +1,6 @@
 ---
 name: pipeline-layer-breakdown
-description: "Use when breaking an agent pipeline into layers, a layer table, a node map, or a stage-by-stage explanation a newcomer can follow, including an isolated test and an answer key for each layer."
+description: "Use when breaking an agent pipeline into layers, a layer table, a node map, or a nested end-to-end flow with emoji status, child pipeline names, and named PR stacks a newcomer can follow, including an isolated test and an answer key for each layer."
 ---
 
 # Pipeline layer breakdown
@@ -42,3 +42,7 @@ Depends on | Layer | What it does | How to build the test case and key | Paralle
 Label every claim as code fact (with `file:line`), proposed, open, agreed or suspicion. A feature behind a flag that is off is not a malfunction. Say plainly what runs today and what is the target. Add a flow diagram of the layers with proposed edges dashed, and keep the table and diagram in one revision. Write "not recorded" when data is missing; never invent numbers or line references.
 
 See the [worked example](examples/worked.md).
+
+## Case walkthrough variant
+
+For a beginner-readable full flow with nested status markers and work ownership, use the [nested case-flow format](references/nested-case-flow.md). Keep the inputs-to-outputs join, retry limits, named PR groups and individual PRs visible. Use exact internal names only on the deeper technical lines.
