@@ -847,6 +847,17 @@
    "expect": "skip",
    "instead": "none",
    "hook": []
+  },
+  {
+   "skill": "zero-context-plain-english",
+   "expect": "trigger",
+   "prompt": "Write a plain-English mind map of the onboarding checklist for a reader with no prior background."
+  },
+  {
+   "skill": "zero-context-plain-english",
+   "expect": "skip",
+   "instead": "none",
+   "prompt": "Run the unit tests and print the exit code."
   }
  ]
 }

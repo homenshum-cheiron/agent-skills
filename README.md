@@ -196,12 +196,13 @@ Eight ranks. Open a rank to see its skills. The mark says how each skill should 
 </details>
 
 <details>
-<summary><b>7. Shape the output</b> (12): How should a reader see it?</summary>
+<summary><b>7. Shape the output</b> (13): How should a reader see it?</summary>
 
 - 📌 ✅ [Outcome-first updates](skills/outcome-first-updates/SKILL.md): A status opens with activity and the one decision needed sits in paragraph six.
 - 📌 ✅ [BLUF notes](skills/bluf-notes/SKILL.md): A pull-request body retells the work in order and hides the failure.
 - 📦 [Scan a long answer](skills/scan-long-answers/SKILL.md): A long handoff arrives as one block of prose.
 - 📦 [Flow cards](skills/flow-cards/SKILL.md): A release process is explained in paragraphs and the parallel steps are lost.
+- 📌 ✅ [Zero-context plain English](skills/zero-context-plain-english/SKILL.md): Bare field numbers, acronyms, and unnumbered trees leave readers without prior context guessing what items mean or whether they happen in order.
 - 📦 ✅ [Page overhaul](skills/page-overhaul/SKILL.md): A design page grew by accretion and a newcomer cannot follow it.
 - 📦 ✅ [Paper-style Page](skills/paper-style-page/SKILL.md): A research Page stacks cards and nobody reaches the finding.
 - 📦 ✅ [Explain a code change](skills/explain-a-code-change/SKILL.md): Reviewers who have not read the diff get a wall of file names.
@@ -294,6 +295,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | Someone asks for background on a person or plan, or how likely something is, and the answer would be an uncounted percentage | [Brief and forecast](skills/brief-and-forecast/SKILL.md) |
 | A long answer needs to be scannable | [Scan long answers](skills/scan-long-answers/SKILL.md) |
 | An answer is a process: ordered steps, a split into parallel branches, and a merge into one result | [Flow cards](skills/flow-cards/SKILL.md) |
+| An explanation, mind map, or tree contains form/field numbers, acronyms, or mixed sequential and reference items for readers with no prior context | [Zero-context plain English](skills/zero-context-plain-english/SKILL.md) |
 | A long page explains several changes that build on each other, and a newcomer cannot tell the order, the problem each one solves, or whether it helped | [Page overhaul](skills/page-overhaul/SKILL.md) |
 | A reviewer must understand a code change that has an order of events, a failure path, or a number, and the diff alone does not show it | [Explain a code change](skills/explain-a-code-change/SKILL.md) |
 | A Page report, research write-up or pipeline Page is long, dense and hard to focus on, and the same layout feedback keeps coming back | [Paper-style Page](skills/paper-style-page/SKILL.md) |

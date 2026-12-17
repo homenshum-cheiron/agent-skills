@@ -20,4 +20,6 @@ This skill does not decide what to build, does not prove a claim, and does not a
 
 If the content is a process with ordered steps, a split, and a merge, use the `flow-cards` skill instead.
 
+When the answer includes domain terms, form/field numbers, acronyms, or nested trees, pair this with `zero-context-plain-english` so every term is explained on first mention and sequential stages are numbered separately from reference branches.
+
 Use [the worked example](examples/worked.md).

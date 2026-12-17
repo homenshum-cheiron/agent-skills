@@ -58,6 +58,7 @@ These are sibling skills in the same collection. Load them separately when you h
 - `bluf-notes` fixes the first screen: the bottom line, the owner, and the proof. Use it for the title line and the result box.
 - `scan-long-answers` adds headings to a long text answer. Use flow cards instead when the content is a process.
 - `outcome-first-updates` governs status wording. Flow cards change the shape, not the facts.
+- `zero-context-plain-english` ensures every form, field number, and acronym inside a box is explained on first mention and non-sequential reference notes stay outside the flow.
 
 This skill does not decide what to build, prove a claim, or grant permission to send. A flow card that reports an unrun check says "not run".
 

@@ -29,4 +29,6 @@ For a reader who scans many reports on a small screen, a short confirmation foll
 
 When the update is a process with ordered steps, a split, and a merge, the `flow-cards` skill gives the shape; the facts and the outcome-first order do not change.
 
+When a reader may lack prior domain or project context, apply `zero-context-plain-english`: explain every form, field number, section number, and acronym on first mention, and number sequential stages in trees while separating non-sequential reference branches.
+
 Use [the worked example](examples/worked.md). Match the recipient and channel rather than filling a template. This skill does not require a particular typography. A long answer that only needs scanning is a formatting pass, not a status.
