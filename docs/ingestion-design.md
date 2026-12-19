@@ -138,7 +138,7 @@ Why a plain skill does not prevent this:
 
 - The model chooses whether to load a listed skill. 🌐 C8 X2 G7 A2
 - With many skills installed, hosts drop or shorten descriptions, which removes the words the model matches on. 🌐 C9 X2 A2
-- The 66 descriptions here total 15,039 characters (mean 228), measured from the frontmatter. ⚠️ At about four characters per token that is near 3,800 tokens, above 1% of a 200,000-token window. Whether a host drops any of them was not tested.
+- The 66 descriptions here total 15,125 characters (mean 229), measured from the frontmatter. ⚠️ At about four characters per token that is near 3,800 tokens, above 1% of a 200,000-token window. Whether a host drops any of them was not tested.
 
 The proposed stack for `external-research-first`, strongest layer first:
 
