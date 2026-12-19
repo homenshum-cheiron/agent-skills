@@ -1,6 +1,6 @@
 # Skill ingestion design
 
-A skill the model may or may not load cannot be relied on to run first, so each of the 64 skills here gets a place in one order and the lightest host mechanism that puts it in front of the agent at the right moment.
+A skill the model may or may not load cannot be relied on to run first, so each of the 66 skills here gets a place in one order and the lightest host mechanism that puts it in front of the agent at the right moment.
 
 Legend: 🌐 external source (link and quote under [Sources](#sources)) · 🏢 file in this repository · ⚠️ inferred, no source · ✅ ships a script check · 🤖 fits a fresh subagent
 
@@ -138,7 +138,7 @@ Why a plain skill does not prevent this:
 
 - The model chooses whether to load a listed skill. 🌐 C8 X2 G7 A2
 - With many skills installed, hosts drop or shorten descriptions, which removes the words the model matches on. 🌐 C9 X2 A2
-- The 64 descriptions here total 14,564 characters (mean 227), measured from the frontmatter. ⚠️ At about four characters per token that is near 3,600 tokens, above 1% of a 200,000-token window. Whether a host drops any of them was not tested.
+- The 66 descriptions here total 15,039 characters (mean 228), measured from the frontmatter. ⚠️ At about four characters per token that is near 3,800 tokens, above 1% of a 200,000-token window. Whether a host drops any of them was not tested.
 
 The proposed stack for `external-research-first`, strongest layer first:
 
@@ -310,7 +310,7 @@ The scenarios and prompts are synthetic. Each row gives the pain point as a scen
 </details>
 
 <details>
-<summary><b>Rank 7. Shape the output</b>: 12 skills</summary>
+<summary><b>Rank 7. Shape the output</b>: 13 skills</summary>
 
 | Skill | Scenario and pain point | Should trigger | Should not trigger (goes to) | Mechanism and detection |
 |---|---|---|---|---|
@@ -340,7 +340,7 @@ The scenarios and prompts are synthetic. Each row gives the pain point as a scen
 </details>
 
 <details>
-<summary><b>Host mapping for each skill</b>: 64 rows</summary>
+<summary><b>Host mapping for each skill</b>: 66 rows</summary>
 
 Cell words follow the mechanism table in section 2. "+ gate" means the skill's own script check, run from a shell. "flag gap" and "flag not found" are explained under Findings.
 
@@ -417,7 +417,7 @@ Cell words follow the mechanism table in section 2. "+ gate" means the skill's o
 
 ## 6. Eval set
 
-All 142 prompts are in 🏢 [routing_cases.json](../examples/hooks/routing_cases.json): a should-trigger and a should-not-trigger prompt for each skill, plus 14 more for the hook routes. They are illustrative and synthetic. The 24 below carry an exact expectation for the hook, checked by 🏢 [the test](../tests/test_example_hooks.py).
+All 146 prompts are in 🏢 [routing_cases.json](../examples/hooks/routing_cases.json): a should-trigger and a should-not-trigger prompt for each skill, plus 14 more for the hook routes. They are illustrative and synthetic. The 24 below carry an exact expectation for the hook, checked by 🏢 [the test](../tests/test_example_hooks.py).
 
 <details>
 <summary><b>Hook cases</b>: 24 prompts with the expected reminder</summary>

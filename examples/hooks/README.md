@@ -21,7 +21,7 @@ python3 examples/hooks/route_prompt.py --eval examples/hooks/routing_cases.json
 python3 -m unittest tests.test_example_hooks
 ```
 
-`routing_cases.json` holds 142 synthetic prompts: one should-trigger and one should-not-trigger prompt for each of the 64 skills, plus 14 more for the hook routes. Twenty-four carry an exact hook expectation.
+`routing_cases.json` holds 146 synthetic prompts: one should-trigger and one should-not-trigger prompt for each of the 66 skills, plus 14 more for the hook routes. Twenty-four carry an exact hook expectation.
 
 ## What the reminder does and does not guarantee
 

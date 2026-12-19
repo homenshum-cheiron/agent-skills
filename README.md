@@ -1,6 +1,6 @@
 # Agent skills
 
-Sixty-four small workflows that tell a coding agent what to do first, how to do the work, and how to prove it, across more than one account, host and model.
+Sixty-six small workflows that tell a coding agent what to do first, how to do the work, and how to prove it, across more than one account, host and model.
 
 Legend: 📌 always-on rule line · 🪝 prompt hook · 🚧 tool-time gate · 🔁 session-start reminder · 📦 on-demand skill · ⌨️ typed command · ⏰ owner-set schedule · ✅ ships a script check · 🤖 fits a fresh subagent · 🌐 external source · 🏢 file in this repository · ⚠️ inferred
 
@@ -491,14 +491,14 @@ The short version of [the decision log](docs/decisions.md):
 - `scripts/install_skills.sh` is an optional, dry-run-by-default installer that links or copies skill folders into host skill folders. See [Set up on your machine](#set-up-on-your-machine).
 - The root [LICENSE](LICENSE) is MIT for original content. Third-party projects keep their own licenses.
 
-Sixty-four workflow folders live under `skills/`. The ranked list above is the catalog. The stuck-point tables repeat some skills, because one skill can answer more than one stuck point.
+Sixty-six workflow folders live under `skills/`. The ranked list above is the catalog. The stuck-point tables repeat some skills, because one skill can answer more than one stuck point.
 
 </details>
 
 <details>
 <summary><b>What is implemented here, item by item</b></summary>
 
-- Sixty-four written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
+- Sixty-six written workflows, one per folder under `skills/`, each with a worked synthetic example. Matching a method is guidance only. It does not run an experiment or certify a product gain.
 - An offline proof-packet checker that verifies declared check status, revision match, and local evidence hashes. It does not independently judge the evidence.
 - An offline self-review gate checker that sorts an action into a tier, checks that the recorded tests and an independent review ran on the same tip with every finding disposed, appends a decision-log row, and says act, blocked, needs the owner, or revert. It does not run checks or grant permission.
 - An offline coverage scorer for nine pull-request prompts. It checks that a claimed report matches supported/applicable. It does not certify quality.
