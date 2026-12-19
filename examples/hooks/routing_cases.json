@@ -858,6 +858,17 @@
    "expect": "skip",
    "instead": "none",
    "prompt": "Run the unit tests and print the exit code."
+  },
+  {
+   "skill": "l0-autonomy-driver",
+   "expect": "trigger",
+   "prompt": "Drive the docs refresh and the export-tool fix end to end and keep both lanes moving until done."
+  },
+  {
+   "skill": "l0-autonomy-driver",
+   "expect": "skip",
+   "instead": "none",
+   "prompt": "Fix the failing unit test in the exporter."
   }
  ]
 }

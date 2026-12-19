@@ -251,7 +251,7 @@ The scenarios and prompts are synthetic. Each row gives the pain point as a scen
 </details>
 
 <details>
-<summary><b>Rank 4. Run setup</b>: 18 skills</summary>
+<summary><b>Rank 4. Run setup</b>: 19 skills</summary>
 
 | Skill | Scenario and pain point | Should trigger | Should not trigger (goes to) | Mechanism and detection |
 |---|---|---|---|---|
@@ -259,6 +259,7 @@ The scenarios and prompts are synthetic. Each row gives the pain point as a scen
 | [Unattended run setup](../skills/unattended-run-setup/SKILL.md) | An overnight job stops at 1 a.m. on a question nobody is awake to answer. | “Run the migration overnight while I'm asleep.” | “Run the migration now; I'm watching.” (none) | 🪝 Prompt hook + rule line + skill. Regex in a prompt hook, then the agent confirms. |
 | [Exhaustive ExecPlan for long-running work](../skills/exhaustive-execplan-long-run/SKILL.md) | A multi-day task loses its plan at the first compaction. | “This will take several days and spends API budget; keep one plan file.” | “Answer one question about the plan file.” (none) | 🔁 Session-start reminder + skill. Session event: resume, restart or compaction. |
 | [Self-driven long-run optimization](../skills/self-driven-long-run-optimization/SKILL.md) | A model swap is adopted on one good run and regresses the next week. | “Over the next days, decide whether swapping the reranker is worth it.” | “Swap the reranker; the decision is made.” (none) | 📦 On-demand skill. The agent self-classifies from the description. |
+| [L0 autonomy driver](../skills/l0-autonomy-driver/SKILL.md) | Several lanes or pull-request stacks run in parallel, stall when nobody nudges them, and the owner becomes the bottleneck. | “Drive the docs refresh and the export-tool fix end to end and keep both lanes moving until done.” | “Fix the failing unit test in the exporter.” (none) | 📦 On-demand skill. The agent self-classifies from the description. |
 | [Worker brief](../skills/worker-brief/SKILL.md) | A worker gets a list of steps, follows them, and misses the outcome. | “Hand the log cleanup to a subagent.” | “Do the log cleanup yourself.” (none) | 📌 Rule line + skill ✅ `lint_brief.py`. Always present; the agent self-classifies. |
 | [Host-loop guards](../skills/host-loop-guards/SKILL.md) | A viral loop checklist is pasted into hooks and the agent retries one failing command all night. | “Set up hooks so the agent stops when the same command fails twice.” | “Explain what a hook is.” (none) | 📦 On-demand skill. The agent self-classifies from the description. |
 | [Focus routines](../skills/focus-routines/SKILL.md) | Nine threads are open and none is finished. | “I have nine threads open and nothing finished; plan my week.” | “Add one item to the task list.” (none) | 📦 On-demand skill ✅ `focus_check.py`. The agent self-classifies from the description. |
@@ -366,6 +367,7 @@ Cell words follow the mechanism table in section 2. "+ gate" means the skill's o
 | `unattended-run-setup` | hook + rule + skill | hook + rule + skill | rule + skill | rule + skill (Gemini CLI: hook) | skill by name |
 | `exhaustive-execplan-long-run` | session hook + skill | session hook + skill | rule + skill | session hook + skill | skill by name |
 | `self-driven-long-run-optimization` | skill | skill | skill | skill | skill by name |
+| `l0-autonomy-driver` | skill | skill | skill | skill | skill by name |
 | `worker-brief` | rule + skill + gate | rule + skill + gate | rule + skill + gate | rule + skill + gate | skill by name |
 | `host-loop-guards` | skill | skill | skill | skill | skill by name |
 | `focus-routines` | skill + gate | skill + gate | skill + gate | skill + gate | skill by name |

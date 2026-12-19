@@ -143,12 +143,13 @@ Eight ranks. Open a rank to see its skills. The mark says how each skill should 
 </details>
 
 <details>
-<summary><b>4. Run setup</b> (18): Which model, budget, brief and stop rules?</summary>
+<summary><b>4. Run setup</b> (19): Which model, budget, brief and stop rules?</summary>
 
 - 📦 [Budget-aware routing](skills/budget-aware-routing/SKILL.md): The strongest model reads changelogs all night and the weekly limit is gone by Tuesday.
 - 🪝 [Unattended run setup](skills/unattended-run-setup/SKILL.md): An overnight job stops at 1 a.m. on a question nobody is awake to answer.
 - 🔁 [Exhaustive ExecPlan for long-running work](skills/exhaustive-execplan-long-run/SKILL.md): A multi-day task loses its plan at the first compaction.
 - 📦 [Self-driven long-run optimization](skills/self-driven-long-run-optimization/SKILL.md): A model swap is adopted on one good run and regresses the next week.
+- 📦 [L0 autonomy driver](skills/l0-autonomy-driver/SKILL.md): Several lanes or pull-request stacks run in parallel, stall when nobody nudges them, and the owner becomes the bottleneck.
 - 📌 ✅ [Worker brief](skills/worker-brief/SKILL.md): A worker gets a list of steps, follows them, and misses the outcome.
 - 📦 [Host-loop guards](skills/host-loop-guards/SKILL.md): A viral loop checklist is pasted into hooks and the agent retries one failing command all night.
 - 📦 ✅ [Focus routines](skills/focus-routines/SKILL.md): Nine threads are open and none is finished.
@@ -322,6 +323,7 @@ The catalog below is the rest of the collection: scenario, direction, proof, mea
 | An eval or benchmark is about to be presented as a Page, or charts would be rebuilt by hand | [Benchmark charts](skills/benchmark-charts/SKILL.md) |
 | A long task will not finish in one lap, needs more than one verified artifact, or the owner asks where the work stands | [Exhaustive ExecPlan for long-running work](skills/exhaustive-execplan-long-run/SKILL.md) |
 | A long task must decide whether a model swap, prompt, tool, or cost cut is worth adopting, and evidence costs money | [Self-driven long-run optimization](skills/self-driven-long-run-optimization/SKILL.md) |
+| Several lanes or pull-request stacks run in parallel and stall whenever nobody nudges them | [L0 autonomy driver](skills/l0-autonomy-driver/SKILL.md) |
 | Meeting or conference notes are only readable by the person who wrote them | [BLUF notes](skills/bluf-notes/SKILL.md) |
 | A pipeline needs a layer table a newcomer can follow, with a test and a key per layer | [Pipeline layer breakdown](skills/pipeline-layer-breakdown/SKILL.md) |
 | A pull request body, team-channel post, or coding-agent report needs background, cause, status and docs a newcomer can follow | [BLUF notes](skills/bluf-notes/SKILL.md) |
