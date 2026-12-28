@@ -20,4 +20,6 @@ Choose the model and the effort together for this task. A model name written in 
 - When you report cost, keep three classes separate: included subscription allocation, overage or hybrid dollars confirmed by a supported billing or usage source, and list-price hypotheticals. A billed API path does not always mean the user supplied an API key. Check the configured path, or say you could not.
 - Escalate after a diagnosed capability gap, not after every failed attempt. Repeated tool or environment errors need repair, not automatically a larger model. A dependency failure blocks dependent work.
 
+For staged work across two subscription accounts (scan, build, review, final gate), see [tiered routing](references/tiered-routing.md).
+
 Use [the example](examples/worked.md). This repository supplies a routing method, not a live scheduler, a model lock, or a spend limiter.
