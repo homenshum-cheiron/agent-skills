@@ -47,7 +47,7 @@ Keep a small local file that every launcher reads and writes: active runs, usage
 - Use each account at most once per call. Tell the second attempt to inspect partial work first and not to repeat side effects.
 - If both accounts are at a limit, stop with a distinct exit code and the earliest reset. Do not swap in a weaker model for a gate.
 
-Favor accounts with capacity and an upcoming reset when the task allows a choice. If no reset is near and capacity is tight, use efficient models for routine work. Keep each required reviewer. Move work away from its usual account for extra headroom only when every quota window on the alternate account has a known reading.
+Favor accounts with capacity and an upcoming reset when the task allows a choice. If no reset is near and capacity is tight, use efficient models for routine work, or move the work to another account that has capacity, as in the dated example above. Keep each required reviewer. Move work away from its usual account for extra headroom only when every quota window on the alternate account has a known reading.
 
 ## Stay on the subscription
 
