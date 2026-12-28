@@ -22,6 +22,8 @@ One set of picks on that date. It is an example, not a permanent default: model 
 | Intermediate review | claude-sonnet-5-6 and gpt-6.2-sol, both at medium effort |
 | Final gate | claude-opus-5-6, claude-fable-5-2 and gpt-6.3-astra |
 
+In that example, when usage balancing moves Implement work to Codex, the router runs gpt-6.3-astra, the default Codex model, instead of Opus. A caller who names a model keeps that model.
+
 ### Review rules
 
 Start the final gate only when both intermediate reviewers passed the same target with the same review prompt. Discard earlier passes when a review starts again, so a run that breaks off cannot leave an old pass behind. Identify the target by a commit or a hash of the files, and check it again after the review. Every reviewer ends with one verdict line. A missing, unclear or contradictory verdict counts as a fail.
