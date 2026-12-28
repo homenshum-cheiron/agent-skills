@@ -2,6 +2,8 @@
 
 Optional. People share useful coding-agent habits in public threads, for example on Reddit and Threads. Most posts repeat each other, and many are advertisements. This loop turns reading into a small number of tested changes.
 
+For quota or reset changes, use the [provider policy watch](capacity-and-resets.md). Verify leads before changing a lane plan.
+
 ## The loop
 
 1. **Collect.** Read a fixed, short list of places on a fixed day. Use access the site allows. Do not work around a login or a block.

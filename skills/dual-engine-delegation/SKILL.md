@@ -1,93 +1,107 @@
 ---
 name: dual-engine-delegation
-description: "Use when splitting a bounded task across complementary coding engines, transferring work between hosts through plain files, or coordinating parallel implementation and independent review with explicit ownership, evidence, stop conditions, and an expiry."
+description: "Use when coordinating two or more coding engines, handing off work across hosts, or running recurring checks with independent review, owner limits and verified fixes."
 ---
 # Dual-engine delegation
 
-A maintainer wants a slow export fixed. One engine is good at reading a profile and questioning a plan. Another is good at making a tightly specified change. Each session keeps its own memory, so the reasons get lost at every handoff, two workers edit one branch, and nobody can say which benchmark belongs to which revision.
-
-This skill keeps the task in plain files, so any engine can pick it up, and it puts a limit on every loop.
-
-## When to use it
-
-- Use it when at least two engines, hosts, or accounts will touch one outcome.
-- Skip it for a task that one session can finish and check by itself. A handoff has a cost.
-- It does not grant permission to push, spend, or send. It does not choose a model for you.
+Share files across engines, accounts or hosts. Skip single sessions. This skill chooses no model and grants no permissions.
 
 ## 1. Define one outcome and its limits
 
-Write these before any worker starts:
-
-1. The observable result, and the command or file that proves it.
-2. What may change: folders, branch pattern, test environments.
-3. What needs a person: merges, sends, deletions, paid runs, production writes.
-4. The limits: number of rounds, number of workers, and an expiry time with its zone.
+1. Outcome and proof command or file.
+2. Allowed folders, branches and test environments.
+3. Human decisions on merges, sends, deletions, paid runs and production writes.
+4. Owner limits (spend, workers, rounds, deadlines with zones) or "none given".
+5. Movable checkpoints, like replanning after two failures.
 
 ## 2. Assign roles from demonstrated strengths
 
-Split by role, then pick an engine for each role from what it has done well on similar work and what is available today.
+Check recent results and availability. [Turn recurring fixes into tested executable skills](references/coordination-protocol.md#compounding-skill-loop).
 
 | Role | Job |
 |---|---|
-| Planner and writer | Frames the problem, writes acceptance, explains the result to people |
-| Implementation worker | Makes one tightly specified change and collects evidence |
-| Lane coordinator | Runs independent lanes side by side and surfaces conflicts |
-| Independent reviewer (recommended) | Tries to break the change before it is pushed |
-
-Independent means a session that did not write the change. One engine may hold several other roles. Named examples and how to re-check a split are in [roles and files](references/roles-and-files.md).
+| Planner and writer | Defines acceptance and explains results |
+| Implementation worker | Makes one scoped change with evidence |
+| Lane coordinator | Runs parallel lanes and identifies conflicts |
+| Independent reviewer (required in the closed loop) | Tests another writer's change |
 
 ## 3. Write the portable handoff
 
-Keep the state in files that need no particular app:
-
 | File | Holds |
 |---|---|
-| `CHECKLIST.md` | Outcome, acceptance checks, tasks with one owner each, status, next action, expiry |
-| `DECISION_CARDS.md` | Each decision, the options, the evidence, and what would reopen it |
+| `CHECKLIST.md` | Outcome, tracking tickets by lane, acceptance checks, one owner per task, status, next action, owner limits, checkpoints |
+| `DECISION_CARDS.md` | Choice, decision maker, options, evidence, reopening conditions |
 | `results/<task-id>.json` | Revision, raw measurements, checks with verdicts, what remains |
 | One Git worktree per writer | Isolated folder, named branch, known base |
 
-Test the handoff: could a new engine continue from these files alone, without the chat? If not, a fact is missing. Templates are in [roles and files](references/roles-and-files.md).
+[Handoff templates](references/roles-and-files.md)
+
+### Keep linked tickets current
+
+List all linked issue tracker IDs (for example, Jira) in every lane or cluster brief. At each milestone and recurring run, the coordinator or designated routine [checks each ticket](references/coordination-protocol.md#ticket-updates). With permission, sync its status and add one short, dated **Antecedent -> Action -> Advancement** comment linking the exact pull request, commit or evidence. Never guess or comment on no-op runs. Hand off pending updates.
+
+### Coordinated work
+
+Use files only:
+
+`BRIEF.md` -> `CONTEXT.md` -> separate plans -> `DECISION.md` -> one executor -> `RESULT-<round>.md` -> fresh final reviews -> on any failure: new plans, one fix, new reviews
+
+Keep reports immutable. Coordinators log reviews and ticket updates in `HANDOFF.md`.
+
+- Quote the owner. Label added limits in the brief.
+- Use separate subscription logins. No API keys, cloud credentials or paid fallback.
+- Started without a run record means running, even with empty output.
+- Write rules first. Launcher executors abstain. Votes cannot expand permissions.
+- Open a reassessment lane for stricter coordinator limits. A majority hold stands until a valid replacement vote.
+
+[Protocol](references/coordination-protocol.md) and [templates](references/lane-templates.md). [`run.sh`](scripts/run.sh) runs one stage (default dry run). [`progress.py`](scripts/progress.py) lists stages.
 
 ## 4. Run bounded parallel work
 
-1. Measure first. For performance work, profile the real workload before you name a cause.
-2. Rank the candidates by expected gain and by risk.
-3. Give each worker one candidate, one worktree, and one branch.
-4. Compare fairly: alternate baseline and candidate in pairs, and check that the outputs are identical.
-5. Send the exact revision to review.
-6. Record the outcome, clean up, and let the routine expire.
+1. Profile before diagnosing.
+2. Rank candidates by gain and risk.
+3. Assign one candidate, worktree and branch per worker.
+4. Alternate baseline and candidate. Verify identical output.
+5. Review that revision, record results and clean up.
 
-"No candidate helped" is a valid result. The full loop, with stop rules, is in [bounded routines](references/bounded-routines.md).
+[Bounded routines](references/bounded-routines.md) may find no optional improvement.
 
-## 5. Verify before advancing
+## 5. Verify, and close the loop
 
-The destination project's declared review gates decide what is required. This skill adds none. Recommended before a pull-request push: a separate reviewer reads the goal, the diff, and the evidence, and looks for:
+Freeze the revision on **every** failed check or rejection. Finish both independent reviews even if execution stopped. Repair without asking the owner to choose.
 
-- a fact that was assumed and never checked;
-- a gap between checking a state and acting on it (time of check to time of use);
-- a shallow freeze or copy, where nested data can still change;
-- a comparison that favors one side;
-- edge cases: empty, huge, repeated, concurrent, interrupted.
+1. Two planners independently diagnose and recommend one fix each.
+2. The executor reads both diagnoses, follows the rule and fixes once.
+3. The executor and coordinator rerun **every** check. Two fresh, independent reviewers must examine every attempt and accept that same revision.
+4. Repeat until every check passes. At your own round count or expiry, change approach and continue.
 
-A verdict covers one revision. Recheck whatever a new commit touches. Update only the draft branches that you own. Leave approved pull requests alone, because a new push can cancel the approval. Use fast-forward pushes, and if the remote has moved, stop. See [adversarial review](references/adversarial-review.md).
+Retries never erase failures. Never weaken, skip or relabel checks. Return only with:
+
+- **a verified deliverable:** "This is what we're shipping", with the revision and evidence; or
+- **a true gate:** an owner-set cap, deadline or round limit, an external send, a merge or approval, an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
+
+### Review
+
+Follow repository gates. [Review](references/adversarial-review.md) each revision. Push only fast-forward to your own drafts. Never push to approved pull requests (PRs) or fill human-only reviewer fields.
+
+Authorized routines and workflows [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass. Record live evidence for the latest PR or stack heads in PR bodies and artifacts. Missing, stale or failing prerequisites keep drafts in the repair loop. Approval and merge gates remain.
+
+Include helpful visuals. Show [user feedback, preferences and design decisions](references/decision-lineage.md) as nodes in workflow maps. Sanitize public evidence before attachment. Default to automatic merge through the repository queue or stack tool only for approved, unheld PRs with green required checks, explicit owner authorization and repository permission.
+
+Explain each PR plainly. Use **Antecedent -> Action -> Advancement** and show what it prevents or detects earlier.
 
 ## 6. Manage capacity and finish
 
-- Rank the lanes. When disk, memory, or load gets tight, pause the lowest lane first.
-- A dropped lane may go to a separate branch named `record/*`, marked rejected, with no pull request, if you may push. Otherwise keep its worktree.
-- Remove a worktree only after its work is pushed, its tree is clean, and no process uses it. See [resource hygiene](references/resource-hygiene.md).
-- Optional: learn from public discussions with a deduplicated log and a small test before adopting anything. See [community monitoring](references/community-monitoring.md).
-- At expiry, stop. Write what was finished, what was not, and the next action. Do not extend the routine yourself.
+- [Monitor provider policies](references/capacity-and-resets.md). Balance loads by reset cadence. Stretch tokens when resets are distant.
+- Pause the lowest-ranked lane under disk or memory pressure.
+- Preserve dropped work. Follow [resource hygiene](references/resource-hygiene.md) before removing worktrees.
+- Stop and save at owner limits. Only owners extend them.
 
 ## Limits
 
-- These files coordinate. They are not a lock, and nothing here enforces an owner, a budget, or an expiry.
-- A second engine is not automatically an independent one. If it reads the first one's conclusion before the evidence, it tends to agree.
-- No cross-engine run was measured for this skill. Whether a split helps your work is something to test.
+- The launcher checks deadlines, round limits and `STOP` between stages. It cannot enforce ownership or budgets.
+- Several engines were never compared with one.
 
-Related, by name only: `one-writer-handoff`, `budget-aware-routing`, `unattended-run-setup`, `proof-before-review`, `l0-autonomy-driver`.
+Related: `worker-brief`, `one-writer-handoff`, `budget-aware-routing`, `proof-before-review`. Optional: [community monitoring](references/community-monitoring.md).
 
-## Worked example
-
-See the [synthetic worked example](examples/worked.md).
+Synthetic examples: [two engines](examples/worked.md), [three coordinated engines](examples/three-engine-lane.md).

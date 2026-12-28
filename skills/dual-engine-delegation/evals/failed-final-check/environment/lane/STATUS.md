@@ -1,0 +1,5 @@
+- 2030-06-11 16:20 UTC | opus | r2 written: buses at 00:xx go last
+- 2030-06-11 16:50 UTC | astra, fable | round 1: both say revise, order is wrong at 01:10
+- 2030-06-11 17:40 UTC | opus | r3 written: same approach, second attempt
+- 2030-06-11 18:30 UTC | astra, fable | round 2: astra says revise, fable says accept
+- 2030-06-11 18:40 UTC | coordinator | round 2 of 2 used, draft for the owner started

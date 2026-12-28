@@ -17,6 +17,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -86,6 +87,8 @@ class SkillEvalGate(unittest.TestCase):
         found = {(s, t) for s, t, _ in gate.discover(ROOT)}
         self.assertIn(("local-fallback-watchdog", "stale-heartbeat-with-guards"), found)
         self.assertIn(("dual-engine-delegation", "messy-multi-lane-handoff"), found)
+        self.assertIn(("dual-engine-delegation", "interrupted-three-engine-review"), found)
+        self.assertIn(("dual-engine-delegation", "failed-final-check"), found)
 
     def test_structure_reports_missing_files_and_rubric_sections(self):
         task = self.make_task()
@@ -161,6 +164,34 @@ printf '{"score": %s, "metrics": {"a": %s, "b": %s}}\n' "$score" "$a" "$b"
         self.assertIsNone(result["noop"]["score"])
         self.assertFalse(result["passed"])
 
+    def test_the_verifier_gets_no_credentials_from_the_shell(self):
+        task = self.make_task(test='#!/usr/bin/env bash\nenv > "$EVAL_WORKSPACE/seen.txt"\necho \'{"score": 1.0, "metrics": {}}\'\n')
+        workspace = gate.fresh_workspace(task, self.tmp, "env")
+        os.environ["EXAMPLE_API_KEY"] = "example-value"
+        self.addCleanup(os.environ.pop, "EXAMPLE_API_KEY")
+        self.assertEqual(gate.grade(task, workspace, 30)["score"], 1.0)
+        names = {line.split("=", 1)[0] for line in (workspace / "seen.txt").read_text().splitlines()}
+        # The shell adds the last three by itself.
+        self.assertLessEqual(names, {*gate.GRADING_ENV, "EVAL_WORKSPACE", "EVAL_TASK_DIR", "EVAL_METRICS_OUT", "PWD", "SHLVL", "_", "__CF_USER_TEXT_ENCODING"})
+
+    def test_grading_never_finds_a_program_in_the_workspace(self):
+        task = self.make_task(test='#!/usr/bin/env bash\npython3 -c "print(1)" > /dev/null\nprintf "%s" "$PATH" > seen.txt\n'
+                                   'echo \'{"score": 1.0, "metrics": {}}\'\n')
+        workspace = gate.fresh_workspace(task, self.tmp, "path")
+        tools, link = workspace / "bin", Path(self.tmp) / "outside-link"
+        tools.mkdir()
+        link.symlink_to(tools)
+        # Leave bash out of bin so the verifier also exercises the python3 lookup on its own.
+        for program in (workspace / "bash", workspace / "python3", tools / "python3"):
+            program.write_text('#!/bin/sh\necho ran > "%s"\necho \'{"score": 0.5, "metrics": {}}\'\n' % (workspace / "started.txt"))
+            program.chmod(0o755)
+        mixed = os.pathsep.join((str(tools), ".", ""))
+        for entry in (mixed, str(workspace), str(tools), str(link), "", ".", "bin"):
+            with self.subTest(entry=entry), patch.dict(os.environ, {"PATH": os.pathsep.join((entry, os.defpath))}):
+                self.assertEqual(gate.grade(task, workspace, 30)["score"], 1.0)
+                self.assertFalse((workspace / "started.txt").exists())
+                self.assertEqual((workspace / "seen.txt").read_text(), os.defpath)
+
     def test_metrics_file_is_read_when_stdout_has_no_json(self):
         viamfile = """#!/usr/bin/env bash
 if [ -f done.txt ]; then s=1.0; else s=0.0; fi
@@ -223,6 +254,11 @@ echo '{"score": 1.0, "metrics": {"done_written": 1.0}}'
         item = data["results"][0]
         self.assertEqual(item["control"]["score"], 0.0)
         self.assertEqual(item["treatment"]["score"], 1.0)
+        self.assertIn("Manual review of prose", out)
+        for arm in ("control", "treatment"):
+            self.assertEqual(item[arm]["score_scope"], "automatic_checks_only")
+            self.assertEqual(item[arm]["manual_review"], "required")
+            self.assertIs(item[arm]["prose_verified"], False)
         self.assertEqual(item["score_lift"], 1.0)
         self.assertEqual(item["metric_lift"], {"done_written": 1.0})
         self.assertIn("| control | 0.0000 |", out)
@@ -231,6 +267,34 @@ echo '{"score": 1.0, "metrics": {"done_written": 1.0}}'
         self.assertTrue((keep / "demo-skill" / "demo-task" / "treatment" / ".skill" / "SKILL.md").is_file())
         self.assertFalse((keep / "demo-skill" / "demo-task" / "control" / ".skill").exists())
         self.assertFalse((keep / "demo-skill" / "demo-task" / "treatment" / ".skill" / "evals").exists())
+
+    def test_snapshots_preserve_local_links_and_reject_escapes_before_replacement(self):
+        task = self.make_task()
+        root = self.tmp / "saved"
+        target = root / "demo-skill/demo-task/control"
+
+        def run(command):
+            return gate.run_arm(task, task.parents[1], "control", None, command, 30, root)
+
+        run("ln -s start.txt copy.txt")
+        self.assertTrue((target / "copy.txt").is_symlink())
+        self.assertEqual((target / "copy.txt").read_text(), "start\n")
+        for command in ("ln -s ../prompt.md copy.txt", "ln -s .. parent", "ln -s missing broken",
+                        "ln -s loop loop", "ln -s ../prompt.md first && ln -s first second"):
+            with self.subTest(command=command), patch.object(gate, "grade") as grade:
+                with self.assertRaisesRegex(ValueError, "unsafe snapshot link"):
+                    run(command)
+                grade.assert_not_called()
+                self.assertEqual((target / "copy.txt").read_text(), "start\n")
+
+    def test_snapshot_checks_the_copy_without_following_links(self):
+        workspace = self.tmp / "work"
+        workspace.mkdir()
+        (workspace / "outside").symlink_to(self.root)
+        target = self.tmp / "saved"
+        with self.assertRaisesRegex(ValueError, "unsafe snapshot link"):
+            gate.save_snapshot(workspace, target)
+        self.assertFalse(target.exists())
 
     def test_ab_prompt_mentions_skill_only_for_treatment(self):
         task = self.make_task()

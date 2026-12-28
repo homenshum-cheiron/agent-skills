@@ -42,7 +42,7 @@ The host can be `claude`, `codex`, `cursor` or `agents`. You can also copy one c
 
 | Workflow | The problem | Ask your agent | You get |
 |---|---|---|---|
-| **[Multi-engine delegation and autonomous routines](skills/dual-engine-delegation/SKILL.md)** | Two engines share a task, and the reasons are lost at each handoff. | "Split this performance investigation across two engines and keep the handoff in files." | A checklist, decision cards and comparable results, with a recommended review before a push and an expiry. [Example](skills/dual-engine-delegation/examples/worked.md) |
+| **[Multi-engine delegation and autonomous routines](skills/dual-engine-delegation/SKILL.md)** | Several engines share a task, and the reasons are lost at each handoff. | "Split this performance investigation across two engines and keep the handoff in files." | A checklist, decision cards and comparable results, with a recommended review before a push. The closed loop requires two independent reviews per revision. Every failed check goes to an engine cluster that diagnoses, fixes and rechecks until all pass. Examples: [two engines](skills/dual-engine-delegation/examples/worked.md), [a coordinator with three](skills/dual-engine-delegation/examples/three-engine-lane.md) |
 | **[Local dead-man's-switch fallback watchdog](skills/local-fallback-watchdog/SKILL.md)** | An overnight run stops, and nobody knows until morning. | "Show what would happen if this unattended run stopped reporting progress." | A dry-run decision with its reason. A real fallback starts only if you turn it on. [Example](skills/local-fallback-watchdog/examples/worked.md) |
 | **[Two-layer interactive status widget](skills/two-layer-status-widget/SKILL.md)** | The answer is buried in a long report, and the reader is on a phone. | "Turn these release checks into a phone-friendly status file." | One offline HTML file: a tile with the verdict, and a deck of cards to swipe. [Example](skills/two-layer-status-widget/examples/worked.md) |
 | **[Human-agent productivity OS](skills/human-agent-productivity-os/SKILL.md)** | Every agent is busy, and the hard project has not moved. | "Protect three hours for my hardest project and divide the rest between me and agents." | A daily plan with one hard project, named owners and stop times. [Example](skills/human-agent-productivity-os/examples/worked.md) |
@@ -155,7 +155,7 @@ Who does it, with which limits, and what happens if it stops?
 | 🔁 | [Exhaustive execution plan](skills/exhaustive-execplan-long-run/SKILL.md) | A multi-day project needs a restartable plan and completion audit. |
 | 📦 | [Self-driven long-run optimization](skills/self-driven-long-run-optimization/SKILL.md) | A proposed improvement needs a measured keep-or-revert decision. |
 | 📦 | [L0 autonomy driver](skills/l0-autonomy-driver/SKILL.md) | A lead session must oversee several workstreams and act when one stalls. |
-| 📦 | [Dual-engine delegation](skills/dual-engine-delegation/SKILL.md) | Different engines need portable handoffs and bounded execution. |
+| 📦 | [Dual-engine delegation](skills/dual-engine-delegation/SKILL.md) | Different engines need portable handoffs, and failed checks must be fixed before anyone reports. |
 | 📌 ✅ | [Worker brief](skills/worker-brief/SKILL.md) | A worker needs the outcome, reasons, constraints and acceptance checks. |
 | 📦 | [Host-loop guards](skills/host-loop-guards/SKILL.md) | Host-specific retries, permissions and stopping behavior need review. |
 | 📦 | [Local fallback watchdog](skills/local-fallback-watchdog/SKILL.md) | An unattended run may stop without telling anybody. |
@@ -245,23 +245,24 @@ Are the standing instructions still true?
 
 ```mermaid
 flowchart TD
-  preflight["1: Check capacity, writers and expiry"] --> room{"Room, a free branch and time left?"}
+  preflight["1: Check capacity, writers and deadline"] --> room{"Room, a free branch and time left?"}
   room -->|"Yes"| choose["2: Pick account, host, model and effort"]
   room -->|"No: a limit is reached"| alt{"Is another allowed lane free?"}
   room -->|"No: the branch has a writer"| readonly["Stay read-only, or open a new branch"]
-  room -->|"No: expired"| stop
+  room -->|"No: past the owner deadline"| stop
   alt -->|"Yes"| choose
   alt -->|"No"| stop(["Stop safely: save the state and the next step"])
   readonly --> choose
   choose --> handoff["3: Hand off through files"]
   handoff --> run["4: Run one bounded piece of work"]
-  run --> review{"5: Does a separate review accept this revision?"}
-  review -->|"No, rounds remain"| run
-  review -->|"No, limit reached"| stop
-  review -->|"Yes"| report(["6: Report the outcome"])
+  run --> review{"5: Did every check pass and both reviewers accept this revision?"}
+  review -->|"Failed check or requested change"| gate{"Is an owner limit reached?"}
+  gate -->|"No: two engines diagnose, one fixes"| run
+  gate -->|"Yes: owner limit"| stop
+  review -->|"Yes"| report(["6: Report the verified result"])
 ```
 
-**Figure 3.** A bounded handoff keeps the task alive when capacity or ownership changes, and it stops safely when no lane is left.
+**Figure 3.** A bounded handoff keeps the task alive when capacity or ownership changes, and a failed check goes back for repair even if both reviewers accept. A requested change also starts a repair. It stops only at an owner limit or when no lane is left.
 
 <details>
 <summary><b>The six steps in detail</b></summary>
@@ -270,7 +271,7 @@ flowchart TD
 2. **Pick account, host, model, and effort.** Choose them together from a fresh supported read, the task, the risk, and the remaining capacity. Report the host, a generic account class, the model, the effort, and which source you read. Point a host at another logged-in config when you switch accounts, for example with `CLAUDE_CONFIG_DIR` for Claude Code. Do not copy credentials or config files that hold secrets.
 3. **Hand off context through files and shared skills.** Give the next session the outcome, the accepted decisions, the rejected approaches, the artifact boundary, the revision, and handles to the rest. Do not paste the transcript. Load the same skill folders and project contract the destination already uses.
 4. **Run the task.** Readers may run in parallel. Writers do not share a mutable branch.
-5. **Independent review.** A second look is a separate decision. Prefer an empirical check on the named revision over a stronger model plus a new judge.
+5. **Independent review.** Finish both independent reviews of the same revision. If either reviewer requests changes, two engines diagnose the failure separately. One executor makes the fix in step 4. Two fresh reviewers check the new revision. A second look is a separate decision. Prefer an empirical check on the named revision over a stronger model plus a new judge.
 6. **Report the outcome.** Lead with what changed, what the evidence actually shows, and the next decision. Include what the run spent and, when a cap is in force, what that spend bought.
 
 </details>
@@ -280,6 +281,9 @@ flowchart TD
 - Give the next session the outcome, the accepted decisions, the rejected approaches, the revision and the next action. Do not paste the chat. See [One-writer handoff](skills/one-writer-handoff/SKILL.md).
 - Keep at most 16 working rows, and link the rest. See [Working set](skills/working-set/SKILL.md).
 - For two or more engines, use the file templates in [Dual-engine delegation](skills/dual-engine-delegation/SKILL.md).
+- If a coordinator runs planners, an executor and reviewers, follow the [coordination protocol](skills/dual-engine-delegation/references/coordination-protocol.md). It shows who writes which file, how to tell a working engine from a failed one, and what to do when a brief is stricter than its owner.
+- List existing issue tracker IDs in each lane brief. At milestones and on recurring runs, the coordinator or routine [updates linked tickets](skills/dual-engine-delegation/references/coordination-protocol.md#ticket-updates) with permission. Skip comments when nothing changed.
+- When a check fails, freeze that revision. Finish both independent reviews before the engine cluster starts diagnosis. Do not wait for a second failure, and do not send the owner a list of options. Two planners diagnose the case separately. One executor chooses and makes one fix. The executor and coordinator repeat every check. Two fresh reviewers independently examine the new revision and every check attempt on it. When rounds keep failing, the cluster changes its approach by itself. They talk only through files. The owner hears from you in two cases: a verified result ("this is what we're shipping"), or a true gate such as a spend cap, an external send or a merge. See [the closed loop](skills/dual-engine-delegation/references/coordination-protocol.md#part-4-the-closed-loop).
 
 ### Recover safely from interrupted work
 
@@ -352,7 +356,7 @@ skills/<skill>/evals/<task>/
   solution/solve.sh     reference solution that starts from environment/
 ```
 
-Two pilot tasks exist: [stale heartbeat with guards](skills/local-fallback-watchdog/evals/stale-heartbeat-with-guards/instruction.md) and [messy multi-lane handoff](skills/dual-engine-delegation/evals/messy-multi-lane-handoff/instruction.md).
+Four pilot tasks exist: [stale heartbeat with guards](skills/local-fallback-watchdog/evals/stale-heartbeat-with-guards/instruction.md), [messy multi-lane handoff](skills/dual-engine-delegation/evals/messy-multi-lane-handoff/instruction.md), [interrupted three-engine review](skills/dual-engine-delegation/evals/interrupted-three-engine-review/instruction.md) and [failed final check](skills/dual-engine-delegation/evals/failed-final-check/instruction.md).
 
 **Sanity gate.** Before a task can grade anything, an untouched workspace must score 0.0 and the reference solution must score 1.0 on every metric, each in a fresh copy of `environment/`.
 
@@ -364,11 +368,13 @@ python3 scripts/validate_repo.py --check-evals
 **Cold A/B trial.** Each task runs twice with a command-line agent in fresh workspaces: control gets `instruction.md` and `environment/`; treatment also gets the skill folder as `.skill/`, without its evals. Both are graded by `tests/test.sh`. The scorecard shows control and treatment scores, the lift for each metric, and the rubric path.
 
 ```sh
-python3 scripts/run_skill_evals.py --mode ab --agent codex --timeout 180 --keep /tmp/skill-eval-ab
+python3 scripts/run_skill_evals.py --mode ab --agent codex --timeout 600 --keep /tmp/skill-eval-ab
 python3 scripts/run_skill_evals.py --mode ab --agent-cmd 'bash my_mock_agent.sh' --skill dual-engine-delegation
 ```
 
-An A/B trial calls the agent you name, so run it only where that use is allowed. The programmatic score checks the workspace, not the meaning of the work; use `tests/rubric.md` for review. One trial per arm is a pilot, not evidence that a skill helps in general. `validate_repo.py` checks the structure of every eval task on each run; `--check-evals` adds the sanity gate.
+The three coordination tasks require an `actions` object. Their [shared grader](skills/dual-engine-delegation/evals/coordination_grade.py) checks that object separately from the existing evidence checks. Missing records lose the point, including in older workspaces. Every score leaves manual review open. Read the entire answer against the rubric. A contradictory instruction fails the task even at 1.0.
+
+An agent can also load global settings and instructions outside its workspace. Record these conditions before comparing arms. An A/B trial calls the agent you name, so run it only where that use is allowed. The agent inherits your shell environment, so remove keys that it must not use. The verifier does not inherit them. Without `--timeout`, an agent is stopped after 180 seconds, which can cut off a long task. The programmatic score checks the workspace, not the meaning of the work; use `tests/rubric.md` for review. One trial per arm is a pilot, not evidence that a skill helps in general. `validate_repo.py` checks the structure of every eval task on each run; `--check-evals` adds the sanity gate.
 
 ## Repository guide
 

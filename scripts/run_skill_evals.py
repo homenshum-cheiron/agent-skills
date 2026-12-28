@@ -35,6 +35,8 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("instruction.md", "environment", "tests/test.sh", "tests/rubric.md", "solution/solve.sh")
 RUBRIC_SECTIONS = ("Must-do", "Must-avoid", "Best-practice")
+# A verifier reads files that an agent wrote, so it gets no key, login or token from the caller's shell.
+GRADING_ENV = ("PATH", "TMPDIR", "LANG", "LC_ALL", "LC_CTYPE")
 SKIP_IN_SKILL_COPY = {"evals", "__pycache__"}
 
 
@@ -143,13 +145,22 @@ def fresh_workspace(task, parent, label):
 
 
 def grade(task, workspace, timeout):
+    task, workspace = task.resolve(), workspace.resolve()
     metrics_path = workspace.parent / (workspace.name + ".metrics.json")
     if metrics_path.exists():
         metrics_path.unlink()
-    env = dict(os.environ, EVAL_WORKSPACE=str(workspace), EVAL_TASK_DIR=str(task), EVAL_METRICS_OUT=str(metrics_path))
+    env = {name: os.environ[name] for name in GRADING_ENV if name in os.environ}
+    # The verifier runs in an untrusted directory. Never find bash or python3
+    # there through an empty, relative or workspace-local search path.
+    directories = (Path(entry) for entry in env.get("PATH", os.defpath).split(os.pathsep))
+    env["PATH"] = os.pathsep.join(str(path) for path in directories
+                                 if path.is_absolute() and not path.resolve().is_relative_to(workspace)) or os.defpath
+    env.update(EVAL_WORKSPACE=str(workspace), EVAL_TASK_DIR=str(task), EVAL_METRICS_OUT=str(metrics_path))
     code, out, err, timed_out = run_process(["bash", str(task / "tests" / "test.sh")], workspace, env, timeout)
     score, metrics = parse_result(out, metrics_path)
+    # No automatic score certifies the prose or replaces the task rubric.
     return {"score": score, "metrics": metrics, "exit_code": code, "timed_out": timed_out,
+            "score_scope": "automatic_checks_only", "manual_review": "required", "prose_verified": False,
             "stderr_tail": err.strip().splitlines()[-5:]}
 
 
@@ -218,33 +229,58 @@ def agent_command(agent, agent_cmd, workspace, prompt_file):
     raise ValueError("unknown agent: %s" % agent)
 
 
-def run_arm(task, skill_dir, arm, agent, agent_cmd, timeout, keep_root):
-    workspace = fresh_workspace(task, None, arm)
-    if arm == "treatment":
-        copy_skill(skill_dir, workspace / ".skill")
-    prompt = build_prompt(task, arm)
-    prompt_dir = Path(tempfile.mkdtemp(prefix="skill-eval-prompt-"))
-    prompt_file = prompt_dir / "prompt.md"
-    prompt_file.write_text(prompt, encoding="utf-8")
-    command = agent_command(agent, agent_cmd, workspace, prompt_file)
-    started = time.time()
-    code, out, err, timed_out = run_process(command, workspace, dict(os.environ), timeout, stdin_text=prompt)
-    elapsed = round(time.time() - started, 1)
-    graded = grade(task, workspace, 120)
-    record = {"arm": arm, "agent_exit_code": code, "agent_timed_out": timed_out, "seconds": elapsed,
-              "score": graded["score"], "metrics": graded["metrics"],
-              "agent_output_tail": (out.strip().splitlines() + err.strip().splitlines())[-8:]}
-    if keep_root:
-        target = Path(keep_root) / task.parent.parent.name / task.name / arm
+def check_snapshot_links(workspace):
+    """Only portable links within this tree may survive a workspace copy."""
+    root = workspace.resolve()
+    if workspace.is_symlink():
+        raise ValueError("workspace root is a symbolic link")
+    for path in workspace.rglob("*"):
+        if not path.is_symlink():
+            continue
+        try:
+            if not Path(os.readlink(path)).is_absolute() and path.resolve(strict=True).is_relative_to(root):
+                continue
+        except (OSError, RuntimeError):
+            pass
+        raise ValueError("unsafe snapshot link: %s" % path.relative_to(workspace))
+
+
+def save_snapshot(workspace, target):
+    # Copy links themselves. Check the isolated copy before replacing any old result.
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        staged = Path(tmp) / "snapshot"
+        shutil.copytree(workspace, staged, symlinks=True)
+        check_snapshot_links(staged)
         if target.exists():
-            shutil.rmtree(str(target))
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(str(workspace), str(target))
-        (target.parent / (arm + ".agent-output.txt")).write_text(out + "\n--- stderr ---\n" + err, encoding="utf-8")
-        record["saved_to"] = str(target)
-    shutil.rmtree(str(workspace), ignore_errors=True)
-    shutil.rmtree(str(prompt_dir), ignore_errors=True)
-    return record
+            shutil.rmtree(target)
+        staged.rename(target)
+
+
+def run_arm(task, skill_dir, arm, agent, agent_cmd, timeout, keep_root):
+    with tempfile.TemporaryDirectory(prefix="skill-eval-run-") as tmp:
+        workspace = fresh_workspace(task, tmp, arm)
+        if arm == "treatment":
+            copy_skill(skill_dir, workspace / ".skill")
+        prompt = build_prompt(task, arm)
+        prompt_file = Path(tmp) / "prompt.md"
+        prompt_file.write_text(prompt, encoding="utf-8")
+        command = agent_command(agent, agent_cmd, workspace, prompt_file)
+        started = time.time()
+        code, out, err, timed_out = run_process(command, workspace, dict(os.environ), timeout, stdin_text=prompt)
+        elapsed = round(time.time() - started, 1)
+        if keep_root:
+            check_snapshot_links(workspace)
+        graded = grade(task, workspace, 120)
+        record = {"arm": arm, "agent_exit_code": code, "agent_timed_out": timed_out, "seconds": elapsed,
+                  **{k: graded[k] for k in ("score", "metrics", "score_scope", "manual_review", "prose_verified")},
+                  "agent_output_tail": (out.strip().splitlines() + err.strip().splitlines())[-8:]}
+        if keep_root:
+            target = Path(keep_root) / task.parent.parent.name / task.name / arm
+            save_snapshot(workspace, target)
+            (target.parent / (arm + ".agent-output.txt")).write_text(out + "\n--- stderr ---\n" + err, encoding="utf-8")
+            record["saved_to"] = str(target)
+        return record
 
 
 def ab_task(skill, task, agent, agent_cmd, timeout, keep_root):
@@ -269,6 +305,7 @@ def fmt(value):
 
 
 def print_sanity(results):
+    print("Automatic checks only. Manual review of prose against each rubric is required.\n")
     print("| Skill | Task | Structure | No-op score | Oracle score | Passed |")
     print("|---|---|---|---|---|---|")
     for item in results:
@@ -281,6 +318,7 @@ def print_sanity(results):
 
 
 def print_ab(results):
+    print("Automatic checks only. Manual review of prose against each rubric is required.\n")
     for item in results:
         print("### %s / %s" % (item["skill"], item["task"]))
         print()

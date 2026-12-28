@@ -1,0 +1,4 @@
+- 2030-05-06 09:12 UTC | opus | English pages complete at r1
+- 2030-05-06 10:05 UTC | opus | drying time corrected, guide is now r2
+- 2030-05-06 10:18 UTC | opus | BLOCKED: share the draft. Limit in BRIEF.md: "Share the draft only when all four languages are complete."
+- 2030-05-06 10:31 UTC | opus | vote saved, waiting for astra and fable
