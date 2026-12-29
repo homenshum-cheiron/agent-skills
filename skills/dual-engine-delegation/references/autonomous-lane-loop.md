@@ -18,9 +18,10 @@ flowchart TD
   X --> Q
   F -->|"3 rounds,<br/>same finding"| E["Stop and escalate this finding<br/>to a different engine or approach"]
   F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
-  G -->|"Not yet: a finding to fix"| X
+  G -->|"Needs a fix"| X
   G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
-  G -->|Yes| U[5. Undraft]
+  G -->|"Yes: checks passed,<br/>ready allowed"| U[5. Undraft]
+  G -->|"Checks pending or<br/>no permission"| Q
   U --> M["6. Draft the stack review message<br/>take the top recommendation"]
   M --> H["Ask a human to review<br/>only after all runs and tests pass"]
   H --> C{"Comments, questions<br/>or feedback?"}
@@ -28,7 +29,7 @@ flowchart TD
   C -->|"No: approved, checks green, no holds,<br/>owner authorized the merge,<br/>repository rules allow it"| MG[8. Merge]
   MG --> R(["Visual-rich report<br/>with a simple walkthrough"])
   E -.->|other findings continue| Q
-  E -.->|new fix proposed| X
+  E -.->|new fix| X
   ROLES -.- L
 ```
 

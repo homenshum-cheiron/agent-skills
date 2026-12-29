@@ -68,7 +68,7 @@ See [autonomous lane loop](references/autonomous-lane-loop.md) and [bounded rout
 
 ## 5. Verify, and close the loop
 
-Freeze the revision on **every** failed check or rejection. Finish both independent reviews even if execution stopped. Repair without asking the owner to choose.
+Freeze the revision on **every** failed check or rejection. Finish both independent reviews even if execution stopped. Repair without asking the owner.
 
 1. Two planners independently diagnose and recommend one fix each.
 2. The executor reads both diagnoses, follows the rule and fixes once.
@@ -78,7 +78,7 @@ Freeze the revision on **every** failed check or rejection. Finish both independ
 Retries never erase failures. Never weaken, skip or relabel checks. Return only with:
 
 - **a verified deliverable:** "This is what we're shipping", with the revision and evidence; or
-- **a true gate:** an owner-set cap, deadline or round limit, an external send, a merge or approval, an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
+- **a true gate:** an owner-set cap, deadline or round limit, an external send, a merge or approval (unless a standing approval covers it), an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
 
 ### Review
 
@@ -100,8 +100,8 @@ Explain each PR plainly. Use **Antecedent -> Action -> Advancement** and show wh
 ## Limits
 
 - The launcher checks deadlines, round limits and `STOP` between stages. It cannot enforce ownership or budgets.
-- Several engines were never compared with one.
+- Engines were not compared.
 
 Related: `worker-brief`, `one-writer-handoff`, `budget-aware-routing`, `proof-before-review`. Optional: [community monitoring](references/community-monitoring.md).
 
-Synthetic examples: [two engines](examples/worked.md), [three coordinated engines](examples/three-engine-lane.md).
+Examples: [two engines](examples/worked.md), [three coordinated engines](examples/three-engine-lane.md).

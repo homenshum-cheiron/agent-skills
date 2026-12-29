@@ -148,6 +148,13 @@ Limits:
 - Paid spend covers the application's own measurement runs only. Coding agents use subscription logins, never paid API keys.
 - Without a standing approval, a paid run is still a decision for the owner.
 
+Synthetic examples:
+
+| Case | What happens |
+|---|---|
+| The top fix passes its tests and a free rehearsal, reviewers picked it, estimate $2, per-run cap 1.5 times the estimate, daily cap not reached | Run it, stop at $3, log the cost. |
+| The free rehearsal has not passed | Do not start the paid run. Finish the rehearsal first. |
+
 ## Automatic replies in a work chat cluster
 
 When the owner has authorized automatic replies for a work chat cluster, and the authorization names the cluster, the channels, an end date, the excluded topics and the do-not-contact list, a routine can answer routine messages there. Run it hourly during waking hours.
@@ -165,3 +172,10 @@ What a reply does:
 What a reply never does: answer on commitments, scope, money, hiring, legal or customer topics. Flag those messages to the owner instead, with a suggested draft if useful.
 
 A recorded standing authorization from the owner like this is the owner's explicit approval for replies inside those limits, in place of a separate approval for each reply. Anything outside them, and every reply when there is no such authorization, stays a draft.
+
+Synthetic examples:
+
+| Case | What happens |
+|---|---|
+| A teammate asks whether the fix for a failing check landed, and the authorization covers that channel | Send the top recommended reply, polished, and report the send to the owner. |
+| A teammate asks to commit to a delivery date | Do not answer. Flag it to the owner with a suggested draft. |

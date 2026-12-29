@@ -95,7 +95,7 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 |---|---|
 | Reversible or draft work inside the brief | Carry out the top recommendation. Report it afterward. |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
-| Merge, publish, send, delete, spend above the cap, write to production | Wait for explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
+| Merge, publish, send, delete, spend above the cap, write to production | Wait for explicit approval of that exact action. A recorded standing authorization from the owner can cover one narrow class, such as the [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) or [paid test runs](bounded-routines.md#paid-test-runs) it names; anything outside its limits still waits. Silence, refusal or a missing reply gives no permission. |
 | An action the brief forbids | Do not do it. No number of engines can vote it in. |
 
 ## Part 2: engines and the coordinator, back and forth
@@ -450,7 +450,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 A true gate is one of these:
 
 - the owner's round limit, spend cap or deadline is reached;
-- the next step sends something outside, merges, publishes, deletes or cannot be undone;
+- the next step sends something outside, merges, publishes, deletes or cannot be undone, unless a recorded standing authorization from the owner covers that narrow class of action;
 - the next step needs an approval, a login or access that only the owner can give;
 - a case proves that the owner's own requirements cannot all be true, and a second engine confirms it.
 
