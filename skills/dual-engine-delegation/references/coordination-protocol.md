@@ -95,7 +95,7 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 |---|---|
 | Reversible or draft work inside the brief | Carry out the top recommendation. Report it afterward. |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
-| Merge, publish, delete, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. |
+| Merge, publish, delete, force-push, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
 | Send something outside or start a paid run | Wait for explicit approval of that exact action. The owner's recorded standing authorization can cover only [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) within its scope and [paid test runs](bounded-routines.md#paid-test-runs) within their caps. Silence, refusal or a missing reply gives no permission. |
 | An action the brief forbids | Do not do it. No number of engines can vote it in. |
 
@@ -451,7 +451,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 A true gate is one of these:
 
 - the owner's round limit, spend cap or deadline is reached;
-- the next step merges, publishes, deletes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
+- the next step merges, publishes, deletes, force-pushes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
 - the next step sends something outside or starts a paid run. The only exceptions are automatic chat replies and paid test runs that the owner's recorded standing authorization covers. Stay within all limits and caps.
 - the next step needs an approval, a login or access that only the owner can give;
 - a case proves that the owner's own requirements cannot all be true, and a second engine confirms it.
