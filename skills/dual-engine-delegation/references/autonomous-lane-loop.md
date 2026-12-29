@@ -8,7 +8,7 @@ Use this when one lane of work, such as a stack of pull requests (PRs) for one f
 flowchart TD
   subgraph ROLES["Roles"]
     direction LR
-    D["Delegator / advisor<br/>frontier planner models"] <-.-> W["Executors, reviewer and advisor<br/>the reviewer is never the builder"]
+    D["Delegator / advisor<br/>frontier planner models"] <-.-> W["Executors, reviewer and second advisor<br/>the reviewer is never the builder"]
   end
   L([Lane of work]) --> P["1. Gather context, research and plan"] --> S{"Which PRs in the stack<br/>run in sequence,<br/>and which in parallel?"}
   S --> I[2. Implement]
@@ -16,11 +16,10 @@ flowchart TD
   Q --> F{"Finding?"}
   F -->|Yes| X["Fix<br/>take the top recommendation"]
   X --> Q
-  F -->|"Same finding still open<br/>after 3 rounds"| E["Stop and escalate this finding<br/>to a different engine or approach"]
+  F -->|"3 rounds,<br/>same finding"| E["Stop and escalate this finding<br/>to a different engine or approach"]
   F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
   G -->|"Not yet: a finding to fix"| X
-  G -->|"Not yet: only an approval,
-the live test or proof is missing"| Q
+  G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
   G -->|Yes| U[5. Undraft]
   U --> M["6. Draft the stack review message<br/>take the top recommendation"]
   M --> H["Ask a human to review<br/>only after all runs and tests pass"]
@@ -29,6 +28,7 @@ the live test or proof is missing"| Q
   C -->|"No: approved, checks green, no holds,<br/>owner authorized the merge,<br/>repository rules allow it"| MG[8. Merge]
   MG --> R(["Visual-rich report<br/>with a simple walkthrough"])
   E -.->|other findings continue| Q
+  E -.->|new fix proposed| X
   ROLES -.- L
 ```
 
@@ -39,7 +39,8 @@ the live test or proof is missing"| Q
 1. **Gather context, research and plan.** Read the brief, the linked tickets, the live state of the branch and the open PRs. Research before building when the approach is not settled. In the plan, mark each PR in the stack as sequential (it builds on the PR before it) or parallel (it does not depend on another open PR). Give each parallel worker its own worktree and branch; see the parallel coding workers and merging rules in the `budget-aware-routing` skill, if you have it.
 2. **Implement.** Executors build in their own worktrees and hand off only with passing tests.
 3. **QA.** QA covers the repository checks, live testing on the development site, and review by models that did not build the change.
-4. **Fix, then QA again.** Each round takes the top recommendation from the reviewers. A fresh reviewer session, not the builder and not the session that recommended the fix, checks each new commit. Count rounds per finding. After three rounds on the same finding, stop repeating the same fix. This is a coordinator checkpoint, not an owner limit: mark the finding open in the [issues log](#issues-caught-and-fixed-log), and escalate it to a different engine or a different approach, with the evidence from each round. It goes to the owner only if an owner-set limit or another true gate is reached. The finding resumes in the normal loop once the new engine or approach proposes a fix, and that fix is checked by fresh reviewers. Other findings keep moving.
+4. **Fix, then QA again.** When a check fails, the closed loop asks for two independent diagnoses before the fix; see [the closed loop](coordination-protocol.md#part-4-the-closed-loop). Each round takes the top recommendation from the reviewers. A fresh reviewer session, not the builder and not the session that recommended the fix, checks each new commit. Count rounds per finding. After three rounds on the same finding, stop repeating the same fix. This is a coordinator checkpoint, not an owner limit: mark the finding open in the [issues log](#issues-caught-and-fixed-log), and escalate it to a different engine or a different approach, with the evidence from each round. It goes to the owner only if an owner-set limit or another true gate is reached. The finding resumes in the normal loop once the new engine or approach proposes a fix, and that fix is checked by fresh reviewers. Other findings keep moving.
+
 **QA passes** only when all three hold for the same, latest commit:
    - two different models approve that commit. Two is the minimum; if the project declares a stricter gate, such as three final reviewers, that gate wins;
    - live testing on the development site is done;

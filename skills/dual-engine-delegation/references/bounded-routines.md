@@ -150,7 +150,7 @@ Limits:
 
 ## Automatic replies in a work chat cluster
 
-When the owner has authorized automatic replies for a work chat cluster, and the authorization names the cluster, the channels and an end date, a routine can answer routine messages there. Run it hourly during waking hours.
+When the owner has authorized automatic replies for a work chat cluster, and the authorization names the cluster, the channels, an end date, the excluded topics and the do-not-contact list, a routine can answer routine messages there. Run it hourly during waking hours.
 
 1. Collect new messages in the cluster since the last run. Skip anyone on the do-not-contact list.
 2. Draft a reply and take the top recommended draft. Polish it.
@@ -164,4 +164,4 @@ What a reply does:
 
 What a reply never does: answer on commitments, scope, money, hiring, legal or customer topics. Flag those messages to the owner instead, with a suggested draft if useful.
 
-A recorded standing authorization from the owner that names the cluster, the excluded topics and the do-not-contact list is the owner's explicit approval for replies inside those limits, in place of a separate approval for each reply. Anything outside them, and every reply when there is no such authorization, stays a draft.
+A recorded standing authorization from the owner like this is the owner's explicit approval for replies inside those limits, in place of a separate approval for each reply. Anything outside them, and every reply when there is no such authorization, stays a draft.
