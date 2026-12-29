@@ -17,7 +17,8 @@ flowchart TD
   F -->|Yes| X["Step 4: Fix, then QA again<br/>take the top recommendation"]
   X --> Q
   F -->|"3 rounds,<br/>same finding"| E["Escalate this finding once<br/>to a different engine"]
-  E -->|"Still the same finding<br/>after that engine's attempt"| HU["Escalate this finding<br/>to the human"]
+  E -->|"Still the same finding<br/>after that engine's attempt"| HU["Escalate this finding<br/>to the human (the owner)"]
+  F -->|"Same finding still open after<br/>the different engine's attempt"| HU
   F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
   G -->|"Needs a fix"| X
   G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
@@ -33,6 +34,7 @@ flowchart TD
   E -.->|other findings continue| Q
   E -.->|new engine proposes a fix| X
   HU -.->|other findings continue| Q
+  HU -.->|human decides| X
   ROLES -.- L
 ```
 
@@ -43,7 +45,7 @@ flowchart TD
 1. **Gather context, research and plan.** Read the brief, the linked tickets, the live state of the branch and the open PRs. Research before building when the approach is not settled. In the plan, mark each PR in the stack as sequential (it builds on the PR before it) or parallel (it does not depend on another open PR). Give each parallel worker its own worktree and branch; see the parallel coding workers and merging rules in the `budget-aware-routing` skill, if you have it.
 2. **Implement.** Executors build in their own worktrees and hand off only with passing tests.
 3. **QA.** QA covers the repository checks, live testing on the development site, and review by models that did not build the change.
-4. **Fix, then QA again.** When a check fails, the closed loop asks for two independent diagnoses before the fix; see [the closed loop](coordination-protocol.md#part-4-the-closed-loop). Each round takes the top recommendation from the reviewers. A fresh reviewer session, not the builder and not the session that recommended the fix, checks each new commit. Count rounds per finding. After three rounds on the same finding, stop repeating the same fix. This is a coordinator checkpoint, not an owner limit, and it leads to the escalation order below: mark the finding open in the [issues log](#issues-caught-and-fixed-log), and escalate it once to a different engine, with the evidence from each round. The finding resumes in the normal loop once that engine proposes a fix, and that fix is checked by fresh reviewers. If the same finding is still open after the different engine's attempt, escalate it to the human, with the evidence from every round, and wait for the human's decision on that finding. Do not hand the same finding to a second different engine before the human decides. Routines and lanes use this same order: three rounds, then a different engine once, then the human. Other findings keep moving.
+4. **Fix, then QA again.** When a check fails, the closed loop asks for two independent diagnoses before the fix; see [the closed loop](coordination-protocol.md#part-4-the-closed-loop). Each round takes the top recommendation from the reviewers. A fresh reviewer session, not the builder and not the session that recommended the fix, checks each new commit. Count rounds per finding. After three rounds on the same finding, stop repeating the same fix. This is a coordinator checkpoint, not an owner limit, and it leads to the escalation order below: mark the finding open in the [issues log](#issues-caught-and-fixed-log), and escalate it once to a different engine, with the evidence from each round. The finding resumes in the normal loop once that engine proposes a fix, and that fix is checked by fresh reviewers. If the same finding is still open after the different engine's attempt, whether that engine proposed no fix or its fix did not hold, escalate it to the human (the owner), with the evidence from every round, and wait for the human's decision on that finding. This step is a [true gate](coordination-protocol.md#42-what-returns-to-the-owner). After the human decides, the finding resumes in the fix step with that decision. Do not hand the same finding to a second different engine before the human decides. Routines and lanes use this same order: three rounds, then a different engine once, then the human. Other findings keep moving.
 
 **QA passes** only when all three hold for the same, latest commit:
    - two different models approve that commit. Two is the minimum; if the project declares a stricter gate, such as three final reviewers, that gate wins;

@@ -31,7 +31,7 @@ For a short progress update across several lanes, use this succinct status shape
 - End with a compact **Dates** section.
 - Keep it friendly and readable at a fifth-grade level, with no filler.
 
-For a saved report, page or long write-up, pick one document shape and validate existing reports against it; see [report shape and validation](references/report-shape.md).
+For a saved report, page, long write-up, deck, artifact or video, see [report shape and validation](references/report-shape.md), which also holds the short-form reporting rules.
 
 For a reader who scans many reports on a small screen, a short confirmation followed by an outline of seven-word bullets can replace the usual reply; see [acknowledge, then a nested report](references/ack-then-nested-report.md) and its checker. It is one optional shape, and a reply shape that the destination project names still governs.
 

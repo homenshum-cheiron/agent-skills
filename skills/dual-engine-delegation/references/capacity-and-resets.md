@@ -22,7 +22,7 @@ Use only owner-approved logins with verified included subscription usage and per
 2. Reserve verification, handoff, both independent reviews and room for required diagnoses. Use measured costs for comparable stages in each cap's own units. Unknown cost is not zero. Avoid a batch until a bounded stage fits a known upper bound.
 3. Estimate stages per cap as `max(0, floor((remaining - committed - reserve) / cost per stage))`. The smallest count limits the route. For tied limits, use the later reset. Recalculate every affected cap after each assignment and refresh the readings at checkpoints. A short reset cannot release an exhausted weekly cap. If the reset time is unknown, count only verified remaining units.
 
-**Cached usage after an account switch.** A tool may keep a cached reading of an account's remaining usage. When the active account of a coding engine, such as Codex, switches to another account, invalidate that cached reading before you use it, and read the usage again for the newly active account. A cached number from the previous account says nothing about the new one.
+**Cached usage after an account switch.** A tool may keep a cached reading of an account's remaining usage. When the active account of a coding engine, such as Codex, switches to another owner-approved account, invalidate that cached reading before you use it, and read the usage again for the newly active account. A cached number from the previous account says nothing about the new one.
 
 ## 3. Choose the next stage
 

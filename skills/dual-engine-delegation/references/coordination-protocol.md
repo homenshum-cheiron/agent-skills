@@ -49,7 +49,7 @@ Look at the running terminal sessions, the Git worktrees and the open branches. 
 | Terminal session | One `tmux` session for each lane, named after it | You can find it, read it and stop it without touching another lane |
 | Git worktree | One for each engine that writes | Two writers in one checkout overwrite each other |
 | Readers | May share a lane | They change nothing |
-| Inputs from outside the worktree | If a worker's file-read guard blocks paths outside its worktree, copy the needed inputs into an inputs folder inside the worktree, and exclude that folder from Git, for example in the repository's local exclude file. Copy the results back out when the worker finishes. | The worker can read its brief and evidence without widening the guard, and the copied files never enter the diff |
+| Inputs from outside the worktree | If a worker's file-read guard blocks paths outside its worktree, copy the needed inputs into an inputs folder inside the worktree, and exclude that folder from Git, for example in the repository's local exclude file. Copy only the files that role may read, never another reviewer's verdict, and remove the folder afterwards. Copy the results back out when the worker finishes. | The worker can read its brief and evidence without widening the guard, and the copied files never enter the diff |
 
 `tmux` keeps a terminal running after you close the window. Any tool that does this is fine.
 
@@ -434,7 +434,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 
 - **Run every check, not only the one that failed.** A fix can break something else.
 - **One place records every check.** A failure counts no matter which engine ran the check, and also if the next run passes. Give the executor the same recorder that the launcher uses, not the bare command. Run each required command separately. Keep its name, output and exit code even when a later command passes. In round 1 every failure counts. After both diagnoses, only the executor can reproduce a known failure before editing. Match the previous round by starting revision, check name, command with arguments, exit code and stable test and assertion details when available. Preserve raw output separately. Compare changed output for new cases before editing. Timing differences alone permit the fix. Run every check again afterwards. The coordinator checks that both plans explain the case.
-- **Loop as many times as it takes.** A new failure in lap 5 gets two new diagnoses, exactly like the first one.
+- **Loop as many times as it takes.** A new failure in lap 5 gets two new diagnoses, exactly like the first one. The one exception is the round rule: if the same finding is still open after three fix rounds, escalate it once to a different engine, and if it is still open after that engine's attempt, it is a [true gate](#42-what-returns-to-the-owner) for the human.
 - **Review every revision,** also one that already failed a check. The two verdicts can name a second fault that the check did not see.
 - **Change something in each repair lap.** A new failure during reproduction freezes the input before the edit. Review it and diagnose it first. If the same case fails again, each new diagnosis says why the last fix did not hold. Bring new evidence, another approach or another engine. The same attempt again is not a lap. A new regression test changes the revision. If it fails, freeze that revision for both reviews and two diagnoses before editing again. The [launcher](lane-templates.md) permits a fresh review of an unchanged edit only if both diagnoses disprove every review finding, confirm any environment repair and no real check failed on those bytes.
 - **Keep the check independent.** The session that made the fix never accepts it, and neither does a session that recommended it.
@@ -455,11 +455,12 @@ A true gate is one of these:
 - the next step merges, publishes, deletes, force-pushes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
 - the next step sends something outside or starts a paid run. The only exceptions are automatic chat replies and paid test runs that the owner's recorded standing authorization covers. Stay within all limits and caps.
 - the next step needs an approval, a login or access that only the owner can give;
-- a case proves that the owner's own requirements cannot all be true, and a second engine confirms it.
+- a case proves that the owner's own requirements cannot all be true, and a second engine confirms it;
+- the same finding is still open after three fix rounds and one attempt by a different engine. This is the end of the round rule in the [autonomous lane loop](autonomous-lane-loop.md). Ask the human (the owner) for a decision on that finding only, and keep other findings moving.
 
 Before you stop at a gate, finish every step that is not behind it. If a check still fails there, start with "Not ready". Name the cap or the missing access, and ask for that one thing. Do not add a menu of ways to live with the failure.
 
-"This is hard", "the engines disagree" and "my own round limit is reached" are not gates.
+"This is hard", "the engines disagree" and "my own round limit is reached" are not gates. The round rule is different: after three fix rounds on the same finding and one attempt by a different engine, a finding that is still open is a gate.
 
 ### 4.3 Round limits and expiry
 
@@ -467,7 +468,7 @@ Ask who set the limit.
 
 | Limit | Set by | When it is reached |
 |---|---|---|
-| Number of rounds | Coordinator | A checkpoint. Save the state, change the approach, write the reason and the next checkpoint, and continue. Nobody has to approve this. |
+| Number of rounds | Coordinator | A checkpoint. Save the state, change the approach, write the reason and the next checkpoint, and continue. Nobody has to approve this. The round rule still applies: a finding still open after three fix rounds goes once to a different engine, then to the human if still open. |
 | Expiry of a lane or a timer | Coordinator | A checkpoint. The timer ends. The coordinator reads the state and starts the next period with a written reason. A timer never renews itself. |
 | Deadline, spend cap or number of rounds | Owner | A true gate. Start nothing new, save the state, and ask. A stage that already runs may end. To stop it at once, end its terminal session. |
 
@@ -485,9 +486,9 @@ A brief's author line counts as a written source for limits the author introduce
 | A stage ended in a few seconds with no result | Wrong command-line tool, wrong model name or no login | Fix the cause, then start a new stage name |
 | Exit code 0, and an empty or unchanged result | The tool ended without a new answer | It failed, and the run record says so. Do not read the old text as the answer. |
 | The executor stops after a new failed check | The failed revision still needs both reviews | Keep the recorded diff. Restore those exact bytes if needed. Resume with `START=review`. Finish both reviews and obtain both diagnoses before another edit. Ignore any stale executor report. |
-| A check fails or a reviewer says "revise" | The work is not finished | Start any missing reviews. Finish both before diagnosis, as in part 4. Do not ask the owner what to do. |
-| The same case fails again after a fix | The diagnosis was wrong | The cluster runs again. Each new diagnosis says why the last fix did not hold. |
-| The coordinator's round limit or expiry is reached | A checkpoint | Change the approach, write the reason, and continue |
+| A check fails or a reviewer says "revise" | The work is not finished | Start any missing reviews. Finish both before diagnosis, as in part 4. Do not ask the owner what to do, unless the round rule has reached the human. |
+| The same case fails again after a fix | The diagnosis was wrong | The cluster runs again. Each new diagnosis says why the last fix did not hold. After three fix rounds on the same finding, escalate once to a different engine; if it is still open after that, ask the human. |
+| The coordinator's round limit or expiry is reached | A checkpoint | Change the approach, write the reason, and continue. The round rule still applies to a finding that stays open. |
 | The owner's round limit, spend cap or deadline is reached | A true gate | Save the state and ask for that one thing. After approval, use the [restart command](lane-templates.md) recorded in `STATUS.md`. |
 | Two planners disagree | A missing fact, or a real trade-off | Run the cheapest check that settles it, then use the rule |
 | An engine holds because of the brief | The brief is stricter than the owner | Reassess, as in part 2.4 |

@@ -94,6 +94,8 @@ Clean up with [resource hygiene](resource-hygiene.md). Write one summary: what i
 - your own round count or expiry is reached;
 - a second writer appears on a branch: pause your writes there, and continue in your own worktree.
 
+The exception is the round rule: a finding still open after three fix rounds goes once to a different engine, and then to the human if it is still open.
+
 An optional candidate, or one approach to the outcome, may be dropped when the required outcome passes without it or another approach to it is still being worked on. Keep required outcomes. On failure, finish both reviews before two separate diagnoses. One writer makes one fix. Repeat all checks and both reviews on the new revision. See [the closed loop](coordination-protocol.md#part-4-the-closed-loop).
 
 If a scheduler starts the routine, put an expiry in the schedule as well as in `CHECKLIST.md`. A timer that forgets to end keeps spending after its purpose is gone, so a timer never renews itself. If the outcome does not pass yet, the coordinator reads the state, writes the reason and starts the next period. Only the owner extends the owner's own deadline or cap. An expiry that the coordinator chose never needs a person to extend it.
@@ -129,7 +131,7 @@ On every run:
 2. Restart a stalled lane from that live state. Continue from the last finished step and do not redo finished work. If a sub-run is still going, keep watching it instead of starting a duplicate.
 3. Send failed checks and review findings back into the lane's fix loop. Apply the same round rule as the lane loop: a finding still open after three fix rounds goes once to a different engine, and then to the human if it is still open.
 4. Sync new or changed rules into the skills repository, in the skill that already covers that workflow, through the repository's normal branch, checks and review.
-5. Wake the owner only at milestones. A true gate that only the owner can clear, such as an approval or access, counts as a milestone. Stay quiet when nothing material changed.
+5. Wake the owner only at milestones. A true gate that only the owner can clear, such as an approval or access, counts as a milestone. So does a finding that reached the human under the round rule. Stay quiet when nothing material changed.
 
 End at the time limit. Save the state so a later supervisor can pick up without repeating work.
 
@@ -146,6 +148,7 @@ Limits:
 - Cap each run at about 1.5 times its cost estimate, and keep a daily dollar cap set by the owner. Stop the run at whichever cap it reaches first.
 - Both caps must be on record before an automatic paid run. No per-run cap or no daily cap on record means no automatic paid run; ask the owner instead.
 - Log the cost of every run, with the estimate beside it.
+- Do not start a paid run while the [pre-start check is red](resource-hygiene.md); it waits until the check passes.
 - Paid spend covers the application's own measurement runs only. Coding agents use subscription logins, never paid API keys.
 - Without a standing approval, a paid run is still a decision for the owner.
 

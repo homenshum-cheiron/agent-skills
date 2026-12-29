@@ -10,7 +10,7 @@ Share files across engines, accounts or hosts. This skill chooses no model and g
 
 1. Outcome and proof command or file.
 2. Allowed folders, branches and test environments.
-3. Human decisions on merges, sends, deletions, production writes and paid runs (except tests covered by recorded standing approval).
+3. Human decisions on merges, sends, deletions, production writes and paid runs (except capped tests and chat replies covered by recorded standing approval).
 4. Owner limits (spend, workers, rounds, deadlines with zones) or "none given".
 5. Movable checkpoints, like replanning after two failures.
 
@@ -72,27 +72,27 @@ Freeze the revision on **every** failed check or rejection. Finish both independ
 
 1. Two planners independently diagnose and recommend one fix each.
 2. The executor reads both diagnoses, follows the rule and fixes once.
-3. The executor and coordinator rerun **every** check. Two fresh, independent reviewers must examine every attempt and accept that same revision.
-4. Repeat until every check passes. At your own round count or expiry, change approach and continue.
+3. The executor and coordinator rerun **every** check. Two fresh, independent reviewers must accept that same revision.
+4. Repeat until every check passes. At your own round count or expiry, change approach and continue, unless the round rule reached the human.
 
 Retries never erase failures. Never weaken, skip or relabel checks. Return only with:
 
 - **a verified deliverable:** what ships, with revision and evidence, or
-- **a true gate:** an owner-set cap, deadline or round limit, an external send or paid run (standing approval covers only automatic chat replies and capped tests), a merge or approval, an irreversible step, owner-only access, or conflicting owner requirements proven by a case and confirmed by a second engine. Request that action. If any check still fails, say "not ready".
+- **a true gate:** an owner-set cap, deadline or round limit, an external send or paid run (standing approval covers only automatic chat replies and capped tests), a merge or approval, an irreversible step, owner-only access, a finding open after three fix rounds and one different engine, or conflicting owner requirements proven by a case and confirmed by a second engine. Request that action. If any check still fails, say "not ready".
 
 ### Review
 
 Follow repository gates. [Review](references/adversarial-review.md) each revision. Push only fast-forward to your own drafts. Never push to approved pull requests (PRs) or fill human-only reviewer fields.
 
-Authorized routines and workflows [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass. Record live evidence for the latest PR or stack heads in PR bodies and artifacts. Missing, stale or failing prerequisites keep drafts in the repair loop. Approval and merge gates remain.
+Authorized routines [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass. Record live evidence for the latest PR or stack heads in PR bodies and artifacts. Missing, stale or failing prerequisites keep drafts in the repair loop.
 
-Include helpful visuals. Show [user feedback, preferences and design decisions](references/decision-lineage.md) as nodes in workflow maps. Sanitize public evidence before attachment. Default to automatic merge through the repository queue or stack tool only for approved, unheld PRs with green required checks, explicit owner authorization and repository permission.
+Include helpful visuals. Map [feedback and design decisions](references/decision-lineage.md) as nodes. Sanitize public evidence before attachment. Merge automatically through the repository queue or stack tool only for approved, unheld PRs with green required checks, owner authorization and repository permission.
 
 Explain each PR plainly. Use **Antecedent -> Action -> Advancement** and show what it prevents or detects earlier.
 
 ## 6. Manage capacity and finish
 
-- [Monitor provider policies](references/capacity-and-resets.md). Balance loads by reset cadence. Stretch tokens when resets are distant.
+- [Monitor provider policies](references/capacity-and-resets.md). Balance loads by reset cadence.
 - Pause the lowest-ranked lane under disk or memory pressure.
 - Preserve dropped work. Follow [resource hygiene](references/resource-hygiene.md) before removing worktrees.
 - Stop and save at owner limits. Only owners extend them.
@@ -100,8 +100,8 @@ Explain each PR plainly. Use **Antecedent -> Action -> Advancement** and show wh
 ## Limits
 
 - The launcher checks deadlines, round limits and `STOP` between stages. It cannot enforce ownership or budgets.
-- Engines were not compared.
+- Not tested: several engines against one.
 
 Related: `worker-brief`, `one-writer-handoff`, `budget-aware-routing`, `proof-before-review`. Optional: [community monitoring](references/community-monitoring.md).
 
-Examples: [two engines](examples/worked.md), [three coordinated engines](examples/three-engine-lane.md).
+Synthetic examples: [two engines](examples/worked.md), [three coordinated engines](examples/three-engine-lane.md).

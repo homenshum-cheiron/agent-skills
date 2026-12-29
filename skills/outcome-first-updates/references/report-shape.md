@@ -1,6 +1,6 @@
 # Report shape and validation
 
-Use this for a saved report, page or long write-up, not for a chat reply or a short status.
+The shapes and validation checks below are for a saved report, page or long write-up, not for a chat reply or a short status. The short-form reporting section at the end has its own scope.
 
 ## Source and attribution
 
@@ -35,9 +35,9 @@ Report a table of check, result and reason, then the top three fixes in priority
 
 ## Short-form reporting
 
-Use this for any report, status update, brief, deck, artifact or video that reports on work.
+Use this for reports, decks, artifacts and videos that report on work. A chat reply or a short status keeps its own shape: the thread's own format, the succinct status shape, or the work-reply format.
 
-- **Open with a layered hook.** Build the opening line in layers: the topic, then a confident claim, then the payoff for the reader, then a number (for example "three things"), then credibility (for example "after checking 1,227 entries"). The claim and every number must be true and checked. Drop a layer rather than invent one.
+- **Open with a layered hook.** Build the opening line in layers: the topic, then a confident claim, then the payoff for the reader, then a number (for example "three things"), then credibility (synthetic example: "after checking 1,200 entries"). The claim and every number must be true and checked. Drop a layer rather than invent one.
 - **Lead with the result.** Put the outcome in the first line or the first screen, before the background.
 - **Tell a short story.** Say what the problem was, what was done, and what the result is, in plain words and with some feeling.
 - **Pace it like a loading bar.** Start fast with the result, slow down in the middle for the detail and the evidence, and finish fast with a quick recap.
