@@ -1,0 +1,100 @@
+# Autonomous lane loop
+
+Use this when one lane of work, such as a stack of pull requests (PRs) for one feature, should drive itself from the first look at the problem to the merge. It joins rules that already live in this skill into one loop. Where a step points to another section, that section has the full rule.
+
+## The loop
+
+```mermaid
+flowchart TD
+  subgraph ROLES["Roles"]
+    direction LR
+    D["Delegator / advisor<br/>frontier planner models"] <-.-> W["Executors, reviewer and advisor<br/>the reviewer is never the builder"]
+  end
+  L([Lane of work]) --> P["1. Gather context, research and plan"] --> S{"Which PRs in the stack<br/>run in sequence,<br/>and which in parallel?"}
+  S --> I[2. Implement]
+  I --> Q[3. QA]
+  Q --> F{"Finding?"}
+  F -->|Yes| X["4. Fix<br/>take the top recommendation"]
+  X --> Q
+  F -->|"Same finding still open<br/>after 3 rounds"| E[Stop and escalate]
+  F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body"}
+  G -->|Not yet| X
+  G -->|Yes| U[5. Undraft]
+  U --> M["6. Draft the stack review message<br/>take the top recommendation"]
+  M --> H["Ask a human to review<br/>only after all runs and tests pass"]
+  H --> C{"Comments, questions<br/>or feedback?"}
+  C -->|Yes| X
+  C -->|"No: approved<br/>and checks green"| MG[7. Merge]
+  MG --> R(["Visual-rich report<br/>with a simple walkthrough"])
+  E --> R
+  ROLES -.- L
+```
+
+**In words:** A lane starts by gathering context, doing research and planning, including which PRs in its stack must run one after another and which can run side by side. Executors implement the plan. Quality assurance (QA) checks the result. Each finding goes back to a fix that follows the top recommendation, and QA runs again. If the same finding is still open after three rounds, the lane stops looping and escalates it. QA passes only when two different models approve the latest commit, live testing on the development site is done, and proof stamped with the head commit is in the PR body. Then the draft is marked ready for review, and the lane drafts the stack review message from the top recommendation. A human is asked to review only after every run and test has passed. Comments, questions and feedback from review go back to the fix step. The PR merges after approval and green checks. The lane ends with a report full of visuals and a simple walkthrough. Throughout, a delegator and advisor pair of frontier planner models works back and forth with the executors, the reviewer and the advisor, and the reviewer is never the one who built the change.
+
+## Step by step
+
+1. **Gather context, research and plan.** Read the brief, the linked tickets, the live state of the branch and the open PRs. Research before building when the approach is not settled. In the plan, mark each PR in the stack as sequential (it builds on the PR before it) or parallel (it does not depend on another open PR). Give each parallel worker its own worktree and branch; see the parallel coding workers and merging rules in the `budget-aware-routing` skill, if you have it.
+2. **Implement.** Executors build in their own worktrees and hand off only with passing tests.
+3. **QA, fix, QA again.** QA covers the repository checks, live testing on the development site, and review by models that did not build the change. Each round takes the top recommendation from the reviewers. Count rounds per finding. After three rounds on the same finding, stop looping on it, mark it open in the [issues log](#issues-caught-and-fixed-log), and escalate it with the evidence from each round. Other findings keep moving.
+4. **QA passes** only when all three hold for the same, latest commit:
+   - two different models approve that commit;
+   - live testing on the development site is done;
+   - proof stamped with the head commit is in the PR body.
+
+   A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review).
+5. **Undraft.** Mark the draft ready for review under the [ready for review rule](coordination-protocol.md#ready-for-review).
+6. **Draft the stack review message.** Write the message that asks for review of the stack, and take the top recommendation for its content. Ask a human only after all runs and tests pass.
+7. **Review feedback.** Comments, questions and feedback go back to step 4, the fix.
+8. **Merge** after approval and green checks, under the [automatic merge rule](coordination-protocol.md#automatic-merge).
+
+## Roles
+
+| Role | Who | Job |
+|---|---|---|
+| Delegator / advisor | Frontier planner models | Plans the lane, splits the stack into sequential and parallel work, picks the top recommendation, and advises on fixes |
+| Executor | Coding workers | Builds, fixes and reruns checks in its own worktree |
+| Reviewer | A model that did not build the change | Checks the latest commit and recommends fixes. The reviewer is never the builder. |
+| Advisor | A second planning view | Challenges the plan and the fixes, and reviews clips and reports |
+
+The delegator and advisor work back and forth with the executors, the reviewer and the advisor. A blank or errored review is no vote.
+
+## Output
+
+End the lane with a visual-rich report and a simple walkthrough: screenshots or clips of the user path, a diagram of the flow, and short plain-English captions. Label every visual as a real signed-in run, a staged preview, a local preview or a proposed screen. Include the "Issues caught and fixed before review" list from the log below.
+
+## Issues caught and fixed log
+
+Keep one append-only log per lane, for example `WHATS-BEEN-DONE.md` in the lane folder. Every issue that any reviewer model or QA check caught gets one entry, even if the fix took minutes. Also log each bottleneck and what unblocked it.
+
+Each entry records:
+
+| Field | What to write |
+|---|---|
+| Time | Date, time and time zone |
+| Commit reviewed | The commit the reviewer or check looked at |
+| Caught by | The reviewer model, check or live test that found it |
+| Issue | What was wrong, in plain English |
+| Fix | What changed, or "none yet" |
+| Fix commit | The commit that fixed it, or "open" |
+| Verified | How the fix was checked, or "still open" |
+
+Never edit or delete an old entry. Add a new entry when an open issue is fixed or comes back.
+
+Reuse the log as the **"Issues caught and fixed before review"** list in PR bodies and status reports. It shows how the work reached its final version and which problems were faced and prevented.
+
+Synthetic example:
+
+| Time | Commit reviewed | Caught by | Issue | Fix | Fix commit | Verified |
+|---|---|---|---|---|---|---|
+| 2026-01-05 14:10 PT | `a1b2c3d` | Reviewer B | Closing the editor turned off the unsaved-changes warning. | Keep the warning on until the page is saved or left. | `d4e5f6a` | Reviewer A and Reviewer B approved `d4e5f6a`; browser check passed. |
+| 2026-01-05 15:02 PT | `d4e5f6a` | Live test | The test site sign-in had expired, so live testing waited. | Waited for a fresh sign-in; ran the live test right after. | n/a (bottleneck) | Live test passed on `d4e5f6a`. |
+
+## Related rules from the same setup
+
+These rules sit in the `budget-aware-routing` skill, in its tiered routing reference, if you have it:
+
+- **Parallel coding workers and merging:** one worktree and branch per worker task, passing tests before handoff, failed checks bounced back with the exact error output, serial merges onto an integration branch with full combined tests, and `main` updated only after all checks pass and approval.
+- **Taste and design decisions:** keep a running list of taste and design decisions that were not in the prompt, and report them at the end with the other options considered for each.
+- **Plain status updates:** pull request one-liners and status updates in friendly plain English a fifth grader can follow, with the matching ticket ID on every item.
+- **Finishing drafts:** one loop per pull request from fix to live check, proof stamped to the latest commit, unanimous multi-model sign-off, then automatic undraft. Ask people only after all runs and tests pass.

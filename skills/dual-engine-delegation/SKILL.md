@@ -64,7 +64,7 @@ Keep reports immutable. Coordinators log reviews and ticket updates in `HANDOFF.
 4. Alternate baseline and candidate. Verify identical output.
 5. Review that revision, record results and clean up.
 
-[Bounded routines](references/bounded-routines.md) may find no optional improvement.
+See [autonomous lane loop](references/autonomous-lane-loop.md) and [bounded routines](references/bounded-routines.md).
 
 ## 5. Verify, and close the loop
 

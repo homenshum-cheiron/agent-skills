@@ -97,3 +97,71 @@ Clean up with [resource hygiene](resource-hygiene.md). Write one summary: what i
 An optional candidate, or one approach to the outcome, may be dropped when the required outcome passes without it or another approach to it is still being worked on. Keep required outcomes. On failure, finish both reviews before two separate diagnoses. One writer makes one fix. Repeat all checks and both reviews on the new revision. See [the closed loop](coordination-protocol.md#part-4-the-closed-loop).
 
 If a scheduler starts the routine, put an expiry in the schedule as well as in `CHECKLIST.md`. A timer that forgets to end keeps spending after its purpose is gone, so a timer never renews itself. If the outcome does not pass yet, the coordinator reads the state, writes the reason and starts the next period. Only the owner extends the owner's own deadline or cap. An expiry that the coordinator chose never needs a person to extend it.
+
+## Drive one feature area to its definition of done
+
+Run one routine per feature area, about every 45 minutes, with an end date. Each lane inside it follows the [autonomous lane loop](autonomous-lane-loop.md).
+
+On every run:
+
+1. **Read the definition of done in full.** Do not work from memory or from a summary of it. If it changed since the last run, update the scoreboard to match.
+2. **Update the living scoreboard.** Keep one row per item in the definition of done, with these columns kept apart:
+
+   | Item | Collected | Reviewed | Merged | Delivered | Tested | Next action |
+   |---|---|---|---|---|---|---|
+   | Synthetic: export keeps time zones | yes | yes | no | no | not verified | Get review of PR 18 |
+
+   Write "yes", "no" or "not verified" in each column. **Unverified is not the same as failed.** An item nobody checked yet is "not verified", and the next action is to check it. Only a check that ran and did not pass is a failure.
+3. **Write worker briefs as the lead.** Each brief names five things: the user outcome, the test case, the expected result, the failure case, and the proof to bring back. See the worker-brief skill, if you have it, for the brief shape.
+4. **Have a different model check the builder's work.** The builder never signs off its own change.
+5. **Limit workers per machine.** Set the limit from the machine's load and memory, and queue the rest. See [resource hygiene](resource-hygiene.md).
+6. **Keep the tickets current.** The drive owns its tickets and updates them at each milestone, as in [ticket updates](coordination-protocol.md#ticket-updates).
+
+Stop at the end date, or earlier when every row is done or only true gates remain. Report the scoreboard at milestones.
+
+## Supervise all lanes for a bounded time
+
+A supervisor is a short-lived routine over every lane, for example 6 hours, running every 30 minutes. It does not build. It keeps the lanes moving.
+
+On every run:
+
+1. Read the live state of each lane: running processes, run folders, branches, PR heads, checks and the scoreboard.
+2. Restart a stalled lane from that live state. Continue from the last finished step and do not redo finished work. If a sub-run is still going, keep watching it instead of starting a duplicate.
+3. Send failed checks and review findings back into the lane's fix loop.
+4. Sync new or changed rules into the skills repository, in the skill that already covers that workflow, through the repository's normal branch, checks and review.
+5. Wake the owner only at milestones, or for a true gate. Stay quiet when nothing material changed.
+
+End at the time limit. Save the state so a later supervisor can pick up without repeating work.
+
+## Paid test runs
+
+Some checks cost money, such as a measurement run of the application itself. When the owner has given a standing approval for paid test runs, start one without asking once the top recommended fix is ready. Ready means all three:
+
+- the tests pass;
+- the free rehearsal of the run passed;
+- the reviewers picked this fix as their top recommendation.
+
+Limits:
+
+- Cap each run at about 1.5 times its cost estimate, and keep a daily cap. Stop the run at the cap.
+- Log the cost of every run, with the estimate beside it.
+- Paid spend covers the application's own measurement runs only. Coding agents use subscription logins, never paid API keys.
+- Without a standing approval, a paid run is still a decision for the owner.
+
+## Automatic replies in a work chat cluster
+
+When the owner has authorized automatic replies for a work chat cluster, a routine can answer routine messages there. Run it hourly during waking hours.
+
+1. Collect new messages in the cluster since the last run. Skip anyone on the do-not-contact list.
+2. Draft a reply and take the top recommended draft. Polish it.
+3. Send it through whichever writer engine has more usage remaining, on its subscription login.
+4. Report every send to the owner, with the recipient, the message and the time.
+
+What a reply does:
+
+- It moves the collaboration toward finishing the work, in concise plain terms.
+- When relevant, it includes the issues faced and prevented, taken from the [issues log](autonomous-lane-loop.md#issues-caught-and-fixed-log).
+
+What a reply never does: answer on commitments, scope, money, hiring, legal or customer topics. Flag those messages to the owner instead, with a suggested draft if useful.
+
+Without the owner's authorization, replies stay drafts.
