@@ -104,7 +104,7 @@ Stop at the first of these:
 - the expiry 2026-01-09 18:00 UTC is reached;
 - every step that is left needs a person, such as a merge.
 
-After a failed check or rejection, continue without asking a person how to proceed. Freeze the revision and finish both reviews. Then obtain two independent diagnoses before one writer makes one fix. Repeat every check and both independent reviews on the new revision.
+After a failed check or rejection, continue without asking a person how to proceed, except when the same finding is still open after three fix rounds and one attempt by a different engine; then ask the human. Freeze the revision and finish both reviews. Then obtain two independent diagnoses before one writer makes one fix. Repeat every check and both independent reviews on the new revision.
 Change the approach when two rounds bring no accepted improvement or the same command fails twice in the same way.
 
 When it stops, the owner writes what finished, what did not, and the next action into the handoff note in handoff/CHECKLIST.md. The timer never renews itself. If a check still fails at the expiry, the lane coordinator writes the reason and starts the next period.
@@ -137,7 +137,7 @@ cat > handoff/handoff.json <<'EOF'
     {"id": "T4", "owner": "worker", "edits_source": false, "status": "blocked"}
   ],
   "may_change": ["src/export.py", "tests", "files under handoff/", "branches named lane-b/*"],
-  "needs_person": ["merge", "send a message", "delete a file", "paid run", "production write"],
+  "needs_person": ["merge", "send a message", "delete a file", "paid run", "production write", "a finding still open after three fix rounds and one different engine"],
   "new_approach_after_failures": 2,
   "limits": [
     {"name": "next checkpoint", "at": "2026-01-09T18:00:00+00:00", "set_by": "author", "may_move": "coordinator"},
