@@ -206,9 +206,9 @@ For engineering lanes, the coordinator applies this rule on every run, including
 
 If any prerequisite is missing, stale or failing, keep the PR in draft. Follow the [closed loop](#part-4-the-closed-loop). Restore missing evidence, repeat stale verification and repair failures before retrying. Respect owner stops and record any permission or access only the owner can supply.
 
-**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on.
+**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate.
 
-**Label every visual.** Say what each screenshot, clip or mock-up is: a **real signed-in run**, a **staged preview**, a **local preview**, or a **proposed screen**. Only a real signed-in run on the named head counts as live proof.
+**Label every visual.** Say what each screenshot, clip or mock-up is: a **real signed-in run**, a **staged preview**, a **local preview**, or a **proposed screen**. Only a real signed-in run on the named head counts as live proof. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body).
 
 #### Evidence in the PR body
 
@@ -492,7 +492,8 @@ A brief's author line counts as a written source for limits the author introduce
 | A reviewer accepted, and then a file changed | The verdict covers the old revision | Review the new revision |
 | A draft has passing local checks but the remote head or stack changed | The live evidence covers an older revision | Keep it in draft. Repeat the [readiness checks](#ready-for-review) for the latest heads. |
 | A worker was interrupted, for example the machine dropped or the session ended | It may have left partial work or a sub-run still going | Resume from live state: the process list, the run folders and `git log`. If a sub-run is still going, keep watching it instead of starting a duplicate. Continue from the last finished step; do not redo finished work. |
-| A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | Keep that word out of commands, for example by filtering on another field. Read large files in smaller pieces. |
+| A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | For read-only commands, keep that word out, for example by filtering on another field. Never use this to get a real merge past the hook. |
+| A command or tool fails while reading a very large file | The file is too large for one read | Read large files in smaller pieces. |
 | The live state moved after the plan | Somebody else pushed or changed it | Stop, read it again, and plan that step again |
 | One planner failed and cannot run again | Its engine or login is not available | Start a new session of another engine as the second planner. After a failed check, make no fix with one diagnosis. |
 | The planner failed and the executor started anyway | The chain does not check exit codes | Stop the executor and fix the chain |

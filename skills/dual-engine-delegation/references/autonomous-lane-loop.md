@@ -14,39 +14,42 @@ flowchart TD
   S --> I[2. Implement]
   I --> Q[3. QA]
   Q --> F{"Finding?"}
-  F -->|Yes| X["4. Fix<br/>take the top recommendation"]
+  F -->|Yes| X["Fix<br/>take the top recommendation"]
   X --> Q
-  F -->|"Same finding still open<br/>after 3 rounds"| E[Stop and escalate]
-  F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body"}
-  G -->|Not yet| X
+  F -->|"Same finding still open<br/>after 3 rounds"| E["Stop and escalate this finding<br/>to a different engine or approach"]
+  F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
+  G -->|"Not yet: a finding to fix"| X
+  G -->|"Not yet: only an approval,
+the live test or proof is missing"| Q
   G -->|Yes| U[5. Undraft]
   U --> M["6. Draft the stack review message<br/>take the top recommendation"]
   M --> H["Ask a human to review<br/>only after all runs and tests pass"]
   H --> C{"Comments, questions<br/>or feedback?"}
   C -->|Yes| X
-  C -->|"No: approved<br/>and checks green"| MG[7. Merge]
+  C -->|"No: approved, checks green, no holds,<br/>owner authorized the merge,<br/>repository rules allow it"| MG[8. Merge]
   MG --> R(["Visual-rich report<br/>with a simple walkthrough"])
-  E --> R
+  E -.->|other findings continue| Q
   ROLES -.- L
 ```
 
-**In words:** A lane starts by gathering context, doing research and planning, including which PRs in its stack must run one after another and which can run side by side. Executors implement the plan. Quality assurance (QA) checks the result. Each finding goes back to a fix that follows the top recommendation, and QA runs again. If the same finding is still open after three rounds, the lane stops looping and escalates it. QA passes only when two different models approve the latest commit, live testing on the development site is done, and proof stamped with the head commit is in the PR body. Then the draft is marked ready for review, and the lane drafts the stack review message from the top recommendation. A human is asked to review only after every run and test has passed. Comments, questions and feedback from review go back to the fix step. The PR merges after approval and green checks. The lane ends with a report full of visuals and a simple walkthrough. Throughout, a delegator and advisor pair of frontier planner models works back and forth with the executors, the reviewer and the advisor, and the reviewer is never the one who built the change.
+**In words:** A lane starts by gathering context, doing research and planning, including which PRs in its stack must run one after another and which can run side by side. Executors implement the plan. Quality assurance (QA) checks the result. Each finding goes back to a fix that follows the top recommendation, and QA runs again. If the same finding is still open after three rounds, the lane stops looping on it and escalates it to a different engine or approach. QA passes only when two different models approve the latest commit, live testing on the development site is done, and proof stamped with the head commit is in the PR body. Then the draft is marked ready for review, and the lane drafts the stack review message from the top recommendation. A human is asked to review only after every run and test has passed. Comments, questions and feedback from review go back to the fix step. The PR merges after approval and green checks, when the owner has authorized the merge, there are no holds, and the repository rules allow it. The lane ends with a report full of visuals and a simple walkthrough. Throughout, a delegator and advisor pair of frontier planner models works back and forth with the executors, the reviewer and a second advisor, and the reviewer is never the one who built the change.
 
 ## Step by step
 
 1. **Gather context, research and plan.** Read the brief, the linked tickets, the live state of the branch and the open PRs. Research before building when the approach is not settled. In the plan, mark each PR in the stack as sequential (it builds on the PR before it) or parallel (it does not depend on another open PR). Give each parallel worker its own worktree and branch; see the parallel coding workers and merging rules in the `budget-aware-routing` skill, if you have it.
 2. **Implement.** Executors build in their own worktrees and hand off only with passing tests.
-3. **QA, fix, QA again.** QA covers the repository checks, live testing on the development site, and review by models that did not build the change. Each round takes the top recommendation from the reviewers. Count rounds per finding. After three rounds on the same finding, stop looping on it, mark it open in the [issues log](#issues-caught-and-fixed-log), and escalate it with the evidence from each round. Other findings keep moving.
-4. **QA passes** only when all three hold for the same, latest commit:
-   - two different models approve that commit;
+3. **QA.** QA covers the repository checks, live testing on the development site, and review by models that did not build the change.
+4. **Fix, then QA again.** Each round takes the top recommendation from the reviewers. A fresh reviewer session, not the builder and not the session that recommended the fix, checks each new commit. Count rounds per finding. After three rounds on the same finding, stop repeating the same fix. This is a coordinator checkpoint, not an owner limit: mark the finding open in the [issues log](#issues-caught-and-fixed-log), and escalate it to a different engine or a different approach, with the evidence from each round. It goes to the owner only if an owner-set limit or another true gate is reached. The finding resumes in the normal loop once the new engine or approach proposes a fix, and that fix is checked by fresh reviewers. Other findings keep moving.
+**QA passes** only when all three hold for the same, latest commit:
+   - two different models approve that commit. Two is the minimum; if the project declares a stricter gate, such as three final reviewers, that gate wins;
    - live testing on the development site is done;
    - proof stamped with the head commit is in the PR body.
 
    A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review).
 5. **Undraft.** Mark the draft ready for review under the [ready for review rule](coordination-protocol.md#ready-for-review).
 6. **Draft the stack review message.** Write the message that asks for review of the stack, and take the top recommendation for its content. Ask a human only after all runs and tests pass.
-7. **Review feedback.** Comments, questions and feedback go back to step 4, the fix.
-8. **Merge** after approval and green checks, under the [automatic merge rule](coordination-protocol.md#automatic-merge).
+7. **Review feedback.** Comments, questions and feedback go back to the fix step.
+8. **Merge** after approval, green checks and the owner's authorization for the merge, under the [automatic merge rule](coordination-protocol.md#automatic-merge).
 
 ## Roles
 
@@ -55,9 +58,9 @@ flowchart TD
 | Delegator / advisor | Frontier planner models | Plans the lane, splits the stack into sequential and parallel work, picks the top recommendation, and advises on fixes |
 | Executor | Coding workers | Builds, fixes and reruns checks in its own worktree |
 | Reviewer | A model that did not build the change | Checks the latest commit and recommends fixes. The reviewer is never the builder. |
-| Advisor | A second planning view | Challenges the plan and the fixes, and reviews clips and reports |
+| Second advisor | A second planning view | Challenges the plan and the fixes, and reviews clips and reports |
 
-The delegator and advisor work back and forth with the executors, the reviewer and the advisor. A blank or errored review is no vote.
+The delegator and advisor work back and forth with the executors, the reviewer and a second advisor. A blank or errored review is no vote.
 
 ## Output
 

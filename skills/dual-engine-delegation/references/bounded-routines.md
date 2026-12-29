@@ -109,9 +109,9 @@ On every run:
 
    | Item | Collected | Reviewed | Merged | Delivered | Tested | Next action |
    |---|---|---|---|---|---|---|
-   | Synthetic: export keeps time zones | yes | yes | no | no | not verified | Get review of PR 18 |
+   | Synthetic: export keeps time zones | yes | yes | not yet | not yet | not verified | Get review of PR 18 |
 
-   Write "yes", "no" or "not verified" in each column. **Unverified is not the same as failed.** An item nobody checked yet is "not verified", and the next action is to check it. Only a check that ran and did not pass is a failure.
+   Write "yes", "not yet", "failed" or "not verified" in each column. **Unverified is not the same as failed.** An item nobody checked yet is "not verified", and the next action is to check it. Only a check that ran and did not pass is a failure.
 3. **Write worker briefs as the lead.** Each brief names five things: the user outcome, the test case, the expected result, the failure case, and the proof to bring back. See the worker-brief skill, if you have it, for the brief shape.
 4. **Have a different model check the builder's work.** The builder never signs off its own change.
 5. **Limit workers per machine.** Set the limit from the machine's load and memory, and queue the rest. See [resource hygiene](resource-hygiene.md).
@@ -129,7 +129,7 @@ On every run:
 2. Restart a stalled lane from that live state. Continue from the last finished step and do not redo finished work. If a sub-run is still going, keep watching it instead of starting a duplicate.
 3. Send failed checks and review findings back into the lane's fix loop.
 4. Sync new or changed rules into the skills repository, in the skill that already covers that workflow, through the repository's normal branch, checks and review.
-5. Wake the owner only at milestones, or for a true gate. Stay quiet when nothing material changed.
+5. Wake the owner only at milestones. A true gate that only the owner can clear, such as an approval or access, counts as a milestone. Stay quiet when nothing material changed.
 
 End at the time limit. Save the state so a later supervisor can pick up without repeating work.
 
@@ -143,14 +143,14 @@ Some checks cost money, such as a measurement run of the application itself. Whe
 
 Limits:
 
-- Cap each run at about 1.5 times its cost estimate, and keep a daily cap. Stop the run at the cap.
+- Cap each run at about 1.5 times its cost estimate, and keep a daily cap set by the owner. Stop the run at the cap.
 - Log the cost of every run, with the estimate beside it.
 - Paid spend covers the application's own measurement runs only. Coding agents use subscription logins, never paid API keys.
 - Without a standing approval, a paid run is still a decision for the owner.
 
 ## Automatic replies in a work chat cluster
 
-When the owner has authorized automatic replies for a work chat cluster, a routine can answer routine messages there. Run it hourly during waking hours.
+When the owner has authorized automatic replies for a work chat cluster, and the authorization names the cluster, the channels and an end date, a routine can answer routine messages there. Run it hourly during waking hours.
 
 1. Collect new messages in the cluster since the last run. Skip anyone on the do-not-contact list.
 2. Draft a reply and take the top recommended draft. Polish it.
@@ -164,4 +164,4 @@ What a reply does:
 
 What a reply never does: answer on commitments, scope, money, hiring, legal or customer topics. Flag those messages to the owner instead, with a suggested draft if useful.
 
-Without the owner's authorization, replies stay drafts.
+A recorded standing authorization from the owner that names the cluster, the excluded topics and the do-not-contact list is the owner's explicit approval for replies inside those limits, in place of a separate approval for each reply. Anything outside them, and every reply when there is no such authorization, stays a draft.
