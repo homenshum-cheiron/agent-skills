@@ -49,6 +49,7 @@ Look at the running terminal sessions, the Git worktrees and the open branches. 
 | Terminal session | One `tmux` session for each lane, named after it | You can find it, read it and stop it without touching another lane |
 | Git worktree | One for each engine that writes | Two writers in one checkout overwrite each other |
 | Readers | May share a lane | They change nothing |
+| Inputs from outside the worktree | If a worker's file-read guard blocks paths outside its worktree, copy the needed inputs into an inputs folder inside the worktree, and exclude that folder from Git, for example in the repository's local exclude file. Copy the results back out when the worker finishes. | The worker can read its brief and evidence without widening the guard, and the copied files never enter the diff |
 
 `tmux` keeps a terminal running after you close the window. Any tool that does this is fine.
 

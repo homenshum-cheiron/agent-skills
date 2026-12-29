@@ -32,3 +32,13 @@ Read it first and do not edit while checking. Mark each check pass, fail or not 
 10. The page says when it was last checked, and later updates are reflected in the summary. A summary contradicted by an appended log fails.
 
 Report a table of check, result and reason, then the top three fixes in priority order. Fix only when you are allowed to edit; otherwise hand the list to the owner.
+
+## Short-form reporting
+
+Use this for any report, status update, brief, deck, artifact or video that reports on work.
+
+- **Open with a layered hook.** Build the opening line in layers: the topic, then a confident claim, then the payoff for the reader, then a number (for example "three things"), then credibility (for example "after checking 1,227 entries"). The claim and every number must be true and checked. Drop a layer rather than invent one.
+- **Lead with the result.** Put the outcome in the first line or the first screen, before the background.
+- **Tell a short story.** Say what the problem was, what was done, and what the result is, in plain words and with some feeling.
+- **Pace it like a loading bar.** Start fast with the result, slow down in the middle for the detail and the evidence, and finish fast with a quick recap.
+- **Keep it human.** Talk like a person, use simple words, and keep any visuals changing.

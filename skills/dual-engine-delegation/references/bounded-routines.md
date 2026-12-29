@@ -100,7 +100,7 @@ If a scheduler starts the routine, put an expiry in the schedule as well as in `
 
 ## Drive one feature area to its definition of done
 
-Run one routine per feature area, about every 45 minutes, with an end date. Each lane inside it follows the [autonomous lane loop](autonomous-lane-loop.md).
+Run one routine per feature area, about every 45 minutes, with an end date. Each lane inside it follows the [autonomous lane loop](autonomous-lane-loop.md), including its round rule: if the same finding is still open after three fix rounds, escalate it once to a different engine, and if it is still open after that, escalate it to the human.
 
 On every run:
 
@@ -127,7 +127,7 @@ On every run:
 
 1. Read the live state of each lane: running processes, run folders, branches, PR heads, checks and the scoreboard.
 2. Restart a stalled lane from that live state. Continue from the last finished step and do not redo finished work. If a sub-run is still going, keep watching it instead of starting a duplicate.
-3. Send failed checks and review findings back into the lane's fix loop.
+3. Send failed checks and review findings back into the lane's fix loop. Apply the same round rule as the lane loop: a finding still open after three fix rounds goes once to a different engine, and then to the human if it is still open.
 4. Sync new or changed rules into the skills repository, in the skill that already covers that workflow, through the repository's normal branch, checks and review.
 5. Wake the owner only at milestones. A true gate that only the owner can clear, such as an approval or access, counts as a milestone. Stay quiet when nothing material changed.
 
@@ -135,7 +135,7 @@ End at the time limit. Save the state so a later supervisor can pick up without 
 
 ## Paid test runs
 
-Some checks cost money, such as a measurement run of the application itself. When the owner has given a standing approval for paid test runs, start one without asking once the top recommended fix is ready. Ready means all three:
+Some checks cost money, such as a measurement run of the application itself. When the owner has given a recorded standing approval for paid test runs, start one without asking once the top recommended fix is ready. Ready means all three:
 
 - the tests pass;
 - the free rehearsal of the run passed;
@@ -143,7 +143,8 @@ Some checks cost money, such as a measurement run of the application itself. Whe
 
 Limits:
 
-- Cap each run at about 1.5 times its cost estimate, and keep a daily cap set by the owner. Stop the run at the cap.
+- Cap each run at about 1.5 times its cost estimate, and keep a daily dollar cap set by the owner. Stop the run at whichever cap it reaches first.
+- Both caps must be on record before an automatic paid run. No per-run cap or no daily cap on record means no automatic paid run; ask the owner instead.
 - Log the cost of every run, with the estimate beside it.
 - Paid spend covers the application's own measurement runs only. Coding agents use subscription logins, never paid API keys.
 - Without a standing approval, a paid run is still a decision for the owner.
