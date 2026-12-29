@@ -10,24 +10,24 @@ flowchart TD
     direction LR
     D["Delegator / advisor<br/>frontier planner models"] <-.-> W["Executors, reviewer and second advisor<br/>the reviewer is never the builder"]
   end
-  L([Lane of work]) --> P["1. Gather context, research and plan"] --> S{"Which PRs in the stack<br/>run in sequence,<br/>and which in parallel?"}
-  S --> I[2. Implement]
-  I --> Q[3. QA]
+  L([Lane of work]) --> P["Step 1: Gather context, research and plan"] --> S{"Which PRs in the stack<br/>run in sequence,<br/>and which in parallel?"}
+  S --> I["Step 2: Implement"]
+  I --> Q["Step 3: QA"]
   Q --> F{"Finding?"}
-  F -->|Yes| X["Fix<br/>take the top recommendation"]
+  F -->|Yes| X["Step 4: Fix, then QA again<br/>take the top recommendation"]
   X --> Q
   F -->|"3 rounds,<br/>same finding"| E["Stop and escalate this finding<br/>to a different engine or approach"]
   F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
   G -->|"Needs a fix"| X
   G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
-  G -->|"Yes: checks passed,<br/>ready allowed"| U[5. Undraft]
+  G -->|"Yes: checks passed,<br/>ready allowed"| U["Step 5: Undraft"]
   G -->|"Checks pending"| Q
   G -->|"No permission to<br/>mark ready"| K["Keep in draft and ask<br/>the owner for that permission"]
-  U --> M["6. Draft the stack review message<br/>take the top recommendation"]
+  U --> M["Step 6: Draft the stack review message<br/>take the top recommendation"]
   M --> H["Ask a human to review<br/>only after all runs and tests pass"]
-  H --> C{"Comments, questions<br/>or feedback?"}
+  H --> C{"Step 7: Review feedback<br/>Comments, questions<br/>or feedback?"}
   C -->|Yes| X
-  C -->|"No: approved, checks green, no holds,<br/>owner authorized the merge,<br/>repository rules allow it"| MG[8. Merge]
+  C -->|"No: approved, checks green, no holds,<br/>owner authorized the merge,<br/>repository rules allow it"| MG["Step 8: Merge"]
   MG --> R(["Visual-rich report<br/>with a simple walkthrough"])
   E -.->|other findings continue| Q
   E -.->|new fix| X

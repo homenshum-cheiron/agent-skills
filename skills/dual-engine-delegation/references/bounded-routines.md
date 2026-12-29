@@ -109,7 +109,7 @@ On every run:
 
    | Item | Collected | Reviewed | Merged | Delivered | Tested | Next action |
    |---|---|---|---|---|---|---|
-   | Synthetic: export keeps time zones | yes | yes | not yet | not yet | not verified | Get review of PR 18 |
+   | Synthetic: export keeps time zones | yes | not yet | not yet | not yet | not verified | Get review of PR 18 |
 
    Write "yes", "not yet", "failed" or "not verified" in each column. **Unverified is not the same as failed.** An item nobody checked yet is "not verified", and the next action is to check it. Only a check that ran and did not pass is a failure.
 3. **Write worker briefs as the lead.** Each brief names five things: the user outcome, the test case, the expected result, the failure case, and the proof to bring back. See the worker-brief skill, if you have it, for the brief shape.

@@ -10,7 +10,7 @@ Share files across engines, accounts or hosts. This skill chooses no model and g
 
 1. Outcome and proof command or file.
 2. Allowed folders, branches and test environments.
-3. Human decisions on merges, sends, deletions, paid runs and production writes.
+3. Human decisions on merges, sends, deletions, production writes and paid runs (except tests covered by recorded standing approval).
 4. Owner limits (spend, workers, rounds, deadlines with zones) or "none given".
 5. Movable checkpoints, like replanning after two failures.
 
@@ -68,7 +68,7 @@ See [autonomous lane loop](references/autonomous-lane-loop.md) and [bounded rout
 
 ## 5. Verify, and close the loop
 
-Freeze the revision on **every** failed check or rejection. Finish both independent reviews even if execution stopped. Repair without asking the owner.
+Freeze the revision on **every** failed check or rejection. Finish both independent reviews even if execution stopped. Repair without asking.
 
 1. Two planners independently diagnose and recommend one fix each.
 2. The executor reads both diagnoses, follows the rule and fixes once.
@@ -77,8 +77,8 @@ Freeze the revision on **every** failed check or rejection. Finish both independ
 
 Retries never erase failures. Never weaken, skip or relabel checks. Return only with:
 
-- **a verified deliverable:** "This is what we're shipping", with the revision and evidence; or
-- **a true gate:** an owner-set cap, deadline or round limit, an external send or paid run (unless a standing approval covers it), a merge or approval, an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
+- **a verified deliverable:** what ships, with revision and evidence, or
+- **a true gate:** an owner-set cap, deadline or round limit, an external send or paid run (standing approval covers only automatic chat replies and capped tests), a merge or approval, an irreversible step, owner-only access, or conflicting owner requirements proven by a case and confirmed by a second engine. Request that action. If any check still fails, say "not ready".
 
 ### Review
 
