@@ -152,7 +152,7 @@ Synthetic examples:
 
 | Case | What happens |
 |---|---|
-| The top fix passes its tests and a free rehearsal, reviewers picked it, estimate $2, per-run cap 1.5 times the estimate, daily cap not reached | Run it, stop at $3, log the cost. |
+| The top fix passes its tests and a free rehearsal, reviewers picked it, estimate $2, per-run cap 1.5 times the estimate, daily cap not reached | Run it, stop at $3 or at what is left of the daily cap, whichever is lower, and log the cost. |
 | The free rehearsal has not passed | Do not start the paid run. Finish the rehearsal first. |
 
 ## Automatic replies in a work chat cluster

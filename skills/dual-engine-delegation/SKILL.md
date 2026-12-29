@@ -4,7 +4,7 @@ description: "Use when coordinating two or more coding engines, handing off work
 ---
 # Dual-engine delegation
 
-Share files across engines, accounts or hosts. Skip single sessions. This skill chooses no model and grants no permissions.
+Share files across engines, accounts or hosts. This skill chooses no model and grants no permissions.
 
 ## 1. Define one outcome and its limits
 
@@ -78,7 +78,7 @@ Freeze the revision on **every** failed check or rejection. Finish both independ
 Retries never erase failures. Never weaken, skip or relabel checks. Return only with:
 
 - **a verified deliverable:** "This is what we're shipping", with the revision and evidence; or
-- **a true gate:** an owner-set cap, deadline or round limit, an external send, a merge or approval (unless a standing approval covers it), an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
+- **a true gate:** an owner-set cap, deadline or round limit, an external send or paid run (unless a standing approval covers it), a merge or approval, an irreversible step, access only the owner has, or conflicting owner requirements proven by a case and confirmed by a second engine. Ask for that one action. If a check still fails, say "not ready".
 
 ### Review
 

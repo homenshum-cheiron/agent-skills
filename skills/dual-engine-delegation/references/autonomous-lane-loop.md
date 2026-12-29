@@ -21,7 +21,8 @@ flowchart TD
   G -->|"Needs a fix"| X
   G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
   G -->|"Yes: checks passed,<br/>ready allowed"| U[5. Undraft]
-  G -->|"Checks pending or<br/>no permission"| Q
+  G -->|"Checks pending"| Q
+  G -->|"No permission to<br/>mark ready"| K["Keep in draft and ask<br/>the owner for that permission"]
   U --> M["6. Draft the stack review message<br/>take the top recommendation"]
   M --> H["Ask a human to review<br/>only after all runs and tests pass"]
   H --> C{"Comments, questions<br/>or feedback?"}
@@ -48,6 +49,7 @@ flowchart TD
    - proof stamped with the head commit is in the PR body.
 
    A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review).
+
 5. **Undraft.** Mark the draft ready for review under the [ready for review rule](coordination-protocol.md#ready-for-review).
 6. **Draft the stack review message.** Write the message that asks for review of the stack, and take the top recommendation for its content. Ask a human only after all runs and tests pass.
 7. **Review feedback.** Comments, questions and feedback go back to the fix step.
