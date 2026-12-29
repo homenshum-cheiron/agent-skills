@@ -56,8 +56,8 @@ Next checkpoint: <date, time, zone>, set by <role>, who then reads the state, wr
 
 ## May change / ask first
 - May change: <folders, branch pattern>
-- Ask a person: <merge, send, delete, paid run, production write>
-- Do not ask a person: how to handle a failed check. Freeze the first failed revision. Finish both reviews before two fresh sessions diagnose it independently. One writer reads both plans and makes one fix. Repeat every check and both fresh reviews on each new revision.
+- Ask a person: <merge, send, delete, paid run, production write>, or a finding that reached the human under the round rule
+- Do not ask a person: how to handle a failed check, except when the round rule in the [autonomous lane loop](autonomous-lane-loop.md) reaches the human. Freeze the first failed revision. Finish both reviews before two fresh sessions diagnose it independently. One writer reads both plans and makes one fix. Repeat every check and both fresh reviews on each new revision.
 
 ## Tasks
 | Id | Task | Owner (one) | Branch and worktree | Status | Evidence | Next action |

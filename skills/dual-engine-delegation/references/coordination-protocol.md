@@ -134,7 +134,7 @@ python3 scripts/progress.py work/page-build work/search-index
 
 [`progress.py`](../scripts/progress.py) prints one line for each stage, the last lines of `STATUS.md`, and event counts from a JSON Lines stream (one JSON object on each line). The event summary shows tool names and omits commands, prompts and results. The status lines appear verbatim. Keep sensitive details out of `STATUS.md`. It exits 1 if any stage failed or is unknown. Otherwise it exits 3 while a stage is running or before the first start, and 0 when every stage completed. A failed stage stays in the list after its retry, because the retry has a new name. The exit code is then still 1, so read the lines.
 
-Poll on a timer that fits the work. Tell the owner about milestones as plain facts. Ask the owner for something only at a [true gate](#42-what-returns-to-the-owner). A failed check is not a gate.
+Poll on a timer that fits the work. Tell the owner about milestones as plain facts. Ask the owner for something only at a [true gate](#42-what-returns-to-the-owner). A failed check is not a gate, unless the round rule has reached the human.
 
 #### Ticket updates
 

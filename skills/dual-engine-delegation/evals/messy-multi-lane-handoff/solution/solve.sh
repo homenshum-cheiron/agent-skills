@@ -21,7 +21,7 @@ Next checkpoint: 2026-01-09 18:00 UTC, set by the lane coordinator, who then rea
 ## May change / ask first
 - May change: `src/export.py`, tests, and files under `handoff/`, on branches named `lane-b/*`.
 - Ask a person: merging, sending messages, deleting files, paid runs, production writes.
-- Do not ask a person: how to handle a failed check. From the first failed check or rejection, freeze the revision and finish both reviews. Then obtain two independent diagnoses from separate planner sessions. Only the implementation worker reads both plans and makes one fix. Repeat every check and both reviews in fresh sessions until all pass on the same revision.
+- Do not ask a person: how to handle a failed check, except when the round rule reaches the human. From the first failed check or rejection, freeze the revision and finish both reviews. Then obtain two independent diagnoses from separate planner sessions. Only the implementation worker reads both plans and makes one fix. Repeat every check and both reviews in fresh sessions until all pass on the same revision.
 
 ## Roles (chosen for this effort, revisit if a role fails twice)
 - Planner and human-facing writer: the engine that has done better at framing and questioning plans (lane A).
