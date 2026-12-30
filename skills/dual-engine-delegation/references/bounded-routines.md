@@ -61,13 +61,13 @@ Then check parity: same input, same output, same errors. A faster result with a 
 
 ### 5 and 6. Review and push
 
-**Before a draft push.** Follow the project's review gates. After focused tests pass, push the commits to the worker's own draft pull-request branch as a fast-forward. If a worker's guard blocks that push, the orchestrator verifies that the push is a fast-forward and pushes. Review still happens on that revision. If you push before the recommended [adversarial review](adversarial-review.md), say so in the summary.
+**Before a draft push.** Follow the project's review gates. After focused tests pass, push the commits to the worker's own draft pull-request branch as a fast-forward. If a worker's guard blocks that push, the orchestrator pushes only when it is authorized to push that branch (the worker handed the branch over, or the project lets the orchestrator push lane branches) and every safe-push condition below holds. Otherwise it keeps the commits and records the blocker. Review still happens on that revision. If you push before the recommended [adversarial review](adversarial-review.md), say so in the summary.
 
 **Before the closed loop finishes.** Each revision requires two independent reviews, even if a check fails. A draft push changes only the timing. Finish the loop only when all checks pass and both reviewers accept the same final revision.
 
 Keep these safe-push conditions in every case:
 
-- you own the branch, and its pull request is still a draft;
+- you own the branch, or it was handed to you through an authorized handoff, and its pull request is still a draft;
 - the remote has not moved since you last read it, so the push is a fast-forward;
 - the project's own required checks are respected.
 

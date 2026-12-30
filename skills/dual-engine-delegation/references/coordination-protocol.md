@@ -237,7 +237,7 @@ Before attaching or linking anything to a public PR, sanitize the text, images, 
 
 After readiness, the default next action is automatic merge through the repository’s merge queue or stack tool. First confirm explicit owner authorization for that merge and compliance with repository rules. Approval of the code alone grants no merge permission.
 
-1. Recheck each current head and its dependencies. Require all applicable approvals, green required checks, current evidence and no holds. Honor human-only sign-offs and owner stops.
+1. Recheck each current head and its dependencies. Require all applicable approvals, green required checks, current evidence and no holds. A live check listed as blocked until merge does not by itself block the merge, subject to the destination project's gate. Honor human-only sign-offs and owner stops.
 2. If any condition is missing, stale or unknown, do not enqueue. Record the blocker. If the owner reserved merging, leave it to the owner.
 3. Otherwise enable automatic merge through the authorized tool once. Never bypass a gate or push to an approved branch. Recheck after a head change. Record “queued” until the repository confirms the merge.
 
@@ -506,7 +506,7 @@ A brief's author line counts as a written source for limits the author introduce
 | A reviewer accepted, and then a file changed | The verdict covers the old revision | Review the new revision |
 | A draft has passing local checks but the remote head or stack changed | The live evidence covers an older revision | Keep it in draft. Repeat the [readiness checks](#ready-for-review) for the latest heads. |
 | A worker was interrupted, for example the machine dropped or the session ended | It may have left partial work or a sub-run still going | Resume from live state: the process list, the run folders and `git log`. If a sub-run is still going, keep watching it instead of starting a duplicate. Continue from the last finished step; do not redo finished work. |
-| A worker's guard blocks a push to its own draft branch | The worker can commit, but it cannot publish | The orchestrator verifies that the push is a fast-forward to that draft and pushes. Never force the push. |
+| A worker's guard blocks a push to its own draft branch | The worker can commit, but it cannot publish | If the orchestrator is authorized to push that branch (a handoff from the worker, or project rules that let it push lane branches), it verifies that the draft is still a draft and the push is a fast-forward, then pushes. Otherwise it records the blocker. Never force the push. |
 | A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | For read-only commands, keep that word out, for example by filtering on another field. Never use this to get a real merge past the hook. |
 | A command or tool fails while reading a very large file | The file is too large for one read | Read large files in smaller pieces. |
 | The live state moved after the plan | Somebody else pushed or changed it | Stop, read it again, and plan that step again |
