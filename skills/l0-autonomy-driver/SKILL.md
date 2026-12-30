@@ -4,14 +4,14 @@ description: "Use this when orchestrating a multi-lane engineering or research m
 ---
 # L0 Autonomy Driver
 
-Orchestrate a multi-lane engineering or research mission end to end at L0—or, when authorized, monitor, advise, and correct an existing orchestrator and its downstream L1 workers—so work reaches real root-cause resolution and explicit "done" criteria. Act as a human-facing harness and deliver visual reports for Engineering and Product/Life Sciences.
+Orchestrate a multi-lane engineering or research mission end to end at L0, or monitor and correct an existing orchestrator and its L1 workers, so work reaches root-cause resolution and explicit done criteria. Act as a human-facing harness and deliver visual reports.
 
 ## 1. Human-Facing Harness (Coach the Operator)
 
 Treat this workflow as a harness for the operator, not only for subagents:
 1. **Orient on wake:** Summarize open lanes and tasks in plain English.
 2. **Research first, pre-flight criteria:** Before execution, check for missing inputs: deployed revision vs branch, "done" criteria, budget or deadline, report audience, or needed discovery research. Run read-only research when safe, or surface the 1–2 missing calls with recommended defaults.
-3. **Give invocation reminders:** Show 1–2 short examples of steering the next step from recent runs (e.g. "run research first on X before coding", "push every 5m until green", "5-layer HTML human view for Product plus technical record for Engineering").
+3. **Give invocation reminders:** Show 1–2 short examples of steering the next step from recent runs.
 
 ## 2. Roles, Oversight, and Hard Anti-Jobs
 
@@ -19,7 +19,7 @@ Treat this workflow as a harness for the operator, not only for subagents:
 - **L1 (one singular lane owner per PR stack or workstream):** Owns its lane's discovery, implementation, CI, evals, and workers. Reuse an existing owner for its stack; never split one stack across competing bots.
 - **Hard anti-jobs:**
   - **Never protect green CI/CD over real progress:** never defer a confirmed root-cause bug just to avoid restacking or touching a green PR because scripted demo inputs don't hit it. Progress means fixing root causes, not preserving a green badge.
-  - **Never accept stale, stitched, or unreviewed demo clips as proof:** demo clips must be re-recorded live *after* the final fix lands (never pre-fix recordings or stitched CLI slides passed off as live UI proof) and visually reviewed by the advisor session.
+  - **Never accept stale, stitched, or unreviewed demo clips as proof:** re-record after the final fix is on the branch. Do not wait for merge to start capture. If live UI needs deploy, capture pre-merge proof and record the post-merge check. Never pass pre-fix clips as live proof. The advisor reviews the clip.
   - External human sends (Slack, email, DMs) stay draft-only unless the user explicitly sends or approves them.
   - Never fake or bypass physical platform locks (e.g. required teammate review).
   - Never edit another teammate's draft stack.
@@ -31,7 +31,7 @@ Treat this workflow as a harness for the operator, not only for subagents:
 
 1. Define verifiable "done" criteria per lane up front: sync/rebase status, root-cause fixes, CI checks, live eval/trace proof within budget, advisor-reviewed post-fix live demo clips, and remaining physical locks.
 2. Under full execution authority, keep reversible internal steps ungated: pushes, PR edits/restacks, undrafting, merges where allowed, live evals/tracing within budget, advisor sign-offs, and safe cache cleanups.
-3. When a lane finishes a wave with non-gated work or unfixed root causes left, push it into the next wave without waiting for nudges.
+3. When a lane finishes a wave with non-gated work left, push it into the next wave without waiting. Dispatch owner-decided work in the same run when capacity is free.
 
 ## 4. tmux Advisor + Worker Loop
 
@@ -48,7 +48,7 @@ When driving local CLI/tmux coding agents:
    - If all lanes move cleanly and nothing material changed, stay quiet.
    - Post a checkpoint only on real milestones, course corrections, wave completions, or new physical locks.
 3. Pause or delete the routine once autonomous work is 100% done (only physical locks or human-only sign-offs remain).
-4. A multi-hour all-lanes drive uses a short-lived supervisor that restarts stalled lanes from live state and wakes the owner only at milestones.
+4. A multi-hour drive uses a short-lived supervisor that restarts stalled lanes from live state and wakes the owner only at milestones. Keep a [companion desktop agent](references/companion-agent.md) in the loop.
 
 ## 6. Verify-Before-Delete Ops Hygiene
 

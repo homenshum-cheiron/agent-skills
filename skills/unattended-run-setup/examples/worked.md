@@ -20,4 +20,4 @@ Next morning: the run stopped after two files with "Remaining: split lexer, upda
 
 ## Result to check
 
-The morning report lists 4 of 4 files, the passing test output, 11 renamed internal symbols, and one open item with its reason ("CI config references old path; ask-before rule, not edited").
+The morning report lists 4 of 4 files, the passing test output, 11 renamed internal symbols, and one open item with its reason ("CI config references old path; ask-before rule, not edited"). Mid-run, the lead engine's included allowance ran out. The run checked a free usage reading, switched to another allowed engine, and did not buy overflow credits.

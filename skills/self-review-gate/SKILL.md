@@ -7,6 +7,10 @@ description: "Use when the owner has delegated a reversible action, such as merg
 
 The owner is the bottleneck when every reversible step waits on them. This gate replaces their sign-off with evidence on the actions they have handed over, and only those. It never widens what they handed over. The destination project's declared gates still decide.
 
+## Decide, don't ask
+
+For a reversible choice, pick the option that pushes progress, act in the same run, record the pick and the reason in a decisions file, and tell the owner. Do not stop to ask. Only hard guardrails go to the owner: a force-push, an unapproved write to a shared database, a held pull request, an unapproved outgoing message, or spend over a cap. A choice the owner asked to make stays with the owner.
+
 ## Tiers
 
 Sort the action before anything else. When unsure, pick the higher tier.

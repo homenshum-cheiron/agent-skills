@@ -51,6 +51,10 @@ If the instruction files tell a worker to stop with an "escalate" marker that on
 
 Show actual results (test output, screenshots, diff paths), list every change including small ones, list what was not done and why, and list decisions needed. Summaries tend to drop small changes.
 
+## 9. Stop at the included allowance
+
+When an engine's included plan allowance runs out, stop using that engine. See [allowance](references/allowance.md).
+
 ## Rewriting old rules
 
 A model may treat every "never" line as unbreakable. Where a person wants the final say, write "ask before X" and list routine steps that need no approval. Keep "never" for true hard lines. Retire old rules into an archive; do not delete them (see `instruction-hygiene-review`).

@@ -4,7 +4,7 @@ description: "Use when coordinating two or more coding engines, handing off work
 ---
 # Dual-engine delegation
 
-Share files across engines, accounts or hosts. This skill chooses no model and grants no permissions.
+Share files across engines, accounts or hosts. This skill chooses no model and grants no permission.
 
 ## 1. Define one outcome and its limits
 
@@ -46,7 +46,7 @@ Use files only:
 
 `BRIEF.md` -> `CONTEXT.md` -> separate plans -> `DECISION.md` -> one executor -> `RESULT-<round>.md` -> fresh final reviews -> on any failure: new plans, one fix, new reviews
 
-Keep reports immutable. Coordinators log reviews and ticket updates in `HANDOFF.md`.
+Keep reports immutable. Coordinators log reviews and tickets in `HANDOFF.md`.
 
 - Quote the owner. Label added limits in the brief.
 - Use separate subscription logins. No API keys, cloud credentials or paid fallback.
@@ -64,7 +64,7 @@ Keep reports immutable. Coordinators log reviews and ticket updates in `HANDOFF.
 4. Alternate baseline and candidate. Verify identical output.
 5. Review that revision, record results and clean up.
 
-See [autonomous lane loop](references/autonomous-lane-loop.md) and [bounded routines](references/bounded-routines.md).
+See [lane loop](references/autonomous-lane-loop.md) and [bounded routines](references/bounded-routines.md).
 
 ## 5. Verify, and close the loop
 
@@ -82,11 +82,11 @@ Retries never erase failures. Never weaken, skip or relabel checks. Return only 
 
 ### Review
 
-Follow repository gates. [Review](references/adversarial-review.md) each revision. Push only fast-forward to your own drafts. Never push to approved pull requests (PRs) or fill human-only reviewer fields.
+Follow repository gates. [Review](references/adversarial-review.md) each revision. After focused tests pass, fast-forward push your own draft; if a worker cannot, the orchestrator verifies and pushes. Never push to approved PRs or fill human-only reviewer fields.
 
-Authorized routines [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass. Record live evidence for the latest PR or stack heads in PR bodies and artifacts. Missing, stale or failing prerequisites keep drafts in the repair loop.
+Authorized routines [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass. Record live evidence for the latest heads in PR bodies and artifacts. Missing or stale prerequisites keep drafts in repair.
 
-Include helpful visuals. Map [feedback and design decisions](references/decision-lineage.md) as nodes. Sanitize public evidence before attachment. Merge automatically through the repository queue or stack tool only for approved, unheld PRs with green required checks, owner authorization and repository permission.
+Include helpful visuals. Map [feedback and design decisions](references/decision-lineage.md) as nodes. Sanitize public evidence before attachment. Merge through the repository queue or stack tool only for approved, unheld PRs with green required checks, owner authorization and repository permission.
 
 Explain each PR plainly. Use **Antecedent -> Action -> Advancement** and show what it prevents or detects earlier.
 

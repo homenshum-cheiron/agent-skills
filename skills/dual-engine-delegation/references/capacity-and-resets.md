@@ -14,9 +14,11 @@ Monitor quota and reset changes with the [community monitoring rules](community-
 
 Record changes privately as `generic pool | affected cap | old rule | new rule | source | checked at | effective from | recheck by | confidence | supersedes`. Do not store account identifiers or usernames. When a change affects routing, add a [source node and replacement decision](decision-lineage.md). If sources conflict, use the stricter verified limit and investigate. Count no unverified increase.
 
+**Live-probe a capped engine.** Each run, live-probe a capped model engine instead of trusting a stored reset date. A stored date is a hint, not proof that the engine works. Check a free usage reading before that probe. Restore the engine's roles immediately when the probe works.
+
 ## 2. Count the capacity once
 
-Use only owner-approved logins with verified included subscription usage and permitted sharing. Stop on uncertain billing. No paid fallback, overage, API keys, cloud credentials or rotating accounts to evade limits.
+Use only owner-approved logins with verified included subscription usage and permitted sharing. Stop on uncertain billing. No paid fallback, overage, API keys, cloud credentials or rotating accounts to evade limits. When an included plan allowance runs out, stop using that engine. Switch to another allowed engine, or wait. Paid overflow credits need the owner's explicit approval.
 
 1. List each distinct allowance once across approved accounts, models and sessions. Link all consumers to it. Include overlapping short, daily, rolling and weekly windows. Treat uncertain overlap as shared. Record the remaining units, committed work, reserve, next reset and observation time for each cap.
 2. Reserve verification, handoff, both independent reviews and room for required diagnoses. Use measured costs for comparable stages in each cap's own units. Unknown cost is not zero. Avoid a batch until a bounded stage fits a known upper bound.

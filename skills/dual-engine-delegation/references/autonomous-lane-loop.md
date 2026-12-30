@@ -49,10 +49,10 @@ flowchart TD
 
 **QA passes** only when all three hold for the same, latest commit:
    - two different models approve that commit. Two is the minimum; if the project declares a stricter gate, such as three final reviewers, that gate wins;
-   - live testing on the development site is done;
+   - live testing on the development site is done, or, if that site cannot show the change until merge, the best pre-merge proof is captured and the exact post-merge live check is recorded;
    - proof stamped with the head commit is in the PR body.
 
-   A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review).
+   A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review). Do not wait for merge before any capture.
 
 5. **Undraft.** Mark the draft ready for review under the [ready for review rule](coordination-protocol.md#ready-for-review).
 6. **Draft the stack review message.** Write the message that asks for review of the stack, and take the top recommendation for its content. Ask a human only after all runs and tests pass.
@@ -72,7 +72,7 @@ The delegator and advisor work back and forth with the executors, the reviewer a
 
 ## Output
 
-End the lane with a visual-rich report and a simple walkthrough: screenshots or clips of the user path, a diagram of the flow, and short plain-English captions. Label every visual as a real signed-in run, a staged preview, a local preview or a proposed screen. Include the "Issues caught and fixed before review" list from the log below.
+End the lane with a visual-rich report and a simple walkthrough: screenshots or clips of the user path, a diagram of the flow, and short plain-English captions. Label every visual as a live signed-in app, a live API or data check, a local run, a test screen with fake data, a staged preview or a diagram. Include the "Issues caught and fixed before review" list from the log below. Define, capture and organize that proof with the evidence loop in the `proof-before-review` skill, if you have it. Reuse the project's existing walkthrough. Do not wait for merge before any capture.
 
 **Proof that the lanes run together.** A status proof includes a lineage view: a list of every running worker or subagent, with its lane, its model and its elapsed time. It shows all the threads working at the same time, not only the final result.
 

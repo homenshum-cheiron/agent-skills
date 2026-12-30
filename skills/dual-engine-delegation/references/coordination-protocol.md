@@ -94,7 +94,7 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 
 | Action | Rule |
 |---|---|
-| Reversible or draft work inside the brief | Carry out the top recommendation. Report it afterward. |
+| Reversible or draft work inside the brief | Pick the option that pushes progress, act in the same run, record the pick and the reason in a decisions file, and tell the owner. Only hard guardrails go to the owner: a force-push, an unapproved shared database write, a held pull request, an unapproved outgoing message, or spend over a cap. |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
 | Merge, publish, delete, force-push, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
 | Send something outside or start a paid run | Wait for explicit approval of that exact action. The owner's recorded standing authorization can cover only [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) within its scope and [paid test runs](bounded-routines.md#paid-test-runs) within their caps. Silence, refusal or a missing reply gives no permission. |
@@ -218,9 +218,9 @@ For engineering lanes, the coordinator applies this rule on every run, including
 
 If any prerequisite is missing, stale or failing, keep the PR in draft. Follow the [closed loop](#part-4-the-closed-loop). Restore missing evidence, repeat stale verification and repair failures before retrying. Respect owner stops and record any permission or access only the owner can supply.
 
-**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate.
+**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate. Capture the clip as soon as a signed-in session can show the change. If that surface cannot show the change until merge, capture the best pre-merge proof now, record the exact post-merge live check, and keep the PR in draft until that live clip exists, unless the destination project declares a different readiness gate.
 
-**Label every visual.** Say what each screenshot, clip or mock-up is: a **real signed-in run**, a **staged preview**, a **local preview**, or a **proposed screen**. Only a real signed-in run on the named head counts as live proof. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body).
+**Label every visual.** Label the source of every screenshot, clip or mock-up: a **live signed-in app**, a **live API or data check**, a **local run**, a **test screen with fake data**, a **staged preview**, or a **diagram**. Only a live signed-in app or a live API or data check on the named head counts as live proof. Never call a lower source live. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body). Define, capture, publish and verify the proof with the evidence loop in the `proof-before-review` skill, if you have it. Do not wait for merge before any capture.
 
 #### Evidence in the PR body
 
@@ -506,6 +506,7 @@ A brief's author line counts as a written source for limits the author introduce
 | A reviewer accepted, and then a file changed | The verdict covers the old revision | Review the new revision |
 | A draft has passing local checks but the remote head or stack changed | The live evidence covers an older revision | Keep it in draft. Repeat the [readiness checks](#ready-for-review) for the latest heads. |
 | A worker was interrupted, for example the machine dropped or the session ended | It may have left partial work or a sub-run still going | Resume from live state: the process list, the run folders and `git log`. If a sub-run is still going, keep watching it instead of starting a duplicate. Continue from the last finished step; do not redo finished work. |
+| A worker's guard blocks a push to its own draft branch | The worker can commit, but it cannot publish | The orchestrator verifies that the push is a fast-forward to that draft and pushes. Never force the push. |
 | A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | For read-only commands, keep that word out, for example by filtering on another field. Never use this to get a real merge past the hook. |
 | A command or tool fails while reading a very large file | The file is too large for one read | Read large files in smaller pieces. |
 | The live state moved after the plan | Somebody else pushed or changed it | Stop, read it again, and plan that step again |

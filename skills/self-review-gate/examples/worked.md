@@ -6,6 +6,8 @@ All names, numbers, and revisions here are invented.
 
 **Sort.** A merge to a repository only the owner controls, reversible with `git revert`. No owner-only category applies. Tier 1.
 
+**Decide, don't ask.** Two reversible layouts were open. The agent picked the one that kept the existing folder shape, wrote that pick and the reason in `decisions.md`, acted in the same run, and told the owner. It did not ask which layout to use.
+
 **Blast radius.** The diff adds a folder and a test file and changes no existing script. The one fact it is safe because of: the validator and the suite read every file the diff touches. Proven by running both on the tip.
 
 **Real check.** On tip `3f9c2a1`: the validator printed `37 skills checked; 0 issues.` and the suite printed `Ran 130 tests ... OK`.
