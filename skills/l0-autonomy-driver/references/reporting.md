@@ -55,7 +55,8 @@ flowchart TD
 
     %% Decision 3: 5-Min Push Routine
     HUB --> D3{"5-Min Push Tick<br/>(bounded timer)"}
-    D3 -->|"Active / Unchanged"| QUIET["Stay Silent<br/>(no ping)"]
+    D3 -->|"Active / Unchanged,<br/>open goals progressing"| QUIET["Stay Silent<br/>(no ping)"]
+    D3 -->|"Open goal stalled,<br/>not yet reported"| STALL["Record blocker,<br/>alert once"] --> LOOP
     D3 -->|"Paused + Work Left"| NUDGE["Nudge L1 Into Next Wave"] --> LOOP
     D3 -->|"Physical Lock /<br/>External Send"| GATE["Draft-Only Card or<br/>Escalate Platform Lock"] --> OUT_HUMAN["Human Decision / Send"]
 
