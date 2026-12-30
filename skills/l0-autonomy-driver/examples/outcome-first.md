@@ -14,3 +14,4 @@ A quality score for the main goal has stayed at 17 of 40 since the evening befor
 - It re-checks the blocked goals: it queues the merge-commit route for the first and an investigation of the warning for the second.
 - It records the stall and alerts the operator once, because the main goal had no progress for more than 4 hours outside quiet hours.
 - Side work continues only in capacity left after the open goals have owners.
+- On the next run, the stall is recorded and already reported and nothing changed, so the run stays quiet while it keeps working on the queued fixes.
