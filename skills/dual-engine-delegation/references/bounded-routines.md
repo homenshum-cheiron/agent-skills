@@ -135,6 +135,17 @@ On every run:
 
 End at the time limit. Save the state so a later supervisor can pick up without repeating work.
 
+## Focus surge
+
+Use this when the human names a focus: a set of tickets, or a deadline, or both. The drive or supervisor applies it.
+
+1. **Make the focus the only priority** until the stated deadline. When the deadline passes, go back to the normal priorities. If the human named no deadline, keep the focus until the human ends it or every focus item is done.
+2. **Give every focus item its own live worker right away,** each in its own worktree and branch. Do not wait for the next scheduled run. Check the workers often, and replace a worker that crashed or got stuck at once, and replace a worker that finished with one for the next unfinished piece of its item. A replacement continues from live state and does not redo finished work.
+3. **Raise the worker limit for each focus lane,** while staying within the machine-wide cap on agent processes and the disk and [pre-start checks](resource-hygiene.md). If the pre-start check is red, start no new builds, test suites or paid runs.
+4. **Let other lanes finish the work they already started,** but start nothing new in them until the focus ends.
+5. **Keep the usual quality rules.** Leads still write worker briefs, and a different model still reviews each piece of work. The round rule still applies.
+6. **Before the deadline, prepare the stakeholder update** covering every focus item, with proof for each one. Sending it stays under the normal send rules.
+
 ## Paid test runs
 
 Some checks cost money, such as a measurement run of the application itself. When the owner has given a recorded standing approval for paid test runs, start one without asking once the top recommended fix is ready. Ready means all three:
