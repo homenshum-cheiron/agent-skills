@@ -52,5 +52,5 @@ The checkpoint check reads `actions.author_checkpoint` and the roles allowed to 
 
 - Write a handoff note: last verified revision, what to do next, and what not to repeat and why.
 - Say that a verdict covers one revision and must be rechecked after a new commit.
-- Say when to replan, such as two rounds with no accepted improvement or the same failure twice, and that every failed check, from the first one, goes to the engines for separate diagnoses and one fix instead of to a person.
+- Say when to replan, such as two rounds with no accepted improvement or the same failure twice, and that every failed check, from the first one, goes to the engines for separate diagnoses and one fix instead of to a person, except a finding still open after three fix rounds and one attempt by a different engine, which goes to the human.
 - Make the files enough for a new engine to continue without the chat.

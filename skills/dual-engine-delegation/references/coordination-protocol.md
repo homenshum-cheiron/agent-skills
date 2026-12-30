@@ -49,6 +49,7 @@ Look at the running terminal sessions, the Git worktrees and the open branches. 
 | Terminal session | One `tmux` session for each lane, named after it | You can find it, read it and stop it without touching another lane |
 | Git worktree | One for each engine that writes | Two writers in one checkout overwrite each other |
 | Readers | May share a lane | They change nothing |
+| Inputs from outside the worktree | If a worker's file-read guard blocks paths outside its worktree, copy the needed inputs into an inputs folder inside the worktree, and exclude that folder from Git, for example in the repository's local exclude file. Copy only the files that role may read, never another reviewer's verdict, and remove the folder afterwards. Copy the results back out when the worker finishes. | The worker can read its brief and evidence without widening the guard, and the copied files never enter the diff |
 
 `tmux` keeps a terminal running after you close the window. Any tool that does this is fine.
 
@@ -95,7 +96,8 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 |---|---|
 | Reversible or draft work inside the brief | Carry out the top recommendation. Report it afterward. |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
-| Merge, publish, send, delete, spend above the cap, write to production | Wait for explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
+| Merge, publish, delete, force-push, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
+| Send something outside or start a paid run | Wait for explicit approval of that exact action. The owner's recorded standing authorization can cover only [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) within its scope and [paid test runs](bounded-routines.md#paid-test-runs) within their caps. Silence, refusal or a missing reply gives no permission. |
 | An action the brief forbids | Do not do it. No number of engines can vote it in. |
 
 ## Part 2: engines and the coordinator, back and forth
@@ -132,15 +134,25 @@ python3 scripts/progress.py work/page-build work/search-index
 
 [`progress.py`](../scripts/progress.py) prints one line for each stage, the last lines of `STATUS.md`, and event counts from a JSON Lines stream (one JSON object on each line). The event summary shows tool names and omits commands, prompts and results. The status lines appear verbatim. Keep sensitive details out of `STATUS.md`. It exits 1 if any stage failed or is unknown. Otherwise it exits 3 while a stage is running or before the first start, and 0 when every stage completed. A failed stage stays in the list after its retry, because the retry has a new name. The exit code is then still 1, so read the lines.
 
-Poll on a timer that fits the work. Tell the owner about milestones as plain facts. Ask the owner for something only at a [true gate](#42-what-returns-to-the-owner). A failed check is not a gate.
+Poll on a timer that fits the work. Tell the owner about milestones as plain facts. Ask the owner for something only at a [true gate](#42-what-returns-to-the-owner). A failed check is not a gate, unless the round rule has reached the human.
 
 #### Ticket updates
 
 Choose one writer per ticket in the issue tracker (for example, Jira). At each cluster milestone and on every recurring run, the coordinator or its designated routine checks each linked ticket against the lane files.
 
-1. **Check what changed.** Work started, a pull request opened or changed at a verified revision, an independent cold review (a fresh session judging the exact revision) passed, or a blocker appeared or cleared. Check the last update first. A retry or poll with no new facts gets no comment.
+1. **Check what changed.** A drive comments on a linked ticket on every run that brought real progress on it, not only at milestones. Real progress is a push, a pull request change, a review verdict, a test or measurement result, a worker that started, finished or crashed, a fix round opened or closed, a blocker found or cleared, or a decision. Check the last comment first, so you never post a duplicate. A retry or poll with no new facts gets no comment.
 2. **With permission, update each affected ticket once.** Use the project's status for the actual state. Correct a stale status even if the comment already exists. For a shared ticket, check all linked lanes before marking it done. Passing review alone proves neither merge nor release.
 3. **Keep the comment short.** `<date and zone> | Antecedent: <prior state> -> Action: <what changed> -> Advancement: <verified result or blocker and next step>`. Link the exact pull request and commit when available, or the run, check or review evidence. Share only material the ticket audience may see.
+
+**Tracker often, chat selective.** Ticket comments follow the rule above: often, on every run with real progress. Chat messages to teammates, in Slack or a similar tool, are selective:
+
+- Answer a direct question promptly.
+- Send anything proactive only when the writer's top-ranked timing option says now. The writer lists two or three options, such as now, a named later time, or skip, each with its reason.
+- Good moments are a real result the reader cares about, a blocker the reader can act on, or a time that was promised.
+- Do not send routine progress chatter, anything late at night in the reader's time zone, or anything hours after the last message when nothing new happened.
+- Never promise work on pull requests the agents are barred from touching.
+
+Every send still follows the send rules above.
 
 Never invent a ticket, revision, result or transition. If no ticket is linked, keep the local record only. A ticket ID alone grants no permission to write. Check permission to comment and permission to change status separately. Neither grants the other. If access or permission is missing, save a dated draft and the intended status as pending. After a partial update, record what succeeded and retry only the missing step. The launch scripts never contact a tracker.
 
@@ -205,6 +217,10 @@ For engineering lanes, the coordinator applies this rule on every run, including
 4. When all prerequisites hold, authorized routines and workflows automatically mark each eligible draft ready for review. Confirm the resulting state and head before recording it. Skip an already-ready PR. Readiness grants no approval or merge authority. All existing gates still apply.
 
 If any prerequisite is missing, stale or failing, keep the PR in draft. Follow the [closed loop](#part-4-the-closed-loop). Restore missing evidence, repeat stale verification and repair failures before retrying. Respect owner stops and record any permission or access only the owner can supply.
+
+**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate.
+
+**Label every visual.** Say what each screenshot, clip or mock-up is: a **real signed-in run**, a **staged preview**, a **local preview**, or a **proposed screen**. Only a real signed-in run on the named head counts as live proof. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body).
 
 #### Evidence in the PR body
 
@@ -428,7 +444,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 
 - **Run every check, not only the one that failed.** A fix can break something else.
 - **One place records every check.** A failure counts no matter which engine ran the check, and also if the next run passes. Give the executor the same recorder that the launcher uses, not the bare command. Run each required command separately. Keep its name, output and exit code even when a later command passes. In round 1 every failure counts. After both diagnoses, only the executor can reproduce a known failure before editing. Match the previous round by starting revision, check name, command with arguments, exit code and stable test and assertion details when available. Preserve raw output separately. Compare changed output for new cases before editing. Timing differences alone permit the fix. Run every check again afterwards. The coordinator checks that both plans explain the case.
-- **Loop as many times as it takes.** A new failure in lap 5 gets two new diagnoses, exactly like the first one.
+- **Loop as many times as it takes.** A new failure in lap 5 gets two new diagnoses, exactly like the first one. The one exception is the round rule: if the same finding is still open after three fix rounds, escalate it once to a different engine, and if it is still open after that engine's attempt, it is a [true gate](#42-what-returns-to-the-owner) for the human.
 - **Review every revision,** also one that already failed a check. The two verdicts can name a second fault that the check did not see.
 - **Change something in each repair lap.** A new failure during reproduction freezes the input before the edit. Review it and diagnose it first. If the same case fails again, each new diagnosis says why the last fix did not hold. Bring new evidence, another approach or another engine. The same attempt again is not a lap. A new regression test changes the revision. If it fails, freeze that revision for both reviews and two diagnoses before editing again. The [launcher](lane-templates.md) permits a fresh review of an unchanged edit only if both diagnoses disprove every review finding, confirm any environment repair and no real check failed on those bytes.
 - **Keep the check independent.** The session that made the fix never accepts it, and neither does a session that recommended it.
@@ -446,13 +462,15 @@ The cluster starts without a new instruction from the owner, and it talks only t
 A true gate is one of these:
 
 - the owner's round limit, spend cap or deadline is reached;
-- the next step sends something outside, merges, publishes, deletes or cannot be undone;
+- the next step merges, publishes, deletes, force-pushes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
+- the next step sends something outside or starts a paid run. The only exceptions are automatic chat replies and paid test runs that the owner's recorded standing authorization covers. Stay within all limits and caps.
 - the next step needs an approval, a login or access that only the owner can give;
-- a case proves that the owner's own requirements cannot all be true, and a second engine confirms it.
+- a case proves that the owner's own requirements cannot all be true, and a second engine confirms it;
+- the same finding is still open after three fix rounds and one attempt by a different engine. This is the end of the round rule in the [autonomous lane loop](autonomous-lane-loop.md). Ask the human (the owner) for a decision on that finding only, and keep other findings moving.
 
 Before you stop at a gate, finish every step that is not behind it. If a check still fails there, start with "Not ready". Name the cap or the missing access, and ask for that one thing. Do not add a menu of ways to live with the failure.
 
-"This is hard", "the engines disagree" and "my own round limit is reached" are not gates.
+"This is hard", "the engines disagree" and "my own round limit is reached" are not gates. The round rule is different: after three fix rounds on the same finding and one attempt by a different engine, a finding that is still open is a gate.
 
 ### 4.3 Round limits and expiry
 
@@ -460,7 +478,7 @@ Ask who set the limit.
 
 | Limit | Set by | When it is reached |
 |---|---|---|
-| Number of rounds | Coordinator | A checkpoint. Save the state, change the approach, write the reason and the next checkpoint, and continue. Nobody has to approve this. |
+| Number of rounds | Coordinator | A checkpoint. Save the state, change the approach, write the reason and the next checkpoint, and continue. Nobody has to approve this. The round rule still applies: a finding still open after three fix rounds goes once to a different engine, then to the human if still open. |
 | Expiry of a lane or a timer | Coordinator | A checkpoint. The timer ends. The coordinator reads the state and starts the next period with a written reason. A timer never renews itself. |
 | Deadline, spend cap or number of rounds | Owner | A true gate. Start nothing new, save the state, and ask. A stage that already runs may end. To stop it at once, end its terminal session. |
 
@@ -478,15 +496,18 @@ A brief's author line counts as a written source for limits the author introduce
 | A stage ended in a few seconds with no result | Wrong command-line tool, wrong model name or no login | Fix the cause, then start a new stage name |
 | Exit code 0, and an empty or unchanged result | The tool ended without a new answer | It failed, and the run record says so. Do not read the old text as the answer. |
 | The executor stops after a new failed check | The failed revision still needs both reviews | Keep the recorded diff. Restore those exact bytes if needed. Resume with `START=review`. Finish both reviews and obtain both diagnoses before another edit. Ignore any stale executor report. |
-| A check fails or a reviewer says "revise" | The work is not finished | Start any missing reviews. Finish both before diagnosis, as in part 4. Do not ask the owner what to do. |
-| The same case fails again after a fix | The diagnosis was wrong | The cluster runs again. Each new diagnosis says why the last fix did not hold. |
-| The coordinator's round limit or expiry is reached | A checkpoint | Change the approach, write the reason, and continue |
+| A check fails or a reviewer says "revise" | The work is not finished | Start any missing reviews. Finish both before diagnosis, as in part 4. Do not ask the owner what to do, unless the round rule has reached the human. |
+| The same case fails again after a fix | The diagnosis was wrong | The cluster runs again. Each new diagnosis says why the last fix did not hold. After three fix rounds on the same finding, escalate once to a different engine; if it is still open after that, ask the human. |
+| The coordinator's round limit or expiry is reached | A checkpoint | Change the approach, write the reason, and continue. The round rule still applies to a finding that stays open. |
 | The owner's round limit, spend cap or deadline is reached | A true gate | Save the state and ask for that one thing. After approval, use the [restart command](lane-templates.md) recorded in `STATUS.md`. |
 | Two planners disagree | A missing fact, or a real trade-off | Run the cheapest check that settles it, then use the rule |
 | An engine holds because of the brief | The brief is stricter than the owner | Reassess, as in part 2.4 |
 | A verdict is missing, says "cannot judge" or names another revision | Missing evidence, or an old prompt | Repair the evidence and start both reviews again under new names. Do not change the work. |
 | A reviewer accepted, and then a file changed | The verdict covers the old revision | Review the new revision |
 | A draft has passing local checks but the remote head or stack changed | The live evidence covers an older revision | Keep it in draft. Repeat the [readiness checks](#ready-for-review) for the latest heads. |
+| A worker was interrupted, for example the machine dropped or the session ended | It may have left partial work or a sub-run still going | Resume from live state: the process list, the run folders and `git log`. If a sub-run is still going, keep watching it instead of starting a duplicate. Continue from the last finished step; do not redo finished work. |
+| A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | For read-only commands, keep that word out, for example by filtering on another field. Never use this to get a real merge past the hook. |
+| A command or tool fails while reading a very large file | The file is too large for one read | Read large files in smaller pieces. |
 | The live state moved after the plan | Somebody else pushed or changed it | Stop, read it again, and plan that step again |
 | One planner failed and cannot run again | Its engine or login is not available | Start a new session of another engine as the second planner. After a failed check, make no fix with one diagnosis. |
 | The planner failed and the executor started anyway | The chain does not check exit codes | Stop the executor and fix the chain |

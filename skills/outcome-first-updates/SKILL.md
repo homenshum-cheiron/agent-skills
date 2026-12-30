@@ -21,9 +21,17 @@ Tell the reader what changed and what they need to do, not how many agents were 
   - Look values up live. If a version, price, or status was not checked this time, write "not verified" with the last-known value and its date.
   - For a large sweep (disk, logs, traces, a pull-request list), say in two or three sentences how it was done and its caveats, such as truncation or a size filter.
   - For an owner who reads later, use a checklist: each open item has an owner and a next action. List the decisions needed separately, each with its options and the default if nobody answers.
-- Humans send. Draft the recipient, the channel, and the full body, then stop. For a short ask, use a warm specific question, optional details, and two short bullets. A declined or blocked send is final. Do not retry it through another tool, script, or account. Loading this skill does not grant permission to send, tag, publish, or change pull-request state.
+- Humans send. Draft the recipient, the channel, and the full body, then stop. For a short ask, use a warm specific question, optional details, and two short bullets. A declined or blocked send is final. Do not retry it through another tool, script, or account. Loading this skill does not grant permission to send, tag, publish, or change pull-request state. The one exception is a recorded standing authorization from the owner, and it covers only automatic replies in a named work chat cluster. It applies only if the authorization names the cluster, channels, end date, excluded topics and do-not-contact list, and only before that end date. These replies never answer on commitments, scope, money, hiring, legal or customer topics; flag those to the owner. Report every send to the owner. Every other send stays a draft.
 
-For a saved report, page or long write-up, pick one document shape and validate existing reports against it; see [report shape and validation](references/report-shape.md).
+For a short progress update across several lanes, use this succinct status shape, unless the thread already uses its own shape:
+
+- Open with one or two plain-English sentences of background for each lane.
+- Group lanes under ✅ (done or on track) and 🟡 (in progress or waiting), with nested bullets.
+- Give one short line per pull request: its link, its ticket ID and its exact status or blocker.
+- End with a compact **Dates** section.
+- Keep it friendly and readable at a fifth-grade level, with no filler.
+
+For a saved report, page, long write-up, deck, artifact or video, see [report shape and validation](references/report-shape.md), which also holds the short-form reporting rules.
 
 For a reader who scans many reports on a small screen, a short confirmation followed by an outline of seven-word bullets can replace the usual reply; see [acknowledge, then a nested report](references/ack-then-nested-report.md) and its checker. It is one optional shape, and a reply shape that the destination project names still governs.
 

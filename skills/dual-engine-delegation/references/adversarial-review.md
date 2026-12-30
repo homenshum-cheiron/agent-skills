@@ -12,6 +12,10 @@ The reviewer's job is to find the reason this should not be pushed. An agreeable
 
 Leave out the writer's conclusion. Ask for it only after the first findings are written.
 
+**Report-only review.** The checking agent runs in report-only mode. Tell it: "Report any issues. Don't edit the files." It lists what it finds and changes nothing.
+
+**Concrete yes/no checks.** The review brief asks concrete yes/no checks tied to the user outcome, instead of a general "review this". The reviewer still works through the checks below and reports any other problem it finds. For example: "Is the button above the photo on mobile? Does it open /book?" Each check names what the user should see or be able to do, so the answer can be checked against the running result.
+
 ## What to look for
 
 | Trap | Question | Small example |

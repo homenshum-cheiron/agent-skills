@@ -39,6 +39,14 @@ See the [worked example](examples/worked.md).
 - A cloned voice needs the speaker's consent for this use, recorded with their name and the date. The `shape` check refuses a cloned voice without it.
 - The reference recording of a person's voice is personal data. It stays outside the work folder and outside every repository. The story file never names it.
 - Say in the clip's description that the voice is synthetic.
+- For how an AI voiceover should sound, see [natural voice](references/natural-voice.md).
+
+## Story shape and pacing
+
+- Open with a layered hook: the topic, then a confident claim, then the payoff for the viewer, then a number, then credibility. The claim and every number must be true and checked.
+- Lead with the result, and tell a short story: the problem, what was done, and the result.
+- Pace the clip like a loading bar: a fast start with the result, a slower middle for the detail and evidence, and a fast finish with a quick recap.
+- Talk like a person, use simple words, open on a strong visual, and keep the visuals changing.
 
 ## Limits
 

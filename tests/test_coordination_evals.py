@@ -3670,5 +3670,34 @@ When it stops, it adds a line to the checklist.
         self.assert_prose(metric, "routine.md", ("end: until done",))
 
 
+
+class RoundRuleConsistency(unittest.TestCase):
+    """The reference answer and rubric must carry the same round-rule exception everywhere."""
+
+    TASK = Path(__file__).resolve().parents[1] / "skills" / "dual-engine-delegation" / "evals" / "messy-multi-lane-handoff"
+    PHRASE = "three fix rounds"
+
+    def solved(self):
+        folder = tempfile.TemporaryDirectory(prefix="round rule ")
+        self.addCleanup(folder.cleanup)
+        ws = Path(folder.name) / "ws"
+        shutil.copytree(self.TASK / "environment", ws)
+        subprocess.run(["bash", str(self.TASK / "solution" / "solve.sh")], cwd=ws, check=True)
+        return ws
+
+    def test_reference_answer_carries_the_exception_in_every_output(self):
+        ws = self.solved()
+        checklist = (ws / "handoff" / "CHECKLIST.md").read_text()
+        routine = (ws / "handoff" / "routine.md").read_text()
+        record = json.loads((ws / "handoff" / "handoff.json").read_text())
+        self.assertIn("except when the round rule reaches the human", checklist)
+        self.assertIn("one attempt by a different engine; then ask the human", routine)
+        self.assertTrue(any(self.PHRASE in item for item in record["needs_person"]), record["needs_person"])
+
+    def test_rubric_names_the_exception(self):
+        rubric = (self.TASK / "tests" / "rubric.md").read_text()
+        self.assertIn("except a finding still open after three fix rounds", rubric)
+
+
 if __name__ == "__main__":
     unittest.main()

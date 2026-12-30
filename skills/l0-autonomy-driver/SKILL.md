@@ -48,6 +48,7 @@ When driving local CLI/tmux coding agents:
    - If all lanes move cleanly and nothing material changed, stay quiet.
    - Post a checkpoint only on real milestones, course corrections, wave completions, or new physical locks.
 3. Pause or delete the routine once autonomous work is 100% done (only physical locks or human-only sign-offs remain).
+4. A multi-hour all-lanes drive uses a short-lived supervisor that restarts stalled lanes from live state and wakes the owner only at milestones.
 
 ## 6. Verify-Before-Delete Ops Hygiene
 

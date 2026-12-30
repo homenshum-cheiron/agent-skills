@@ -14,6 +14,8 @@ A brief that only lists steps produces a worker that follows the steps and misse
 3. **Guardrails.** Only the limits that really matter: what not to touch, what not to send, what must stay local. Write each one as you would to a colleague, with a `because`. Soften words like "critical" and "you must"; they tend to make a model overdo the rule.
 4. **Done means.** A few checks or examples the worker can run. Each check should be pass or fail, and should point at a source or command. Tell the worker not to stop until every check passes, and to report each one.
 
+When a lead writes briefs for workers on a feature drive, make sure each brief also names five things: the user outcome, the test case, the expected result, the failure case, and the proof the worker brings back.
+
 When you cannot fill the four parts yet, interview the requester until you can, then write the brief and lint it. Do not dispatch a half-filled brief.
 
 If a previous run was bad, treat that as feedback on the brief: say what was off, why, and what good looks like, then re-dispatch the fixed brief rather than chaining "also fix X" follow-ups.

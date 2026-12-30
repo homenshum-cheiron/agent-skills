@@ -15,6 +15,8 @@ The numbers are illustrations. Measure your own machine. A machine that is swapp
 
 Read the state before you start a worker, for example with `df -h .`, `uptime`, and `vm_stat` or `free -m`.
 
+**When the pre-start check is red.** A pre-start check fails when free disk is below the machine's limit or too many agent processes are already running. While it is red, small read-only checks may still run, such as recounting results, reading logs, or diagnosing without writes or heavy installs. Builds, full test suites and paid runs wait until the check passes. Stop any running job if free disk falls below a lower hard-stop level that you set before the run. Small read-only checks are the one exception to the limits in the table above.
+
 ## Rank the lanes
 
 1. The lane a person is waiting for.
