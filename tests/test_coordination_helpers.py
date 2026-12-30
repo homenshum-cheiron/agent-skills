@@ -1001,9 +1001,36 @@ esac
         (lane / "lane.sh").write_text(script)
         return lane
 
+    # Bash cannot trap or reset a signal that was ignored when it started, and a
+    # blocked signal stays pending. Reset both in the child before exec, because
+    # Python only restores SIGPIPE, SIGXFZ and SIGXFSZ.
+    START_LANE = (
+        "import os, signal, sys\n"
+        "for sig in (signal.SIGHUP, signal.SIGINT, signal.SIGTERM):\n"
+        "    signal.signal(sig, signal.SIG_DFL)\n"
+        "    signal.pthread_sigmask(signal.SIG_UNBLOCK, (sig,))\n"
+        "os.execvp('bash', ['bash', sys.argv[1]])\n"
+    )
+
     def start(self, lane, **env):
-        return subprocess.Popen(["bash", str(lane / "lane.sh")], cwd=lane.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-                                start_new_session=True, env={**self.env, "PATH": "%s:%s" % (lane.parent / "bin", os.defpath), **env})
+        run = subprocess.Popen([sys.executable, "-I", "-c", self.START_LANE, str(lane / "lane.sh")],
+                               cwd=lane.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                               start_new_session=True, env={**self.env, "PATH": "%s:%s" % (lane.parent / "bin", os.defpath), **env})
+        self.addCleanup(self.stop_lane, run)
+        return run
+
+    def stop_lane(self, run):
+        if run.poll() is None:
+            try:
+                os.killpg(run.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            try:
+                run.communicate(timeout=5)
+            except (subprocess.TimeoutExpired, ValueError, OSError):
+                pass
+        if run.stdout:
+            run.stdout.close()
 
     def launch(self, lane, **env):
         run = self.start(lane, **env)
@@ -2417,6 +2444,7 @@ esac""" % first)
                     time.sleep(0.05)
                 os.killpg(run.pid, signal.SIGHUP)
                 run.communicate(timeout=20)
+                self.assertIsNotNone(run.returncode)
                 self.assertEqual(self.states(lane)["final-" + first], "completed")
                 self.assertEqual(self.launch(lane, START="review", TRY="b"), 1, self.output)
                 log = lane / "failures-1.txt"
@@ -2972,12 +3000,11 @@ case "$STAGE" in execute-2) touch "$HOME/fail"; bash "$LANE_DIR/lane.sh" check; 
     def test_ending_the_terminal_session_stops_active_engines(self):
         lane = self.lane_folder('case "$STAGE" in plan-*) echo $$ > "$LANE_DIR/up-$STAGE"; exec sleep 30 ;; esac')
         run = self.start(lane)
-        self.addCleanup(run.stdout.close)
         wait_until = time.monotonic() + 20
         while len(list(lane.glob("up-*"))) < 2 and time.monotonic() < wait_until:
             time.sleep(0.05)
         os.killpg(run.pid, signal.SIGHUP)
-        run.wait(timeout=20)
+        run.communicate(timeout=20)
         while len(list(lane.glob("*.run.json"))) < 2 and time.monotonic() < wait_until:
             time.sleep(0.05)
         self.assertEqual(self.states(lane), {"plan-astra": "failed", "plan-fable": "failed"})
@@ -2987,6 +3014,25 @@ case "$STAGE" in execute-2) touch "$HOME/fail"; bash "$LANE_DIR/lane.sh" check; 
                 for _ in range(100):
                     os.kill(int(path.read_text()), 0)
                     time.sleep(0.05)
+
+    def hangup_with_parent_sighup(self, ignore=False, block=False):
+        previous = signal.getsignal(signal.SIGHUP)
+        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
+        try:
+            if ignore:
+                signal.signal(signal.SIGHUP, signal.SIG_IGN)
+            if block:
+                signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGHUP})
+            self.test_ending_the_terminal_session_stops_active_engines()
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, previous_mask)
+            signal.signal(signal.SIGHUP, previous)
+
+    def test_hangup_stops_engines_when_the_parent_ignores_sighup(self):
+        self.hangup_with_parent_sighup(ignore=True)
+
+    def test_hangup_stops_engines_when_the_parent_blocks_sighup(self):
+        self.hangup_with_parent_sighup(block=True)
 
     def test_brief_template_and_example_brief_pass_the_worker_brief_lint(self):
         for path in (SKILL / "references" / "lane-templates.md", SKILL / "examples" / "three-engine-lane.md"):
