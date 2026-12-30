@@ -140,9 +140,19 @@ Poll on a timer that fits the work. Tell the owner about milestones as plain fac
 
 Choose one writer per ticket in the issue tracker (for example, Jira). At each cluster milestone and on every recurring run, the coordinator or its designated routine checks each linked ticket against the lane files.
 
-1. **Check what changed.** Work started, a pull request opened or changed at a verified revision, an independent cold review (a fresh session judging the exact revision) passed, or a blocker appeared or cleared. Check the last update first. A retry or poll with no new facts gets no comment.
+1. **Check what changed.** A drive comments on a linked ticket on every run that brought real progress on it, not only at milestones. Real progress is a push, a pull request change, a review verdict, a test or measurement result, a worker that started, finished or crashed, a fix round opened or closed, a blocker found or cleared, or a decision. Check the last comment first, so you never post a duplicate. A retry or poll with no new facts gets no comment.
 2. **With permission, update each affected ticket once.** Use the project's status for the actual state. Correct a stale status even if the comment already exists. For a shared ticket, check all linked lanes before marking it done. Passing review alone proves neither merge nor release.
 3. **Keep the comment short.** `<date and zone> | Antecedent: <prior state> -> Action: <what changed> -> Advancement: <verified result or blocker and next step>`. Link the exact pull request and commit when available, or the run, check or review evidence. Share only material the ticket audience may see.
+
+**Tracker often, chat selective.** Ticket comments follow the rule above: often, on every run with real progress. Chat messages to teammates, in Slack or a similar tool, are selective:
+
+- Answer a direct question promptly.
+- Send anything proactive only when the writer's top-ranked timing option says now. The writer lists two or three options, such as now, a named later time, or skip, each with its reason.
+- Good moments are a real result the reader cares about, a blocker the reader can act on, or a time that was promised.
+- Do not send routine progress chatter, anything late at night in the reader's time zone, or anything hours after the last message when nothing new happened.
+- Never promise work on pull requests the agents are barred from touching.
+
+Every send still follows the send rules above.
 
 Never invent a ticket, revision, result or transition. If no ticket is linked, keep the local record only. A ticket ID alone grants no permission to write. Check permission to comment and permission to change status separately. Neither grants the other. If access or permission is missing, save a dated draft and the intended status as pending. After a partial update, record what succeeded and retry only the missing step. The launch scripts never contact a tracker.
 

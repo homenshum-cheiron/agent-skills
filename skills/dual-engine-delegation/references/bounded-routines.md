@@ -4,7 +4,7 @@ A routine is a loop that somebody else can predict: it has a trigger, checkpoint
 
 ## On every run
 
-Read the ticket IDs in the brief or checklist. Compare each lane's evidence with its last [ticket update](coordination-protocol.md#ticket-updates), including on the final run. If the routine owns updates and has permission, sync the status and add a dated Antecedent -> Action -> Advancement comment with links for each new milestone. Leave no comment on a no-op or a milestone the coordinator already reported. Hand off the last confirmed update and any pending draft when the timer stops.
+Read the ticket IDs in the brief or checklist. Compare each lane's evidence with its last [ticket update](coordination-protocol.md#ticket-updates), including on the final run. If the routine owns updates and has permission, sync the status and add a short dated Antecedent -> Action -> Advancement comment with verified links and what is next on every run that brought real progress on the ticket, not only at milestones. Check the last comment first, so you never post a duplicate. Leave no comment on a no-op or on progress the coordinator already reported. Hand off the last confirmed update and any pending draft when the timer stops.
 
 For each engineering pull request (PR), apply the [ready for review rule](coordination-protocol.md#ready-for-review), even on a run with no new push. Once delegated multi-engine pre-review, live quality assurance and all required checks pass, verify live evidence for the latest PR or stack heads in the PR body and artifacts. Authorized routines automatically mark the draft ready for review and confirm the transition. Keep missing, stale or failing cases in draft and resume the closed loop. Respect human-only reviewer fields and all approval and merge gates.
 
@@ -117,7 +117,7 @@ On every run:
 3. **Write worker briefs as the lead.** Each brief names five things: the user outcome, the test case, the expected result, the failure case, and the proof to bring back. See the worker-brief skill, if you have it, for the brief shape.
 4. **Have a different model check the builder's work.** The builder never signs off its own change.
 5. **Limit workers per machine.** Set the limit from the machine's load and memory, and queue the rest. See [resource hygiene](resource-hygiene.md).
-6. **Keep the tickets current.** The drive owns its tickets and updates them at each milestone, as in [ticket updates](coordination-protocol.md#ticket-updates).
+6. **Keep the tickets current.** The drive owns its tickets and updates them on every run with real progress, as in [ticket updates](coordination-protocol.md#ticket-updates). Chat messages to teammates stay selective; see [tracker often, chat selective](coordination-protocol.md#ticket-updates).
 
 Stop at the end date, or earlier when every row is done or only true gates remain. Report the scoreboard at milestones.
 
