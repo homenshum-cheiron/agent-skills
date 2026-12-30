@@ -82,7 +82,7 @@ Retries never erase failures. Never weaken, skip or relabel checks. Return only 
 
 ### Review
 
-Follow repository gates. [Review](references/adversarial-review.md) each revision. After focused tests pass, fast-forward push your draft; if a worker cannot, the orchestrator verifies and pushes. Never push to approved PRs or fill human-only fields.
+Follow repository gates. [Review](references/adversarial-review.md) each revision. After focused tests pass, fast-forward push your draft; if a worker cannot, a branch-authorized orchestrator pushes ([safe-push](references/bounded-routines.md#5-and-6-review-and-push)). Never push to approved PRs or fill human-only fields.
 
 Authorized routines [automatically mark drafts ready for review](references/coordination-protocol.md#ready-for-review) once delegated multi-engine pre-review, live quality assurance and all required checks pass, except a live check that cannot run until merge, which is listed as blocked and never counted as passed. Record live evidence for the latest heads. Missing or stale items keep drafts in repair.
 

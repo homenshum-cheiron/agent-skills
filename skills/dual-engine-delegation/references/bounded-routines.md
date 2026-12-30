@@ -67,7 +67,7 @@ Then check parity: same input, same output, same errors. A faster result with a 
 
 Keep these safe-push conditions in every case:
 
-- you own the branch, or it was handed to you through an authorized handoff, and its pull request is still a draft;
+- you own the branch, it was handed to you through an authorized handoff, or project rules let you push it; and its pull request is still a draft;
 - the remote has not moved since you last read it, so the push is a fast-forward;
 - the project's own required checks are respected.
 
