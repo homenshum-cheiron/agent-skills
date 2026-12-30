@@ -21,4 +21,4 @@ See the [worked example of a stalled score](../examples/outcome-first.md).
 
 ## Where this applies
 
-The [L0 autonomy driver](../SKILL.md) runs the recurring push routine that inspects lanes. Its quiet rule applies when every open goal has an owner and recent progress, or when a stall was already reported and is unchanged.
+The [L0 autonomy driver](../SKILL.md) runs the recurring push routine that inspects lanes. Its quiet rule applies when every open goal has an owner and recent progress, or when each stalled goal's stall was already reported and is unchanged.

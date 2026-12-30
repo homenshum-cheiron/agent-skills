@@ -4,7 +4,7 @@ description: "Use this when orchestrating a multi-lane engineering or research m
 ---
 # L0 Autonomy Driver
 
-Orchestrate a multi-lane engineering or research mission end to end at L0, or, when authorized, monitor and correct an existing orchestrator and its L1 workers, so work reaches root-cause resolution and explicit done criteria. Act as a human-facing harness and deliver visual reports.
+Orchestrate a multi-lane engineering or research mission at L0, or, when authorized, monitor and correct an existing orchestrator and its L1 workers, so work reaches root-cause resolution and explicit done criteria. Act as a human-facing harness and deliver visual reports.
 
 ## 1. Human-Facing Harness (Coach the Operator)
 
@@ -45,8 +45,8 @@ When driving local CLI/tmux coding agents:
 1. For any active mission or oversight assignment, start a bounded push routine (`@every 5m`, explicit `expiresAt`).
 2. Each run, inspect every orchestrator, L1 lane owner, and active worker:
    - If a lane paused with non-gated work left, deferred a confirmed root-cause bug to "protect green", or skipped post-fix clip review, intervene with concrete next steps.
-   - Stay quiet when lanes and open goals progress, or a reported stall is unchanged ([outcome first](references/outcome-first.md)).
-   - Post a checkpoint only on real milestones, course corrections, wave completions, or new physical locks.
+   - Stay quiet only if each open goal progresses or its stall is reported and unchanged ([outcome first](references/outcome-first.md)).
+   - Post a checkpoint only on real milestones, course corrections, wave completions, new goal stalls, or new physical locks.
 3. Pause or delete the routine once autonomous work is 100% done (only physical locks or human-only sign-offs remain).
 4. A multi-hour drive uses a short-lived supervisor that restarts stalled lanes from live state and wakes the owner only at milestones. Keep a [companion desktop agent](references/companion-agent.md) in the loop.
 
