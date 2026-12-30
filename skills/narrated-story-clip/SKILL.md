@@ -47,6 +47,7 @@ See the [worked example](examples/worked.md).
 - Lead with the result, and tell a short story: the problem, what was done, and the result.
 - Pace the clip like a loading bar: a fast start with the result, a slower middle for the detail and evidence, and a fast finish with a quick recap.
 - Talk like a person, use simple words, open on a strong visual, and keep the visuals changing.
+- An edited narrated clip explains a result. It cannot replace a required live recording or a missing check. Show the payoff within two or three seconds, keep explanatory slides apart from unframed product footage, and never present separate examples as one live run.
 
 ## Limits
 

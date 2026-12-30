@@ -2,7 +2,7 @@
 
 Use this when a pull request (PR) needs visual proof of its claims. Define the proof before building, reuse existing walkthroughs, capture from the best reachable source, publish on the current head, and keep the gaps owned until they close.
 
-Waiting for merge before any capture is not the rule. Capture the best pre-merge proof now. If the change cannot reach the live development site until it merges, record the exact post-merge live check and capture that check once it deploys. A pre-merge capture is not live proof of a surface that is still unreachable. Keep candidate, reviewed, landed, deployed and live-verified as separate facts.
+Waiting for merge before any capture is not the rule. Capture the best pre-merge proof now. If the change cannot reach the live development site until it merges, record the exact post-merge live check and capture that check once it deploys. A pre-merge capture is not live proof of a surface that is still unreachable. A merged pull request is not live proof. Green CI is not live proof. Keep candidate, reviewed, landed, deployed and live-verified as separate facts. Only the lead publishes evidence.
 
 ## 1. Define it up front
 
@@ -56,7 +56,7 @@ Use a dedicated signed-in browser profile or the project's approved capture tool
 
 ## 6. Publish and verify
 
-Put the proof in the PR body, stamped to the head commit. Then reopen the PR and confirm that each image, clip and link loads. When the head moves, re-stamp the proof on the new head. Keep a per-PR evidence gap list of every claim whose proof is missing, stale or blocked.
+Only the lead publishes evidence. Put the proof in the PR body, stamped to the head commit. Then reopen the PR and confirm that each image, clip and link loads. When the head moves, re-stamp the proof on the new head. Keep a per-PR evidence gap list of every claim whose proof is missing, stale or blocked. A merged pull request or a green CI run does not replace this proof.
 
 ## 7. Own it every run
 
@@ -70,7 +70,7 @@ Do not mark a PR ready while required proof is missing. Required proof that can 
 
 ## 8. Delegate it
 
-The orchestrator reads the gap list each run. The lead model writes the evidence plan into each brief. A worker captures and publishes the proof. A different model reviews it. The orchestrator applies any PR body edit the worker is not allowed to make, and reports what was captured and what is still blocked.
+The orchestrator reads the gap list each run. The lead model writes the evidence plan into each brief. A worker captures the proof and returns it to the lead. Only the lead publishes evidence. A different model reviews it. The orchestrator applies any PR body edit the worker is not allowed to make, and reports what was captured and what is still blocked.
 
 **Split by cost.** Capturing evidence is execution work, so keep it fast and token-efficient. One strong lead model oversees: it hands capture tasks to cheaper, faster workers, reviews what they return, records and updates the results, and keeps coordinating and re-delegating until the work is done or blocked, then reports back. This is a temporary split for capture, not a permanent cheap lane. A smaller listed model fits because the evidence plan and the verifier are already clear.
 
@@ -80,6 +80,25 @@ Before capturing, find the existing walkthrough, previews and evidence for this 
 
 If this repository's `explain-a-code-change` or `narrated-story-clip` skill is loaded, use that skill for the walkthrough shape. Do not start a second walkthrough when a shared page already exists.
 
+**Gather, sort, clean, put back.** Use this when existing material is scattered.
+
+1. **Gather** existing material into one private index with one overview. Reuse verified evidence before recording more.
+2. **Sort** by user journey, feature and task. Tag each item with its owner, source, revision, environment, date, dependencies and claim.
+3. **Clean** the active view by archiving duplicates, stale items, broken references and unsuitable captures. Keep every original. Log the reason and replacement. Have a reviewer check the decisions.
+4. **Put back** verified items in the existing authorized locations. Keep the overview short and open details on demand. Preserve versions and access settings. Check that the intended audience can open each item. Never publish private material through public services or upload it to external renderers. Only the lead publishes.
+
+**Interactive walkthroughs.** Show the goal and one case, one connected stage map, and one stage at a time. Put the real screen beside a compact trace. Include human review and handoff, then return to the map. Support keyboard use, visible focus, reduced motion, and return to the prior place.
+
+## 10. Narrate what the evidence shows
+
+Use this step when a narrated clip is authorized. Keep the original recording and every earlier evidence, review and approval requirement. An edited clip explains a result. It cannot replace a required live recording or a missing check.
+
+1. **Choose one user problem.** Find the latest relevant recording. Preserve every version. Match each scene to its source, date, exact revision, environment and observed result. Compare the same task and inputs before and after. Keep a continuous recording of the final verified run, including success and failure evidence.
+2. **Show the payoff within two or three seconds.** Give enough background for a newcomer. Explain the problem, show the actions, then the result and the decision a person still makes. Start quickly, slow down for proof and finish briefly. Let the evidence determine the length.
+3. **Orient the viewer.** Keep useful explanatory slides separate from genuine, unframed product footage. Show the whole screen first, then enlarge one marked detail. Keep the source and relevant conditions visible. Label the input, action, outcome and missing evidence. Mark previews, local tests, simulated examples, proposals, older recordings, time jumps and changes of case. Never present separate examples as one live run.
+4. **Make speech easy to follow.** Use short conversational sentences and define unfamiliar words once. Use only an authorized voice. Generate narration locally and keep recordings and reference material private. Match the final speech with white captions on consistent dark bars. Use up to two short lines clear of the evidence. End with a brief dated card for progress, checks and remaining limits. If the `narrated-story-clip` skill is loaded, also follow its story-file, timing and natural-voice rules.
+5. **Check the finished clip.** Before export, confirm permissions, factual scope, privacy, readability, caption timing, pronunciation and audio levels. Open the exported file and watch it with sound from beginning to end. Check the duration, picture, speech, pauses, synchronization and final card. Record the reviewer, receipts and any gaps. Separate direct observations, reports, skipped checks, failures and untested work. Never count a skipped check as passed. Only the lead publishes the finished clip.
+
 ## Synthetic example
 
-PR 18 claims that two exports keep their time zones. The brief lists that claim, a before and after screenshot of the two files, the development site, the export steps, and the expected local dates. Before capture, the worker finds the project's existing export walkthrough and reuses its preview. The change is on a branch preview, so the worker captures the preview, labels it **staged preview** on commit `a1b2c3d`, stores it in the PR 18 folder with an index row, and records the post-merge live check on the development site. The older preview stays in the folder, marked replaced. The reviewer answers no to "is this live proof?" One strong lead hands the capture to a cheaper worker, reviews the returned preview, and re-delegates until the gap is blocked on deploy. The orchestrator puts the staged proof and the gap in the PR body, reports the capture, and leaves the live check blocked until deploy.
+PR 18 claims that two exports keep their time zones. The brief lists that claim, a before and after screenshot of the two files, the development site, the export steps, and the expected local dates. Before capture, the worker finds the project's existing export walkthrough and reuses its preview. The change is on a branch preview, so the worker captures the preview, labels it **staged preview** on commit `a1b2c3d`, stores it in the PR 18 folder with an index row, and records the post-merge live check on the development site. The older preview stays in the folder, marked replaced. The reviewer answers no to "is this live proof?" One strong lead hands the capture to a cheaper worker, reviews the returned preview, publishes the evidence, and re-delegates until the gap is blocked on deploy. Green CI on `a1b2c3d` is recorded as a check, not as live proof. The lead puts the staged proof and the gap in the PR body, reports the capture, and leaves the live check blocked until deploy.
