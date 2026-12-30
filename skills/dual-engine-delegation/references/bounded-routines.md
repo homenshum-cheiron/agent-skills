@@ -6,9 +6,13 @@ A routine is a loop that somebody else can predict: it has a trigger, checkpoint
 
 Read the ticket IDs in the brief or checklist. Compare each lane's evidence with its last [ticket update](coordination-protocol.md#ticket-updates), including on the final run. If the routine owns updates and has permission, sync the status and add a short dated Antecedent -> Action -> Advancement comment with verified links and what is next on every run that brought real progress on the ticket, not only at milestones. Check the last comment first, so you never post a duplicate. Leave no comment on a no-op or on progress the coordinator already reported. Hand off the last confirmed update and any pending draft when the timer stops.
 
-For each engineering pull request (PR), apply the [ready for review rule](coordination-protocol.md#ready-for-review), even on a run with no new push. Once delegated multi-engine pre-review, live quality assurance and all required checks pass, verify live evidence for the latest PR or stack heads in the PR body and artifacts. Authorized routines automatically mark the draft ready for review and confirm the transition. Keep missing, stale or failing cases in draft and resume the closed loop. Respect human-only reviewer fields and all approval and merge gates.
+For each engineering pull request (PR), apply the [ready for review rule](coordination-protocol.md#ready-for-review), even on a run with no new push. Once delegated multi-engine pre-review, live quality assurance and all required checks pass, verify live evidence for the latest PR or stack heads in the PR body and artifacts, except a live check that cannot run until merge, which is listed as blocked and never counted as passed. Authorized routines automatically mark the draft ready for review and confirm the transition. Keep missing, stale or failing cases in draft and resume the closed loop, except a live check that cannot run until merge, which is listed as blocked and never counted as passed. Respect human-only reviewer fields and all approval and merge gates. The destination project's declared gate still decides.
 
-Include [visual evidence](coordination-protocol.md#evidence-in-the-pr-body) where helpful. Sanitize it before public attachment. For approved, unheld PRs with green required checks, default to [automatic merge](coordination-protocol.md#automatic-merge) only when the owner explicitly authorizes that merge and repository rules permit it.
+Include [visual evidence](coordination-protocol.md#evidence-in-the-pr-body) where helpful. Sanitize it before public attachment. Each run, read each PR's evidence gap list, assign an owner to missing or stale proof, and start capture workers within capacity. Do not wait for merge before any capture. For approved, unheld PRs with green required checks, default to [automatic merge](coordination-protocol.md#automatic-merge) only when the owner explicitly authorizes that merge and repository rules permit it.
+
+If the owner has already decided a piece of work and capacity is free, dispatch it in this run.
+
+Keep a companion desktop agent in the loop. Each run, read its replies. On real progress, send one short update through a shared helper that takes a lock and keeps a dedupe log. Never block the run on that agent. This repository does not ship the helper, the lock or the log, and it does not grant permission to send.
 
 ## The sweep
 
@@ -19,7 +23,7 @@ Include [visual evidence](coordination-protocol.md#evidence-in-the-pr-body) wher
      3a. Worker A: candidate 1        3b. Worker B: candidate 2
 4. Five alternating pairs + identical output
 5. Adversarial review of the exact revision (recommended)
-6. Fast-forward push to a draft you own
+6. After focused tests pass, fast-forward push to a draft you own
 7. Mark eligible drafts ready for review, clean up, report, end the timer
      Reference: any failed check goes to the engine cluster, until the outcome passes
 ```
@@ -57,13 +61,13 @@ Then check parity: same input, same output, same errors. A faster result with a 
 
 ### 5 and 6. Review and push
 
-**Before a draft push.** Follow the project's review gates. If the project leaves the timing open, we recommend an independent [adversarial review](adversarial-review.md) that accepts the exact revision before you push. If you push first, say so in the summary.
+**Before a draft push.** Follow the project's review gates. After focused tests pass, push the commits to the worker's own draft pull-request branch as a fast-forward. If a worker's guard blocks that push, the orchestrator pushes only when it is authorized to push that branch (the worker handed the branch over, or the project lets the orchestrator push lane branches) and every safe-push condition below holds. Otherwise it keeps the commits and records the blocker. Review still happens on that revision. If you push before the recommended [adversarial review](adversarial-review.md), say so in the summary.
 
 **Before the closed loop finishes.** Each revision requires two independent reviews, even if a check fails. A draft push changes only the timing. Finish the loop only when all checks pass and both reviewers accept the same final revision.
 
 Keep these safe-push conditions in every case:
 
-- you own the branch, and its pull request is still a draft;
+- you own the branch, it was handed to you through an authorized handoff, or project rules let you push it; and its pull request is still a draft;
 - the remote has not moved since you last read it, so the push is a fast-forward;
 - the project's own required checks are respected.
 
@@ -130,7 +134,7 @@ On every run:
 1. Read the live state of each lane: running processes, run folders, branches, PR heads, checks and the scoreboard.
 2. Restart a stalled lane from that live state. Continue from the last finished step and do not redo finished work. If a sub-run is still going, keep watching it instead of starting a duplicate.
 3. Send failed checks and review findings back into the lane's fix loop. Apply the same round rule as the lane loop: a finding still open after three fix rounds goes once to a different engine, and then to the human if it is still open.
-4. Sync new or changed rules into the skills repository, in the skill that already covers that workflow, through the repository's normal branch, checks and review.
+4. Sync new or changed rules into the skills repository, in the skill and file that the affected runs actually read, through the repository's normal branch, checks and review.
 5. Wake the owner only at milestones. A true gate that only the owner can clear, such as an approval or access, counts as a milestone. So does a finding that reached the human under the round rule. Stay quiet when nothing material changed.
 
 End at the time limit. Save the state so a later supervisor can pick up without repeating work.

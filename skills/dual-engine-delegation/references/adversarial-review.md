@@ -50,6 +50,7 @@ Not checked: <list>
 ## With two reviewers
 
 - Start both on the same revision. Neither reads a verdict of the other on that revision, including through an earlier attempt, a shared engine log, a status file, a ticket comment or any summary of them. If one did, a fresh session replaces that review.
+- A second review uses a different model from the first. When a required top-tier reviewer is capped, the next strongest eligible model may stand in, as a separate independent review in a fresh session. A cheaper model does not count. Keep the required review count and the independence rules.
 - One accept and one revise is not a tie. Run the failing case that the finding names. The result decides.
 - A reviewer who changes the work becomes a writer. Two other sessions review that revision.
 - Before you publish, consider a cold review by sessions that took no part in planning or execution. See the [coordination protocol](coordination-protocol.md).

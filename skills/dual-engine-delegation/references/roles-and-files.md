@@ -52,7 +52,7 @@ Next checkpoint: <date, time, zone>, set by <role>, who then reads the state, wr
 ## Done when
 - [ ] <command or file, and the expected result>
 - [ ] Two independent reviewers accept the same revision.
-- [ ] For engineering pull requests (PRs), confirm delegated multi-engine pre-review, live quality assurance and all required checks passed. Check live evidence for the latest PR or stack heads in the PR body and artifacts. The authorized workflow automatically marks eligible drafts ready for review.
+- [ ] For engineering pull requests (PRs), confirm delegated multi-engine pre-review, live quality assurance and all required checks passed, except a live check that cannot run until merge, which is listed as blocked and never counted as passed. Check live evidence for the latest PR or stack heads in the PR body and artifacts. The authorized workflow automatically marks eligible drafts ready for review.
 
 ## May change / ask first
 - May change: <folders, branch pattern>

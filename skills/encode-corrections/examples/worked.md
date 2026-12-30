@@ -16,3 +16,5 @@ Before any further edit, a ledger line is appended. It cites the evidence and li
 ```
 
 The next session searches that ledger. A hit on `digest-retry-resend` is not the answer: the read follows `supersedes` to `digest-retry`, then reads R12, and only then answers. The March line is shown as history after the current rule. A reply that only repeated the correction in chat, or that answered from the first hit without following the link or reading the cited evidence, would have failed this skill.
+
+The overnight digest run loads the skill folder, not the chat. The new retry rule is also written into that skill, so the next run reads it. A pull-request comment alone would have left the run on the old rule.

@@ -94,9 +94,9 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 
 | Action | Rule |
 |---|---|
-| Reversible or draft work inside the brief | Carry out the top recommendation. Report it afterward. |
+| Reversible or draft work inside an already authorized task | For a private Tier 0 choice, or a choice inside a task the owner already authorized, pick the option that pushes progress, record the pick and the reason in a decisions file, and tell the owner. Every owner-only item goes to the owner; see the rows below and [section 4.2](#42-what-returns-to-the-owner). |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
-| Merge, publish, delete, force-push, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
+| Merge, publish, delete, force-push, spend above the cap, write to production, an unapproved shared-database write, or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. This list is an example, not a complete list. |
 | Send something outside or start a paid run | Wait for explicit approval of that exact action. The owner's recorded standing authorization can cover only [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) within its scope and [paid test runs](bounded-routines.md#paid-test-runs) within their caps. Silence, refusal or a missing reply gives no permission. |
 | An action the brief forbids | Do not do it. No number of engines can vote it in. |
 
@@ -212,15 +212,15 @@ The coordinator reads the live state once more before it repeats a claim to the 
 For engineering lanes, the coordinator applies this rule on every run, including after a restart. A pull request (PR) head is its latest remote commit. For a stack of dependent PRs, record each PR and its head together. The local launcher verifies a diff. Its exit code alone cannot establish remote readiness.
 
 1. Check the repository rules, owner limits and permission to mark the draft ready. Never push to an already-approved PR. Leave human-only reviewer designations untouched, including any reserved sign-off line in the PR body.
-2. Match the live heads to the revisions that passed delegated multi-engine pre-review, including both independent acceptances. Verify that all required checks passed. Run live quality assurance (QA) against those revisions in the authorized environment. Exercise the affected user path and compare the observed result with the expected result.
-3. Capture the live evidence in both the PR body and linked artifacts. Name the exact heads, environment, steps, outcome and links to the run, checks and reviews. Keep private material out. Before each transition, recheck the remote heads, draft state, permissions, reviews, live evidence and required checks. A changed stack member invalidates the stack evidence.
+2. Match the live heads to the revisions that passed delegated multi-engine pre-review, including both independent acceptances. Verify that all required checks passed. Run live quality assurance (QA) against those revisions in the authorized environment. Exercise the affected user path and compare the observed result with the expected result. If the change cannot reach that environment until merge, capture the best pre-merge proof, list the live check as blocked or outstanding, and do not count that live check as passed.
+3. Capture the live evidence in both the PR body and linked artifacts. Name the exact heads, environment, steps, outcome and links to the run, checks and reviews. Keep private material out. Before each transition, recheck the remote heads, draft state, permissions, reviews, live evidence and required checks. When the head moves, revalidate or recapture the proof before stamping the new head. A changed stack member invalidates the stack evidence.
 4. When all prerequisites hold, authorized routines and workflows automatically mark each eligible draft ready for review. Confirm the resulting state and head before recording it. Skip an already-ready PR. Readiness grants no approval or merge authority. All existing gates still apply.
 
-If any prerequisite is missing, stale or failing, keep the PR in draft. Follow the [closed loop](#part-4-the-closed-loop). Restore missing evidence, repeat stale verification and repair failures before retrying. Respect owner stops and record any permission or access only the owner can supply.
+If any prerequisite is missing, stale or failing, keep the PR in draft. Follow the [closed loop](#part-4-the-closed-loop). Restore missing evidence, repeat stale verification and repair failures before retrying. Respect owner stops and record any permission or access only the owner can supply. A change that cannot reach the live site until merge may be marked ready with the live check listed as blocked or outstanding, subject to the destination project's declared gate. Required live QA is never counted as passed before it is executed.
 
-**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate.
+**Feature clip.** A feature PR is ready for review only when it also has a full end-to-end clip walkthrough, recorded from a fresh signed-in session, of the user path on the latest head. A clip from an earlier commit, a clip that starts mid-flow, or a set of still screenshots does not meet this rule. Put the clip, or a link to it, in the PR body with the head it was recorded on. If the destination project declares its own readiness gate, follow that gate. Capture the clip as soon as a signed-in session can show the change. If that surface cannot show the change until merge, capture the best pre-merge proof now, list the live clip as blocked or outstanding, and do not count that clip as recorded. The PR may be marked ready with that clip listed as blocked or outstanding, subject to the destination project's declared gate. After deploy, capture the live clip.
 
-**Label every visual.** Say what each screenshot, clip or mock-up is: a **real signed-in run**, a **staged preview**, a **local preview**, or a **proposed screen**. Only a real signed-in run on the named head counts as live proof. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body).
+**Label every visual.** Label the source of every screenshot, clip or mock-up: a **live signed-in app**, a **live API or data check**, a **local run**, a **test screen with fake data**, a **staged preview**, or a **diagram**. Only a live signed-in app or a live API or data check on the named head counts as live proof. Never call a lower source live. A merged pull request or green CI is not live proof. Only the lead publishes evidence. Sanitize every visual before it is attached, as described under [evidence in the PR body](#evidence-in-the-pr-body). Define, capture, publish and verify the proof with the evidence loop in the `proof-before-review` skill, if you have it. Do not wait for merge before any capture.
 
 #### Evidence in the PR body
 
@@ -237,7 +237,7 @@ Before attaching or linking anything to a public PR, sanitize the text, images, 
 
 After readiness, the default next action is automatic merge through the repository’s merge queue or stack tool. First confirm explicit owner authorization for that merge and compliance with repository rules. Approval of the code alone grants no merge permission.
 
-1. Recheck each current head and its dependencies. Require all applicable approvals, green required checks, current evidence and no holds. Honor human-only sign-offs and owner stops.
+1. Recheck each current head and its dependencies. Require all applicable approvals, green required checks, current evidence and no holds. A live check listed as blocked until merge does not by itself block the merge, subject to the destination project's gate. Honor human-only sign-offs and owner stops.
 2. If any condition is missing, stale or unknown, do not enqueue. Record the blocker. If the owner reserved merging, leave it to the owner.
 3. Otherwise enable automatic merge through the authorized tool once. Never bypass a gate or push to an approved branch. Recheck after a head change. Record “queued” until the repository confirms the merge.
 
@@ -462,7 +462,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 A true gate is one of these:
 
 - the owner's round limit, spend cap or deadline is reached;
-- the next step merges, publishes, deletes, force-pushes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
+- the next step merges, publishes, deletes, force-pushes, writes to a shared database without approval, or cannot be undone. Always wait for the owner's explicit approval of that exact action.
 - the next step sends something outside or starts a paid run. The only exceptions are automatic chat replies and paid test runs that the owner's recorded standing authorization covers. Stay within all limits and caps.
 - the next step needs an approval, a login or access that only the owner can give;
 - a case proves that the owner's own requirements cannot all be true, and a second engine confirms it;
@@ -490,7 +490,7 @@ A brief's author line counts as a written source for limits the author introduce
 
 | What you see | Likely cause | Do this |
 |---|---|---|
-| Subscription capacity runs low | Multiple lanes may share a cap | [Check remaining units and reset times](capacity-and-resets.md). Save state before the reserve runs out. Never switch to paid usage. |
+| Subscription capacity runs low | Multiple lanes may share a cap | [Check remaining units and reset times](capacity-and-resets.md). Save state before the reserve runs out. No paid fallback or overflow without the owner's explicit approval. |
 | An advisor's file is empty and it has no run record | It is still working | Wait |
 | Initial login failed before the launcher saved `start.commit` | Setup did not finish | Fix the login. Restart round 1 at plan with `TRY=`. If a previously saved commit is missing, restore it first. |
 | A stage ended in a few seconds with no result | Wrong command-line tool, wrong model name or no login | Fix the cause, then start a new stage name |
@@ -506,6 +506,7 @@ A brief's author line counts as a written source for limits the author introduce
 | A reviewer accepted, and then a file changed | The verdict covers the old revision | Review the new revision |
 | A draft has passing local checks but the remote head or stack changed | The live evidence covers an older revision | Keep it in draft. Repeat the [readiness checks](#ready-for-review) for the latest heads. |
 | A worker was interrupted, for example the machine dropped or the session ended | It may have left partial work or a sub-run still going | Resume from live state: the process list, the run folders and `git log`. If a sub-run is still going, keep watching it instead of starting a duplicate. Continue from the last finished step; do not redo finished work. |
+| A worker's guard blocks a push to its own draft branch | The worker can commit, but it cannot publish | If the orchestrator is authorized to push that branch (a handoff from the worker, or project rules that let it push lane branches), it checks every [safe-push condition](bounded-routines.md#5-and-6-review-and-push), then pushes. Otherwise it records the blocker. Never force the push. |
 | A local safety hook blocks a shell command that contains the word "Merged", even a read-only one | The hook matches the word, not the action | For read-only commands, keep that word out, for example by filtering on another field. Never use this to get a real merge past the hook. |
 | A command or tool fails while reading a very large file | The file is too large for one read | Read large files in smaller pieces. |
 | The live state moved after the plan | Somebody else pushed or changed it | Stop, read it again, and plan that step again |
