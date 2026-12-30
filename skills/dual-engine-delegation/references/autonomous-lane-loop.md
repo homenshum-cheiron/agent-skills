@@ -19,7 +19,7 @@ flowchart TD
   F -->|"3 rounds,<br/>same finding"| E["Escalate this finding once<br/>to a different engine"]
   E -->|"Still the same finding<br/>after that engine's attempt"| HU["Escalate this finding<br/>to the human (the owner)"]
   F -->|"Same finding still open after<br/>the different engine's attempt"| HU
-  F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live dev testing done<br/>proof stamped to the head SHA in the PR body<br/>feature PR: end-to-end clip from a fresh signed-in session"}
+  F -->|No| G{"QA passes?<br/>two different models approve the latest commit<br/>live QA executed, or listed blocked if unreachable until merge<br/>proof revalidated on the head SHA in the PR body<br/>feature PR: live clip, or listed blocked if unreachable until merge"}
   G -->|"Needs a fix"| X
   G -->|"Not yet: only an approval,<br/>the live test or proof is missing"| Q
   G -->|"Yes: checks passed,<br/>ready allowed"| U["Step 5: Undraft"]
@@ -38,7 +38,7 @@ flowchart TD
   ROLES -.- L
 ```
 
-**In words:** A lane starts by gathering context, doing research and planning, including which PRs in its stack must run one after another and which can run side by side. Executors implement the plan. Quality assurance (QA) checks the result. Each finding goes back to a fix that follows the top recommendation, and QA runs again. If the same finding is still open after three fix rounds, the lane stops looping on it and escalates it once to a different engine. If that engine's attempt still leaves the same finding open, the lane escalates it to the human. QA passes only when two different models approve the latest commit, live testing on the development site is done, and proof stamped with the head commit is in the PR body. Then the draft is marked ready for review, and the lane drafts the stack review message from the top recommendation. A human is asked to review only after every run and test has passed. Comments, questions and feedback from review go back to the fix step. The PR merges after approval and green checks, when the owner has authorized the merge, there are no holds, and the repository rules allow it. The lane ends with a report full of visuals and a simple walkthrough. Throughout, a delegator and advisor pair of frontier planner models works back and forth with the executors, the reviewer and a second advisor, and the reviewer is never the one who built the change.
+**In words:** A lane starts by gathering context, doing research and planning, including which PRs in its stack must run one after another and which can run side by side. Executors implement the plan. Quality assurance (QA) checks the result. Each finding goes back to a fix that follows the top recommendation, and QA runs again. If the same finding is still open after three fix rounds, the lane stops looping on it and escalates it once to a different engine. If that engine's attempt still leaves the same finding open, the lane escalates it to the human. QA passes only when two different models approve the latest commit, required live testing has been executed or is listed as blocked because the change cannot reach the live site until merge, and proof revalidated on the head commit is in the PR body. Required live QA is never counted as passed before it is executed. Then the draft is marked ready for review, and the lane drafts the stack review message from the top recommendation. A human is asked to review only after every run and test has passed. Comments, questions and feedback from review go back to the fix step. The PR merges after approval and green checks, when the owner has authorized the merge, there are no holds, and the repository rules allow it. The lane ends with a report full of visuals and a simple walkthrough. Throughout, a delegator and advisor pair of frontier planner models works back and forth with the executors, the reviewer and a second advisor, and the reviewer is never the one who built the change.
 
 ## Step by step
 
@@ -49,10 +49,10 @@ flowchart TD
 
 **QA passes** only when all three hold for the same, latest commit:
    - two different models approve that commit. Two is the minimum; if the project declares a stricter gate, such as three final reviewers, that gate wins;
-   - live testing on the development site is done, or, if that site cannot show the change until merge, the best pre-merge proof is captured and the exact post-merge live check is recorded;
-   - proof stamped with the head commit is in the PR body.
+   - required live testing on the development site has been executed. If that site cannot show the change until merge, capture the best pre-merge proof, list the live check as blocked or outstanding, and do not count that live check as passed;
+   - proof revalidated or recaptured on the head commit is in the PR body.
 
-   A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review). Do not wait for merge before any capture.
+   A feature PR also needs the [end-to-end clip](coordination-protocol.md#ready-for-review), unless that clip cannot exist until merge. In that case list the clip as blocked or outstanding. A change that cannot reach the live site until merge may be marked ready with the live check listed as blocked or outstanding, subject to the destination project's declared gate. Do not wait for merge before any capture.
 
 5. **Undraft.** Mark the draft ready for review under the [ready for review rule](coordination-protocol.md#ready-for-review).
 6. **Draft the stack review message.** Write the message that asks for review of the stack, and take the top recommendation for its content. Ask a human only after all runs and tests pass.
@@ -110,4 +110,4 @@ These rules sit in the `budget-aware-routing` skill, in its tiered routing refer
 - **Parallel coding workers and merging:** one worktree and branch per worker task, passing tests before handoff, failed checks bounced back with the exact error output, serial merges onto an integration branch with full combined tests, and `main` updated only after all checks pass and approval.
 - **Taste and design decisions:** keep a running list of taste and design decisions that were not in the prompt, and report them at the end with the other options considered for each.
 - **Plain status updates:** pull request one-liners and status updates in friendly plain English a fifth grader can follow, with the matching ticket ID on every item.
-- **Finishing drafts:** one loop per pull request from fix to live check, proof stamped to the latest commit, unanimous multi-model sign-off, then automatic undraft. Ask people only after all runs and tests pass.
+- **Finishing drafts:** one loop per pull request from fix to live check, proof revalidated on the latest commit and published by the lead, unanimous multi-model sign-off, then automatic undraft. Ask people only after all runs and tests pass.

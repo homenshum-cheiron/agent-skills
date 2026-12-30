@@ -16,7 +16,7 @@ A brief that only lists steps produces a worker that follows the steps and misse
 
 When a lead writes briefs for workers on a feature drive, make sure each brief also names five things: the user outcome, the test case, the expected result, the failure case, and the proof the worker brings back.
 
-Every worker brief includes an evidence plan before building starts. For each claim, list the claim, the visual that proves it, where it will be captured, the exact steps or command, and the expected result. The lead model writes that plan into the brief. Capture is execution work: one strong lead oversees and reviews, while cheaper workers capture. Only the lead publishes evidence. A different model reviews the published proof.
+Every worker brief includes an evidence plan before building starts. For each claim, list the claim, the visual that proves it, where it will be captured, the exact steps or command, and the expected result. The lead model writes that plan into the brief. Capture is execution work: one strong lead oversees and reviews, while cheaper workers capture. Only the lead publishes evidence. A different model reviews the published proof. If the `proof-before-review` skill is loaded, follow its evidence loop.
 
 When you cannot fill the four parts yet, interview the requester until you can, then write the brief and lint it. Do not dispatch a half-filled brief.
 

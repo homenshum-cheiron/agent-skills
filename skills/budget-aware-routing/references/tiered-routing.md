@@ -46,8 +46,8 @@ Keep a small local file that every launcher reads and writes: active runs, usage
 - Fail over only when the CLI itself reports a plan limit. A model answer that mentions limits is not a limit. Neither is a generic 429, an overload or a crash.
 - Use each account at most once per call. Tell the second attempt to inspect partial work first and not to repeat side effects.
 - If both accounts are at a limit, stop with a distinct exit code and the earliest reset. Do not swap in a weaker model for a gate.
-- When a required top-tier reviewer is capped, a separate independent review by another top-tier model may stand in. A lower-tier model may not. A second review uses a different model from the first.
-- Each run, live-probe a capped engine instead of trusting a stored reset date. Restore its roles immediately when the probe works. Check a free usage reading before that probe.
+- When a required top-tier reviewer is capped, the next strongest eligible model may stand in, as a separate independent review in a fresh session. A cheaper model does not count. Keep the required review count and the independence rules. A second review uses a different model from the first.
+- Each run, live-probe a capped engine instead of trusting a stored reset date. Restore its roles only after a successful live probe and verified included capacity. Check a free usage reading before that probe.
 
 Favor accounts with capacity and an upcoming reset when the task allows a choice. If no reset is near and capacity is tight, use efficient models for routine work, or move the work to another account that has capacity, as in the dated example above. Keep each required reviewer. Move work away from its usual account for extra headroom only when every quota window on the alternate account has a known reading.
 
@@ -57,7 +57,7 @@ An inherited API key or provider switch can move a run onto a billed path withou
 
 ## Synthetic example
 
-Stream `docs-fix` runs on account A. Its next run stops with "session limit, resets 3:00 PM". The launcher records account A as capped until 3:00 PM, moves the stream to account B, and starts the second attempt with a note to inspect the working tree. At 2:00 PM a status job writes a reading for account A taken at noon, 60% used. The cap stays, because it was observed later. At 3:01 PM account A's usage reads as unknown and it can take new streams again.
+Stream `docs-fix` runs on account A. Its next run stops with "session limit, resets 3:00 PM". The launcher records account A as capped until 3:00 PM, moves the stream to account B, and starts the second attempt with a note to inspect the working tree. At 2:00 PM a status job writes a reading for account A taken at noon, 60% used. The cap stays, because it was observed later. At 3:01 PM account A's usage reads as unknown. The launcher does not restore account A on the clock alone. It live-probes account A and restores that account's roles only after the probe succeeds and included capacity is verified.
 
 ## Finish draft pull requests without stalling
 
@@ -65,7 +65,7 @@ Use these rules for every worker that builds, checks or reviews a draft pull req
 
 1. **Check the live development site early.** When the cloud sign-in needed for that site is active, run the live check right away instead of putting it off. Do not wait for merge before any capture. If the change cannot reach that site until it merges, capture the best pre-merge proof now and record the exact post-merge live check.
 2. **Keep independent drafts apart.** Work on draft pull requests that do not depend on each other side by side, each in its own lane and not stacked on another. Use fast coding models for quick edit-and-test loops, and the strongest models for hard edge cases and final sign-off. One failing check must not hold up a clean pull request.
-3. **Run one loop per pull request.** Fix, then run the live check, then put the proof in the pull request description stamped with the latest commit, then get unanimous sign-off from the three final reviewers, then mark the draft ready for review. Do not stop between these steps.
+3. **Run one loop per pull request.** Fix, then run the live check, then return the proof to the lead. The lead publishes it in the pull request description after revalidating or recapturing it on the latest commit. Then get unanimous sign-off from the three final reviewers, then mark the draft ready for review. Do not stop between these steps. Workers do not publish the proof themselves.
 4. **Ask people last.** Ask a person to review or approve only after every run, live check and test is completely done.
 
 ## Plain status updates

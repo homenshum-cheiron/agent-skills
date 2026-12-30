@@ -30,7 +30,7 @@ A brief with no evidence plan is not ready to dispatch.
 
 Before capturing, do step 9: find the existing walkthrough, previews and evidence for this project and reuse them.
 
-Use this order. Stop at the first source that can show the claim:
+This order applies per change type. Stop at the first source that can show that claim:
 
 1. Live signed-in app on the development site
 2. A deployed preview of the branch
@@ -38,7 +38,7 @@ Use this order. Stop at the first source that can show the claim:
 4. Local app with real services
 5. Test screen with fake data
 
-Label the source and the commit on every item. Use one of these source labels: **live signed-in app**, **live API or data check**, **local run**, **test screen with fake data**, **staged preview**, or **diagram**. Never call a lower source live. A staged preview, a local run, a test screen with fake data, or a diagram is not a live signed-in app.
+For an API claim, a live API or data check is live proof. For a screen claim, a live signed-in app is live proof. Label the source and the commit on every item. Use one of these source labels: **live signed-in app**, **live API or data check**, **local run**, **test screen with fake data**, **staged preview**, or **diagram**. Never call a lower source live. A staged preview, a local run, a test screen with fake data, or a diagram is not a live signed-in app.
 
 ## 4. Before merge is not a dead end
 
@@ -56,7 +56,7 @@ Use a dedicated signed-in browser profile or the project's approved capture tool
 
 ## 6. Publish and verify
 
-Only the lead publishes evidence. Put the proof in the PR body, stamped to the head commit. Then reopen the PR and confirm that each image, clip and link loads. When the head moves, re-stamp the proof on the new head. Keep a per-PR evidence gap list of every claim whose proof is missing, stale or blocked. A merged pull request or a green CI run does not replace this proof.
+Only the lead publishes evidence. Put the proof in the PR body, stamped to the head commit. Then reopen the PR and confirm that each image, clip and link loads. When the head moves, revalidate or recapture the proof before stamping the new head. Do not copy an old stamp onto a new head. Keep a per-PR evidence gap list of every claim whose proof is missing, stale or blocked. A merged pull request or a green CI run does not replace this proof.
 
 ## 7. Own it every run
 
@@ -66,7 +66,7 @@ Each drive run assigns an owner to missing or stale evidence and starts capture 
 - Is the source labeled?
 - Is the proof on the current head?
 
-Do not mark a PR ready while required proof is missing. Required proof that can be captured before merge is captured before merge. Required live proof that cannot exist until deploy stays on the gap list as blocked, with the recorded post-merge check.
+Do not mark a PR ready while required proof that can be captured now is missing. Required proof that can be captured before merge is captured before merge. Required live proof that cannot exist until deploy stays on the gap list as blocked or outstanding, with the recorded post-merge check. Never count that live check as passed before it is executed. A change that cannot reach the live site until merge may be marked ready with the live check listed as blocked or outstanding, subject to the destination project's declared gate.
 
 ## 8. Delegate it
 
@@ -101,4 +101,4 @@ Use this step when a narrated clip is authorized. Keep the original recording an
 
 ## Synthetic example
 
-PR 18 claims that two exports keep their time zones. The brief lists that claim, a before and after screenshot of the two files, the development site, the export steps, and the expected local dates. Before capture, the worker finds the project's existing export walkthrough and reuses its preview. The change is on a branch preview, so the worker captures the preview, labels it **staged preview** on commit `a1b2c3d`, stores it in the PR 18 folder with an index row, and records the post-merge live check on the development site. The older preview stays in the folder, marked replaced. The reviewer answers no to "is this live proof?" One strong lead hands the capture to a cheaper worker, reviews the returned preview, publishes the evidence, and re-delegates until the gap is blocked on deploy. Green CI on `a1b2c3d` is recorded as a check, not as live proof. The lead puts the staged proof and the gap in the PR body, reports the capture, and leaves the live check blocked until deploy.
+PR 18 claims that two exports keep their time zones. The brief lists that claim, a before and after screenshot of the two files, the development site, the export steps, and the expected local dates. Before capture, the worker finds the project's existing export walkthrough and reuses its preview. The change is on a branch preview, so the worker captures the preview, labels it **staged preview** on commit `a1b2c3d`, stores it in the PR 18 folder with an index row, and records the post-merge live check on the development site. The older preview stays in the folder, marked replaced. The reviewer answers no to "is this live proof?" One strong lead hands the capture to a cheaper worker, reviews the returned preview, publishes the evidence, and re-delegates until the gap is blocked on deploy. Green CI on `a1b2c3d` is recorded as a check, not as live proof. The lead puts the staged proof and the gap in the PR body, reports the capture, and leaves the live check blocked until deploy. The PR may be marked ready with that live check listed as blocked, subject to the destination project's declared gate. The live check is not counted as passed.

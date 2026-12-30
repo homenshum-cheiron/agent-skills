@@ -5,11 +5,11 @@ description: "Use when the owner has delegated a reversible action, such as merg
 
 # Self-review gate
 
-The owner is the bottleneck when every reversible step waits on them. This gate replaces their sign-off with evidence on the actions they have handed over, and only those. It never widens what they handed over. The destination project's declared gates still decide.
+The owner is the bottleneck when every reversible step waits on them. This gate replaces their sign-off with evidence on the actions they have handed over. It never widens that handover. The destination project's declared gates still decide.
 
 ## Decide, don't ask
 
-For a reversible choice, pick the option that pushes progress, act in the same run, record the pick and the reason in a decisions file, and tell the owner. Do not stop to ask. Only hard guardrails go to the owner: a force-push, an unapproved write to a shared database, a held pull request, an unapproved outgoing message, or spend over a cap. A choice the owner asked to make stays with the owner.
+Use this only for a Tier 0 action, or for a choice inside a task the owner already authorized. Pick the option that pushes progress, record the pick and the reason in a decisions file, and tell the owner. Tier 1 still runs the full gate before acting. Every Tier 2 item goes to the owner, including a force-push, a skipped check, wider permissions, credentials, a merge on a shared repository, or stopping a process you did not start.
 
 ## Tiers
 

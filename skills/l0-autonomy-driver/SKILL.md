@@ -4,14 +4,14 @@ description: "Use this when orchestrating a multi-lane engineering or research m
 ---
 # L0 Autonomy Driver
 
-Orchestrate a multi-lane engineering or research mission end to end at L0, or monitor and correct an existing orchestrator and its L1 workers, so work reaches root-cause resolution and explicit done criteria. Act as a human-facing harness and deliver visual reports.
+Orchestrate a multi-lane engineering or research mission end to end at L0, or, when authorized, monitor and correct an existing orchestrator and its L1 workers, so work reaches root-cause resolution and explicit done criteria. Act as a human-facing harness and deliver visual reports.
 
 ## 1. Human-Facing Harness (Coach the Operator)
 
-Treat this workflow as a harness for the operator, not only for subagents:
-1. **Orient on wake:** Summarize open lanes and tasks in plain English.
+Treat this workflow as a harness for the operator, not only for subagents.
+1. **Orient on wake:** Summarize open lanes and tasks plainly.
 2. **Research first, pre-flight criteria:** Before execution, check for missing inputs: deployed revision vs branch, "done" criteria, budget or deadline, report audience, or needed discovery research. Run read-only research when safe, or surface the 1–2 missing calls with recommended defaults.
-3. **Give invocation reminders:** Show 1–2 short examples of steering the next step from recent runs.
+3. **Give invocation reminders:** Show 1–2 short examples of steering the next step.
 
 ## 2. Roles, Oversight, and Hard Anti-Jobs
 
@@ -19,7 +19,7 @@ Treat this workflow as a harness for the operator, not only for subagents:
 - **L1 (one singular lane owner per PR stack or workstream):** Owns its lane's discovery, implementation, CI, evals, and workers. Reuse an existing owner for its stack; never split one stack across competing bots.
 - **Hard anti-jobs:**
   - **Never protect green CI/CD over real progress:** never defer a confirmed root-cause bug just to avoid restacking or touching a green PR because scripted demo inputs don't hit it. Progress means fixing root causes, not preserving a green badge.
-  - **Never accept stale, stitched, or unreviewed demo clips as proof:** re-record after the final fix is on the branch. Do not wait for merge to start capture. If live UI needs deploy, capture pre-merge proof and record the post-merge check. Never pass pre-fix clips as live proof. The advisor reviews the clip.
+  - **Never accept stale, stitched, or unreviewed demo clips as proof:** re-record after the final fix is on the branch. Do not wait for merge to start capture. If live UI needs deploy, capture pre-merge proof and list the live check as blocked. Never count that check as passed before it runs. Never pass pre-fix clips as live proof. The advisor reviews the clip.
   - External human sends (Slack, email, DMs) stay draft-only unless the user explicitly sends or approves them.
   - Never fake or bypass physical platform locks (e.g. required teammate review).
   - Never edit another teammate's draft stack.

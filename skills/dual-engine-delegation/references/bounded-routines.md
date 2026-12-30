@@ -12,7 +12,7 @@ Include [visual evidence](coordination-protocol.md#evidence-in-the-pr-body) wher
 
 If the owner has already decided a piece of work and capacity is free, dispatch it in this run.
 
-Keep a companion desktop agent in the loop. Each run, read its replies. On real progress, send one short update through a shared helper that takes a lock and keeps a dedupe log. Never block the run on that agent. This repository does not ship the helper, the lock or the log.
+Keep a companion desktop agent in the loop. Each run, read its replies. On real progress, send one short update through a shared helper that takes a lock and keeps a dedupe log. Never block the run on that agent. This repository does not ship the helper, the lock or the log, and it does not grant permission to send.
 
 ## The sweep
 

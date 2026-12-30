@@ -5,11 +5,11 @@ description: "Use when a code change must be explained to reviewers or teammates
 
 # Explain a code change
 
-A reviewer opens a diff. The diff shows lines, not the problem, the flow, or the effect. A page that moves, with the code next to each step, helps more.
+A reviewer opens a diff. The diff shows lines, not the problem, the flow, or the effect. A page that moves, with the code next to each step, helps.
 
 Build one HTML file. It runs from a double-click or as a chat artifact. No network and no library. Use plain JavaScript and SVG.
 
-Use it for a change with an order of events, a growing state, or a failure path. Skip a typo, rename, or one-line fix. A short paragraph explains those.
+Use it for a change with an order of events, a growing state, or a failure path. Skip a typo, rename, or one-line fix.
 
 ## The five layers
 
@@ -51,7 +51,7 @@ One clock drives the whole page. A single `draw(t)` function sets every element 
 - Use hand-written SVG with one arrowhead marker and a sentence for each `aria-label`.
 - A Mermaid explorer is optional. Do not load it from the network. Show a step list that works without it.
 - Tell the reader what to press, on the page.
-- Interactive walkthrough: goal and one case, one stage map, one stage at a time, real screen beside a compact trace, human review and handoff, then return to the map. Keyboard, visible focus, reduced motion, and return to the prior place.
+- Interactive walkthrough: goal and one case, one stage map, one stage at a time, real screen beside a compact trace, human review and handoff, then return to the map. Keyboard, visible focus, reduced motion, return to the prior place. If `proof-before-review` is loaded, follow its evidence loop.
 
 ## Order of work
 
