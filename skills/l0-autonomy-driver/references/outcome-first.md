@@ -13,7 +13,7 @@ Use this when an agent drives ongoing work across runs, queues work for other ag
 - Before starting any measurement or detached job, register its follow-up: who grades it, who records it, and where the result goes. Every run looks for finished results nobody picked up and queues that follow-up.
 - Treat a "blocked" goal as a claim to re-check, not a resting state. Look for an agent step that does not cross a hard gate, such as a different integration route, an investigation of an unexplained failure, or a decision the drive is allowed to make. Only genuine human-only decisions stay parked for a person. Choosing who carries an approved change forward is the agent's decision.
 - A dated one-off instruction expires when its condition or time has passed, or when a newer rule replaces it.
-- If an open goal has no owner, or no new progress, for a set period (for example 4 hours) outside quiet hours, record the exact blocker in the goals list and alert the owner once. Do not stay silent because nothing changed.
+- If an open goal has no owner, or no new progress, for a set period (for example 4 hours) outside quiet hours, record the exact blocker in the goals list and alert the owner once. Do not stay silent because nothing changed. After that one alert, later runs may stay quiet while the recorded stall is unchanged, but they keep working on any agent step the goal still has.
 - When the owner of a goal finishes, it updates the goals list with the new value, revision, time and next step.
 
 ## Example: a stalled score
