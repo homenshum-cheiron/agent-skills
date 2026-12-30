@@ -45,7 +45,7 @@ When driving local CLI/tmux coding agents:
 1. For any active mission or oversight assignment, start a bounded push routine (`@every 5m`, explicit `expiresAt`).
 2. Each run, inspect every orchestrator, L1 lane owner, and active worker:
    - If a lane paused with non-gated work left, deferred a confirmed root-cause bug to "protect green", or skipped post-fix clip review, intervene with concrete next steps.
-   - If all lanes move cleanly and nothing material changed, stay quiet.
+   - Stay quiet only when lanes move and open goals progress ([outcome first](references/outcome-first.md)).
    - Post a checkpoint only on real milestones, course corrections, wave completions, or new physical locks.
 3. Pause or delete the routine once autonomous work is 100% done (only physical locks or human-only sign-offs remain).
 4. A multi-hour drive uses a short-lived supervisor that restarts stalled lanes from live state and wakes the owner only at milestones. Keep a [companion desktop agent](references/companion-agent.md) in the loop.
