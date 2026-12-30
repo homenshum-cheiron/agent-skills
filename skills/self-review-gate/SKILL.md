@@ -5,11 +5,11 @@ description: "Use when the owner has delegated a reversible action, such as merg
 
 # Self-review gate
 
-The owner is the bottleneck when every reversible step waits on them. This gate replaces their sign-off with evidence on the actions they have handed over. It never widens that handover. The destination project's declared gates still decide.
+The owner is the bottleneck when every reversible step waits on them. This gate replaces their sign-off with evidence on handed-over actions. It never widens that handover. Declared project gates still decide.
 
 ## Decide, don't ask
 
-Use this only for a Tier 0 action, or for a choice inside a task the owner already authorized. Pick the option that pushes progress, record the pick and the reason in a decisions file, and tell the owner. Tier 1 still runs the full gate before acting. Every Tier 2 item goes to the owner, including a force-push, a skipped check, wider permissions, credentials, a merge on a shared repository, or stopping a process you did not start.
+Use this only for a Tier 0 action, or for a choice inside a task the owner already authorized. Pick the option that pushes progress, record the pick and the reason in a decisions file, and tell the owner. Tier 1 still runs the full gate before acting. Every Tier 2 item goes to the owner, including a force-push, an unapproved shared-database write, a held pull request, a skipped check, wider permissions, credentials, a merge on a shared repository, or stopping a process you did not start. The list is an example, not complete.
 
 ## Tiers
 
@@ -17,9 +17,9 @@ Sort the action before anything else. When unsure, pick the higher tier.
 
 - **Tier 0, act.** Reversible, private, and inside your own workspace: local files, notes, drafts nobody else sees, a branch nobody else writes. Log a row and go.
 - **Tier 1, gate then act.** Reversible but visible or shared with the owner's own systems: a merge to a repository the owner alone controls, a local config edit, a routine change that does not raise cost, a draft pull request on a shared repository. Run every step below.
-- **Tier 2, owner only.** Anything another person reads or owns, anything irreversible, or anything in the checker's owner-only list: external messages, merges on shared repositories, credentials, spend over the cap, deleting user data, stopping processes you did not start, restarting shared infrastructure, sealed grading material, force-push, skipped checks, wider permissions. Draft it and ask. A passing gate never lowers a Tier 2 action.
+- **Tier 2, owner only.** Anything another person reads or owns, anything irreversible, or anything in the checker's owner-only list: external messages, merges on shared repositories, credentials, spend over the cap, deleting user data, stopping processes you did not start, restarting shared infrastructure, sealed grading material, force-push, skipped checks, wider permissions, an unapproved shared-database write, a held pull request. Draft it and ask. A passing gate never lowers a Tier 2 action.
 
-The owner moves an action between tiers in writing. An agent's or reviewer's say-so never does. See [tier rules](references/tiers.md).
+The owner moves an action between tiers in writing. An agent or reviewer never does. See [tier rules](references/tiers.md).
 
 ## Tier 1 steps
 
@@ -38,7 +38,7 @@ The owner moves an action between tiers in writing. An agent's or reviewer's say
 python3 skills/self-review-gate/scripts/check_gate.py gate.json --log decisions.tsv
 ```
 
-Exit 0 means act, 1 blocked, 2 needs the owner, 3 revert now. Add `--rerun --cwd <repo>` to rerun the recorded commands instead of trusting recorded exit codes: before acting it requires `<repo>` to be a clean checkout of the tip and reruns `checks`; after acting it reruns `post_verify` and returns revert on failure. A recorded post-action failure returns revert whatever else the record says, even when the rest of the record is malformed. Duplicate JSON fields are rejected. The checker verifies bookkeeping: each step is recorded, green, on the same tip, and the reviewer's saved output names the tip and ends with PASS. It does not judge the review or grant permission.
+Exit 0 means act, 1 blocked, 2 needs the owner, 3 revert now. Add `--rerun --cwd <repo>` to rerun recorded commands instead of trusting recorded exit codes: before acting it requires a clean checkout of the tip and reruns `checks`; after acting it reruns `post_verify` and returns revert on failure. A recorded post-action failure returns revert even if the rest of the record is malformed. Duplicate JSON fields are rejected. The checker verifies bookkeeping: each step is recorded, green, on the same tip, and the reviewer's saved output names the tip and ends with PASS. It does not judge the review or grant permission.
 
 ## Done means
 

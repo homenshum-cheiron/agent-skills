@@ -30,15 +30,24 @@ A brief with no evidence plan is not ready to dispatch.
 
 Before capturing, do step 9: find the existing walkthrough, previews and evidence for this project and reuse them.
 
-This order applies per change type. Stop at the first source that can show that claim:
+This order applies per change type. Stop at the first source that can show that claim.
+
+For a screen or user-flow claim:
 
 1. Live signed-in app on the development site
 2. A deployed preview of the branch
-3. Live API or trace
+3. Local app with real services
+4. Test screen with fake data
+
+For an API claim, put the live API or data check first:
+
+1. Live API or data check
+2. Live signed-in app, if a screen shows the result
+3. A deployed preview of the branch
 4. Local app with real services
 5. Test screen with fake data
 
-For an API claim, a live API or data check is live proof. For a screen claim, a live signed-in app is live proof. Label the source and the commit on every item. Use one of these source labels: **live signed-in app**, **live API or data check**, **local run**, **test screen with fake data**, **staged preview**, or **diagram**. Never call a lower source live. A staged preview, a local run, a test screen with fake data, or a diagram is not a live signed-in app.
+For an API claim, a live API or data check is live proof. For a screen claim, a live signed-in app is live proof. Do not stop at a preview when a live check for that claim is reachable. Label the source and the commit on every item. Use one of these source labels: **live signed-in app**, **live API or data check**, **local run**, **test screen with fake data**, **staged preview**, or **diagram**. Never call a lower source live. A staged preview, a local run, a test screen with fake data, or a diagram is not a live signed-in app.
 
 ## 4. Before merge is not a dead end
 
@@ -70,7 +79,7 @@ Do not mark a PR ready while required proof that can be captured now is missing.
 
 ## 8. Delegate it
 
-The orchestrator reads the gap list each run. The lead model writes the evidence plan into each brief. A worker captures the proof and returns it to the lead. Only the lead publishes evidence. A different model reviews it. The orchestrator applies any PR body edit the worker is not allowed to make, and reports what was captured and what is still blocked.
+The orchestrator reads the gap list each run. The lead model writes the evidence plan into each brief. A worker captures the proof and returns it to the lead. Only the lead publishes evidence. Workers do not edit the PR body. The orchestrator is the lead for publishing: it writes every evidence edit in the PR body, and reports what was captured and what is still blocked. A different model reviews the published proof.
 
 **Split by cost.** Capturing evidence is execution work, so keep it fast and token-efficient. One strong lead model oversees: it hands capture tasks to cheaper, faster workers, reviews what they return, records and updates the results, and keeps coordinating and re-delegating until the work is done or blocked, then reports back. This is a temporary split for capture, not a permanent cheap lane. A smaller listed model fits because the evidence plan and the verifier are already clear.
 

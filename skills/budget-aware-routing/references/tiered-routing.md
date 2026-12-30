@@ -45,8 +45,8 @@ Keep a small local file that every launcher reads and writes: active runs, usage
 - Keep a stream of work on one account, so its prompt cache stays warm. Place new streams by active runs and remaining usage.
 - Fail over only when the CLI itself reports a plan limit. A model answer that mentions limits is not a limit. Neither is a generic 429, an overload or a crash.
 - Use each account at most once per call. Tell the second attempt to inspect partial work first and not to repeat side effects.
-- If both accounts are at a limit, stop with a distinct exit code and the earliest reset. Do not swap in a weaker model for a gate.
-- When a required top-tier reviewer is capped, the next strongest eligible model may stand in, as a separate independent review in a fresh session. A cheaper model does not count. Keep the required review count and the independence rules. A second review uses a different model from the first.
+- If both accounts are at a limit, stop with a distinct exit code and the earliest reset. Do not swap in a weaker model for a gate. The next-line stand-in is the only exception, and it does not apply to the final gate.
+- When a required top-tier reviewer is capped, the next strongest eligible model may stand in, as a separate independent review in a fresh session. A cheaper model does not count. Keep the required review count and the independence rules. A second review uses a different model from the first. This stand-in does not apply to the final gate.
 - Each run, live-probe a capped engine instead of trusting a stored reset date. Restore its roles only after a successful live probe and verified included capacity. Check a free usage reading before that probe.
 
 Favor accounts with capacity and an upcoming reset when the task allows a choice. If no reset is near and capacity is tight, use efficient models for routine work, or move the work to another account that has capacity, as in the dated example above. Keep each required reviewer. Move work away from its usual account for extra headroom only when every quota window on the alternate account has a known reading.
@@ -65,14 +65,14 @@ Use these rules for every worker that builds, checks or reviews a draft pull req
 
 1. **Check the live development site early.** When the cloud sign-in needed for that site is active, run the live check right away instead of putting it off. Do not wait for merge before any capture. If the change cannot reach that site until it merges, capture the best pre-merge proof now and record the exact post-merge live check.
 2. **Keep independent drafts apart.** Work on draft pull requests that do not depend on each other side by side, each in its own lane and not stacked on another. Use fast coding models for quick edit-and-test loops, and the strongest models for hard edge cases and final sign-off. One failing check must not hold up a clean pull request.
-3. **Run one loop per pull request.** Fix, then run the live check, then return the proof to the lead. The lead publishes it in the pull request description after revalidating or recapturing it on the latest commit. Then get unanimous sign-off from the three final reviewers, then mark the draft ready for review. Do not stop between these steps. Workers do not publish the proof themselves.
-4. **Ask people last.** Ask a person to review or approve only after every run, live check and test is completely done.
+3. **Run one loop per pull request.** Fix, then run the live check, then return the proof to the lead. The lead publishes it in the pull request description after revalidating or recapturing it on the latest commit. Then get unanimous sign-off from the three final reviewers, then mark the draft ready for review. Do not stop between these steps. Workers do not publish the proof themselves. Except a live check that cannot run until merge, which is listed as blocked and never counted as passed.
+4. **Ask people last.** Ask a person to review or approve only after every run, live check and test is completely done, except a live check that cannot run until merge, which is listed as blocked and never counted as passed.
 
 ## Plain status updates
 
 - Write pull request one-liners and status updates in short, friendly plain English that a fifth grader can follow. Leave out jargon, even mild technical words, and internal codes.
 - Put the matching issue-tracker ticket ID on every pull request or item, and update the linked ticket when a milestone lands.
-- Prepare product-team updates and approval requests cleanly. Ask for human approval only after all runs and tests pass.
+- Prepare product-team updates and approval requests cleanly. Ask for human approval only after all runs and tests pass, except a live check that cannot run until merge, which is listed as blocked and never counted as passed.
 
 ## Parallel coding workers and merging
 

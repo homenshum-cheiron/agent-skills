@@ -96,7 +96,7 @@ A command-line engine can pick up an API key or a cloud account from the shell t
 |---|---|
 | Reversible or draft work inside an already authorized task | For a private Tier 0 choice, or a choice inside a task the owner already authorized, pick the option that pushes progress, record the pick and the reason in a decisions file, and tell the owner. Every owner-only item goes to the owner; see the rows below and [section 4.2](#42-what-returns-to-the-owner). |
 | A failed check, a `revise` verdict, or engines that disagree | Do not ask the owner. Start [the closed loop](#part-4-the-closed-loop) at once, from the first failure. |
-| Merge, publish, delete, force-push, spend above the cap, write to production or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. |
+| Merge, publish, delete, force-push, spend above the cap, write to production, an unapproved shared-database write, or take any other irreversible step | Always wait for the owner's explicit approval of that exact action. Silence, refusal or a missing reply gives no permission. This list is an example, not a complete list. |
 | Send something outside or start a paid run | Wait for explicit approval of that exact action. The owner's recorded standing authorization can cover only [automatic chat replies](bounded-routines.md#automatic-replies-in-a-work-chat-cluster) within its scope and [paid test runs](bounded-routines.md#paid-test-runs) within their caps. Silence, refusal or a missing reply gives no permission. |
 | An action the brief forbids | Do not do it. No number of engines can vote it in. |
 
@@ -462,7 +462,7 @@ The cluster starts without a new instruction from the owner, and it talks only t
 A true gate is one of these:
 
 - the owner's round limit, spend cap or deadline is reached;
-- the next step merges, publishes, deletes, force-pushes or cannot be undone. Always wait for the owner's explicit approval of that exact action.
+- the next step merges, publishes, deletes, force-pushes, writes to a shared database without approval, or cannot be undone. Always wait for the owner's explicit approval of that exact action.
 - the next step sends something outside or starts a paid run. The only exceptions are automatic chat replies and paid test runs that the owner's recorded standing authorization covers. Stay within all limits and caps.
 - the next step needs an approval, a login or access that only the owner can give;
 - a case proves that the owner's own requirements cannot all be true, and a second engine confirms it;
@@ -490,7 +490,7 @@ A brief's author line counts as a written source for limits the author introduce
 
 | What you see | Likely cause | Do this |
 |---|---|---|
-| Subscription capacity runs low | Multiple lanes may share a cap | [Check remaining units and reset times](capacity-and-resets.md). Save state before the reserve runs out. Never switch to paid usage. |
+| Subscription capacity runs low | Multiple lanes may share a cap | [Check remaining units and reset times](capacity-and-resets.md). Save state before the reserve runs out. No paid fallback or overflow without the owner's explicit approval. |
 | An advisor's file is empty and it has no run record | It is still working | Wait |
 | Initial login failed before the launcher saved `start.commit` | Setup did not finish | Fix the login. Restart round 1 at plan with `TRY=`. If a previously saved commit is missing, restore it first. |
 | A stage ended in a few seconds with no result | Wrong command-line tool, wrong model name or no login | Fix the cause, then start a new stage name |

@@ -45,7 +45,7 @@ Work already in progress nearby: <sessions or branches, or "none found on <date>
 - [ ] Run `<command>`; it must exit 0.
 - [ ] The executor report names the revision, every check that ran and every check that was skipped.
 - [ ] Two reviewers who did not write the change accept that exact revision.
-- [ ] For pull requests (PRs), the authorized workflow automatically marks eligible drafts ready for review after delegated multi-engine pre-review, live quality assurance and all required checks pass. Verify live evidence in the PR body and artifacts for the latest PR or stack heads first.
+- [ ] For pull requests (PRs), the authorized workflow automatically marks eligible drafts ready for review after delegated multi-engine pre-review, live quality assurance and all required checks pass, except a live check that cannot run until merge, which is listed as blocked and never counted as passed. Verify live evidence in the PR body and artifacts for the latest PR or stack heads first.
 
 Decision rule: <for example, use the measured result, then the safer reversible option if tied>. The executor applies the rule without voting.
 On any failed check or rejection, freeze the revision and finish both reviews. Then two planners diagnose the failure separately. The executor reads both plans and makes one fix. Repeat all checks and both reviews until all pass on the same revision. Do not ask the owner how to handle it, except when the round rule in the [autonomous lane loop](autonomous-lane-loop.md) reaches the human.
