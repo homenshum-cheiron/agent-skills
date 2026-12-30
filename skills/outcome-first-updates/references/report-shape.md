@@ -42,3 +42,4 @@ Use this for reports, decks, artifacts and videos that report on work. A chat re
 - **Tell a short story.** Say what the problem was, what was done, and what the result is, in plain words and with some feeling.
 - **Pace it like a loading bar.** Start fast with the result, slow down in the middle for the detail and the evidence, and finish fast with a quick recap.
 - **Keep it human.** Talk like a person, use simple words, and keep any visuals changing.
+- **Natural voice for narrated videos.** An AI voiceover on a clip, update video or walkthrough sounds like a person recording on a phone: close mic, slight room tone, natural breaths and pacing, steady low background noise, no music or studio polish. Skip phone-bump sounds on screen recordings, and always label an AI voice as AI.

@@ -39,6 +39,7 @@ See the [worked example](examples/worked.md).
 - A cloned voice needs the speaker's consent for this use, recorded with their name and the date. The `shape` check refuses a cloned voice without it.
 - The reference recording of a person's voice is personal data. It stays outside the work folder and outside every repository. The story file never names it.
 - Say in the clip's description that the voice is synthetic.
+- For how an AI voiceover should sound, see [natural voice](references/natural-voice.md).
 
 ## Story shape and pacing
 
