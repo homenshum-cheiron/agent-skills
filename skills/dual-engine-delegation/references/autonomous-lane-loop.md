@@ -74,6 +74,8 @@ The delegator and advisor work back and forth with the executors, the reviewer a
 
 End the lane with a visual-rich report and a simple walkthrough: screenshots or clips of the user path, a diagram of the flow, and short plain-English captions. Label every visual as a real signed-in run, a staged preview, a local preview or a proposed screen. Include the "Issues caught and fixed before review" list from the log below.
 
+**Proof that the lanes run together.** A status proof includes a lineage view: a list of every running worker or subagent, with its lane, its model and its elapsed time. It shows all the threads working at the same time, not only the final result.
+
 ## Issues caught and fixed log
 
 Keep one append-only log per lane, for example `WHATS-BEEN-DONE.md` in the lane folder. Every issue that any reviewer model or QA check caught gets one entry, even if the fix took minutes. Also log each bottleneck and what unblocked it.

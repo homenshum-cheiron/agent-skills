@@ -1,12 +1,12 @@
 # Natural voice for narrated videos
 
-An AI voiceover on a pull request clip, an update video or a walkthrough should sound like a person recording on a phone, not like a studio recording:
+An AI voiceover on a pull request clip, an update video or a walkthrough should sound like a person recording on a phone, not like a studio recording.
 
-- close mic distance;
-- a slight room tone or echo;
-- a gentle auto-level swell on emphasis;
-- natural breaths and pacing, with the small mouth sounds kept, not scrubbed;
-- steady low background noise;
-- no music and no studio polish.
-
-On a screen recording, skip the handheld or phone-bump sounds. Always label an AI-generated voice as AI.
+- **Microphone:** the built-in phone mic only, with no studio processing. The mic is 25 to 40 cm from the speaker, with a slight bass boost and a mildly boxy tone.
+- **Room:** short room reflections only, 0.1 to 0.2 seconds, with no reverb tail, and a gentle roll-off of the high frequencies.
+- **Level and mouth sounds:** mild auto-gain pumping, occasional soft p and b puffs, breaths and lip clicks. Never normalize or denoise the voice.
+- **Ambience:** 20 to 25 dB below the voice. For a screen recording, use room tone. Keep the stereo image narrow.
+- **Leave out:** music, sound design, a laugh track, studio reverb and voice-over polish.
+- **Screen recordings:** skip handling and movement sounds, such as handheld bumps.
+- **Label:** always label an AI-generated voice as AI.
+- **Spend:** paid voice generation stays within the spend caps.
