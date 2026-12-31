@@ -242,6 +242,7 @@ Are the standing instructions still true?
 - Keep one task and one outcome, even when several accounts, hosts and models take part.
 - No engine has a fixed job. Choose the model and the effort for this task, from what is available today.
 - This repository describes the method. It does not run a scheduler, lock a model, enforce a spend cap, or take ownership of a branch.
+- A new model takes a role only after your tool lists it and, for review or advisor roles, after a small trial against the model that holds the role today. Each role has a fallback chain, so the method works with only one vendor, only a multi-model host, only an API key, or any mix. See [model admission and fallback chains](skills/budget-aware-routing/references/model-admission-and-fallbacks.md).
 
 ```mermaid
 flowchart TD
@@ -309,6 +310,7 @@ This repository describes the method. It does not run a scheduler, lock a model,
 - Read supported models and efforts from the host or account's sanctioned usage or capability surface this turn. If you cannot, say that freshness is unknown.
 - Read shared capacity: session, all-model, and model-specific caps that draw on one account. Several sessions on one account are still one budget.
 - Inherited knobs stay visible. Do not silently drop a model, effort, or account the owner already chose.
+- Keep the owner's current default models. When a model is missing or capped, follow that role's fallback chain instead of stopping. An advisor panel mixes model families when more than one is available.
 - Account, host, model, and effort can all change mid-task when capacity, a hang, or the shape of the work changes. The handoff file is what makes that change cheap. The next session should not have to be re-briefed from memory.
 - Spend included subscription allocation and confirmed overage or hybrid dollars as different facts from a list-price hypothetical. A skill, a plan, or a matrix is not permission to start a paid run. See [Subscription usage](skills/subscription-usage/SKILL.md).
 

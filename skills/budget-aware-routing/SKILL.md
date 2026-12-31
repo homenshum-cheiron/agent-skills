@@ -23,4 +23,6 @@ Choose the model and the effort together for this task. A model name written in 
 
 For staged work across two subscription accounts (scan, build, review, final gate), see [tiered routing](references/tiered-routing.md).
 
+For a new model, a role's fallback chain across different subscriptions, the availability gate, a small admission trial, and the rule that an advisor panel mixes model families, see [model admission and fallback chains](references/model-admission-and-fallbacks.md).
+
 Use [the example](examples/worked.md). This repository supplies a routing method, not a live scheduler, a model lock, or a spend limiter.
